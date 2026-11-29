@@ -576,7 +576,15 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--blue) 16%
 .rcask{background:#000b}.rcbox{width:100%;max-width:420px;max-height:92vh;overflow:auto}.rcbox h2{margin:0 0 6px;font-family:var(--display);text-transform:uppercase}.rcbox .rpgl small{text-transform:none;letter-spacing:0}
 .rcrpe{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.rcrpe button{font:inherit;font-weight:700;font-size:18px;padding:10px 0;border-radius:10px;border:2px solid transparent;background:hsl(var(--h) 60% 45% / .18);color:var(--fg,inherit)}.rcrpe button[aria-pressed=true]{background:hsl(var(--h) 65% 42%);color:#fff;border-color:#0003}
 .rcleg{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 2px 0}.rcbox .chips{display:flex;gap:8px;flex-wrap:wrap}.rcbox .cbtns{display:flex;gap:8px;justify-content:flex-end}.rcbox .btn[disabled]{opacity:.45}
-.rplans .chips{display:flex;gap:8px;flex-wrap:wrap}.rpgl{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rplans .chips{display:flex;gap:8px;flex-wrap:wrap}
+.rpcards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 8px;margin:0 -6px;scrollbar-width:none}.rpcards::-webkit-scrollbar{display:none}
+.rpcard{flex:0 0 74%;max-width:270px;scroll-snap-align:start;position:relative;text-align:left;display:grid;gap:3px;align-content:end;min-height:156px;padding:14px;border-radius:16px;border:0;color:#fff;background:var(--c);background:linear-gradient(155deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#0b0d10) 100%);font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 2px 8px #0002}
+.rpcard .rpic{position:absolute;right:10px;top:4px;font-size:50px;line-height:1.1;font-family:var(--display);font-weight:800;opacity:.92;letter-spacing:-.02em}
+.rpcard small{color:#c9ff8a;font-weight:700;font-size:15px}.rpcard b{font-family:var(--display);font-size:25px;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+.rpcard i{font-style:normal;font-size:13px;opacity:.92}.rpcard em{position:absolute;left:10px;top:10px;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.rpcard.on{outline:3px solid var(--fg);outline-offset:2px}
+.celev{display:block;width:100%;height:auto;margin-top:6px;color:var(--fg)}.cpar .cel:empty{display:none}.crun .cpar{flex-wrap:wrap}.cpar .cel{font-weight:700;font-variant-numeric:tabular-nums;text-transform:none!important;letter-spacing:0!important}
+.rpsay{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--sunk);font-size:14px;line-height:1.3}.rpsay:empty{display:none}.rpgl{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .rpnext{display:grid;gap:4px;background:var(--sunk);border-radius:14px;padding:12px;margin:0 0 10px}.rpnext span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.rpnext b{font-size:19px}.rpnext i{font-style:normal;color:var(--muted);font-size:14px;margin-bottom:6px}
 .rpweeks{display:grid;gap:12px}.rpw{display:grid;gap:4px}.rpw>b{font-size:15px}
 .rpd{display:grid;grid-template-columns:30px 1fr auto auto;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:4px}.rpd>span{font-weight:700;color:var(--muted);font-size:13px}.rpd p{margin:0;font-size:14px}.rpd small{color:var(--muted)}.rpd.ok>span{color:#1f8a50}.rpd.ok p{opacity:.65}.rpd .btn{min-width:40px;padding:4px 8px}
@@ -4669,7 +4677,7 @@ function fmtDur(s){ s=Math.max(0,Math.round(s)); const h=Math.floor(s/3600), m=M
 const kmTxt = m => (m/1000).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
 const paceTxt = (sec,m) => m<50 ? '–' : fmtDur(sec/(m/1000));
 const RUN_IMG='data:image/webp;base64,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';
-const corsaCard = () => `<a class="card ccard" href="#corsa"><div><b>Corsa all'aperto</b><span>${corsa?'Corsa in corso: tocca per tornare':'Piani per livello con guida a voce, GPS, tempo e km'}</span><i class="cgo">${corsa?'Torna alla corsa':'Inizia'} →</i></div><img src="${RUN_IMG}" alt="" aria-hidden="true"></a>`;
+const corsaCard = () => `<a class="card ccard" href="#corsa"><div><b>Corsa all'aperto</b><span>${corsa?'Corsa in corso: tocca per tornare':'Programmi per obiettivo con guida a voce, GPS, salite e km'}</span><i class="cgo">${corsa?'Torna alla corsa':'Inizia'} →</i></div><img src="${RUN_IMG}" alt="" aria-hidden="true"></a>`;
 const myKg = () => { const E=(S.body.entries||[]).filter(e=>e.weight!=null).sort((a,b)=>a.at-b.at); const w=E.length?+E[E.length-1].weight:0; return w>30&&w<250 ? w : 0; };
 const kcalOf = m => Math.round((myKg()||75) * m/1000 * 1.0);
 const corsaSec = () => !corsa || corsa.cd ? 0 : (corsa.acc + (corsa.paused ? 0 : Date.now()-corsa.t0))/1000;
@@ -4761,13 +4769,13 @@ function onFix(pos){
   corsa.win=(corsa.win||[]).filter(x=>x.t<pos.timestamp&&pos.timestamp-x.t<=10000).concat([{p,t:pos.timestamp,a:c.accuracy,v:(c.speed!=null&&c.speed>=0)?c.speed:null}]);
   corsa.spd=liveSpeed(corsa.win); if(corsa.spd>(corsa.vmax||0) && corsa.spd<25) corsa.vmax=corsa.spd;
   const last = corsa.last;
-  if(!last || corsa.gap){ corsa.pts.push(p); corsa.last={p, t:pos.timestamp}; corsa.gap=false; corsaSave(); corsaPaint(); return; }
+  if(!last || corsa.gap){ const al=elevAdd(c); if(al!=null) p.push(al); corsa.pts.push(p); corsa.last={p, t:pos.timestamp}; corsa.gap=false; corsaSave(); corsaPaint(); return; }
   if(c.speed!=null && c.speed>=0 && c.speed<0.5){ corsaPaint(); return; }
   const d = hav(last.p, p), dt=(pos.timestamp-last.t)/1000;
   if(d < Math.max(4, c.accuracy*0.4)) { corsaPaint(); return; }
   if(dt>0 && d/dt > 12) { corsaPaint(); return; }
   const before = Math.floor(corsa.m/1000);
-  corsa.m += d; corsa.pts.push(p); corsa.last={p, t:pos.timestamp};
+  corsa.m += d; const al=elevAdd(c); if(al!=null) p.push(al); corsa.pts.push(p); hillTick(); corsa.last={p, t:pos.timestamp};
   const now = Math.floor(corsa.m/1000);
   if(now>before){ const s=corsaSec(), lap=s-(corsa.lapAt||0); corsa.lapAt=s; corsa.laps=(corsa.laps||[]).concat([Math.round(lap)]); corsa.kms=(corsa.kms||[]).concat([{k:now,p,s:Math.round(s)}]);
     say(`${now} ${now===1?'chilometro':'chilometri'}. Tempo ${Math.floor(s/60)} minuti. Ultimo chilometro in ${Math.floor(lap/60)} minuti e ${Math.round(lap%60)} secondi. Calorie bruciate circa ${kcalOf(corsa.m)}.`+motKm(lap)+coachKm(now), true); }
@@ -4800,9 +4808,9 @@ function corsaFinish(save){
     const pl=corsa.plan; if(pl && !pl.fin && pl.i>=0) rcClose(pl, corsaSec());
     const fr = pl ? Math.min(1, pl.fin ? 1 : corsaSec()/rpTot(pl)) : 0;
     if(pl && fr>=0.8){ rplan.done[rpKey(pl.lv,pl.w,pl.d)]=end; rpSave(); }
-    addWorkout({id:'w'+end.toString(36), sid:'corsa', name: pl ? 'Corsa · '+RUNPLANS[pl.lv].name+' sett. '+(pl.w+1)+' giorno '+(pl.d+1)+(pl.tm?' (tapis roulant)':'') : 'Corsa all\'aperto', at:corsa.start, end, min:Math.max(1,Math.round(sec/60)), vol:0, sets:[], run:{m, sec, laps:corsa.laps||[], kms:corsa.kms||[], pts:small, kcal:kcalOf(m), vmax:Math.round((corsa.vmax||0)*10)/10, ...(pl&&pl.sr?{seg:pl.sr}:{})}, ...(hs?{hr:hs}:{}), ...(pl?{rp:{lv:pl.lv, w:pl.w, d:pl.d, hard:rcHard(pl)?1:0, fr:Math.round(fr*100)/100}}:{})});
+    addWorkout({id:'w'+end.toString(36), sid:'corsa', name: pl ? 'Corsa · '+RUNPLANS[pl.lv].name+' sett. '+(pl.w+1)+' giorno '+(pl.d+1)+(pl.tm?' (tapis roulant)':'') : 'Corsa all\'aperto', at:corsa.start, end, min:Math.max(1,Math.round(sec/60)), vol:0, sets:[], run:{m, sec, laps:corsa.laps||[], kms:corsa.kms||[], pts:small, kcal:kcalOf(m), vmax:Math.round((corsa.vmax||0)*10)/10, ...(corsa.el&&corsa.el.n>=6?{up:Math.round(corsa.el.up), dn:Math.round(corsa.el.dn)}:{}), ...(pl&&pl.sr?{seg:pl.sr}:{})}, ...(hs?{hr:hs}:{}), ...(pl?{rp:{lv:pl.lv, w:pl.w, d:pl.d, hard:rcHard(pl)?1:0, fr:Math.round(fr*100)/100}}:{})});
     if(pl && sec>=300) rcAskW = S.workouts[0];
-    say(`Corsa finita. ${kmTxt(m).replace(',', ' virgola ')} chilometri in ${Math.floor(sec/60)} minuti. Circa ${kcalOf(m)} calorie. Bravo!`+motEnd(m,sec)+coachEndTxt()+coachGoalTip('run'), true);
+    say(`Corsa finita. ${kmTxt(m).replace(',', ' virgola ')} chilometri in ${Math.floor(sec/60)} minuti. Circa ${kcalOf(m)} calorie.${corsa.el&&corsa.el.up>=10?` Salita totale circa ${Math.round(corsa.el.up)} metri.`:''} Bravo!`+motEnd(m,sec)+coachEndTxt()+coachGoalTip('run'), true);
   }
   gpsOff(); micStop(); mic.endAsk=0; clearInterval(corsaTick); corsaTick=null; try{ corsaWake&&corsaWake.release(); }catch(e){} corsaWake=null;
   corsa=null; store.del('corsa'); location.hash = save ? 'diario' : 'sessioni'; if(!save) viewCorsa();
@@ -4813,7 +4821,7 @@ function corsaLoop(){ clearInterval(corsaTick); corsaTick=setInterval(()=>{ if(c
 function corsaPaint(){
   if(view!=='corsa') return; const sec=corsaSec(), m=corsa?corsa.m:0;
   const set=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
-  set('cT', fmtDur(sec)); set('cKm', kmTxt(m)); set('cP', paceTxt(sec,m)); set('cK', kcalOf(m)); set('cPar', corsa ? fmtDur(sec-(corsa.lapAt||0)) : '0:00');
+  set('cT', fmtDur(sec)); set('cKm', kmTxt(m)); set('cP', paceTxt(sec,m)); set('cK', kcalOf(m)); set('cPar', corsa ? fmtDur(sec-(corsa.lapAt||0)) : '0:00'); set('cEl', corsa ? elevTxt(corsa.el) : '');
   const live = corsa && !corsa.paused && corsa.win && corsa.win.length && (Date.now()-corsa.win[corsa.win.length-1].t<5000) ? corsa.spd||0 : 0;
   set('cV', live.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})); set('cVavg', sec>5? (m/sec*3.6).toLocaleString('it-IT',{maximumFractionDigits:1}) : '0'); set('cVmax', ((corsa&&corsa.vmax)||0).toLocaleString('it-IT',{maximumFractionDigits:1}));
   const g=document.getElementById('cGauge'); if(g) g.innerHTML=gaugeSVG(live);
@@ -4844,7 +4852,7 @@ function viewCorsa(){
       <div><span>Km</span><b id="cKm">0,00</b></div>
       <div><span>Passo /km</span><b id="cP">–</b></div>
       <div><span>Calorie</span><b id="cK">0</b></div>
-      <div class="cpar"><span>Parziale km in corso</span><b id="cPar">0:00</b></div>
+      <div class="cpar"><span>Parziale km in corso</span><b id="cPar">0:00</b><span class="cel" id="cEl" ${TM?'hidden':''}></span></div>
     </div>
     ${cBtns+hrBox()+musicRowHTML()}
     ${corsa&&canListen?`<div class="chips wrapchips qa" role="group" aria-label="Comandi a voce"><button class="chip" type="button" id="qMic" aria-pressed="${!!AU.mic}">${AU.mic?'🎙 Comandi a voce':'🎙 Comandi a voce: spenti'}</button></div>${AU.mic?'':`<button class="btn big" type="button" id="qPtt" aria-pressed="false">🎙 Parla</button><p class="note" style="margin:4px 0 8px">Tocca «Parla» e di' il comando: la musica di Spotify si ferma solo per quei secondi.</p>`}<div class="micbar" id="micBar" hidden></div>`:''}
@@ -4855,7 +4863,7 @@ function viewCorsa(){
     <p class="err" id="cMsg"></p>`}
     ${corsa?`<p class="lead" style="margin-top:14px">Tieni l'app aperta durante la corsa: lo schermo resta acceso da solo. Ogni chilometro la voce ti dice tempo e passo. Il percorso si disegna mentre corri e lo ritrovi nel Diario.</p>`:''}
     ${runProgress()}
-    ${past.length?`<div class="group-title"><h2>Ultime corse</h2></div>${past.map(w=>`<div class="card"><p style="margin:0 0 4px"><strong>${df.format(new Date(w.at))}</strong></p><p style="margin:0">${kmTxt(w.run.m)} km · ${fmtDur(w.run.sec)} · passo ${paceTxt(w.run.sec,w.run.m)} · ${w.run.kcal!=null?w.run.kcal:kcalOf(w.run.m)} kcal</p>${pathSVG(w.run.pts,340,160,w.run.kms)}<div class="confirm"><button class="btn ghost small" type="button" data-delrun="${w.id}">Elimina</button></div></div>`).join('')}${delAllHTML('run')}`:''}
+    ${past.length?`<div class="group-title"><h2>Ultime corse</h2></div>${past.map(w=>`<div class="card"><p style="margin:0 0 4px"><strong>${df.format(new Date(w.at))}</strong></p><p style="margin:0">${kmTxt(w.run.m)} km · ${fmtDur(w.run.sec)} · passo ${paceTxt(w.run.sec,w.run.m)} · ${w.run.kcal!=null?w.run.kcal:kcalOf(w.run.m)} kcal${w.run.up!=null?` · ↑ ${w.run.up} m`:''}</p>${pathSVG(w.run.pts,340,160,w.run.kms)}${elevSVG(w.run.pts,340,80)}<div class="confirm"><button class="btn ghost small" type="button" data-delrun="${w.id}">Elimina</button></div></div>`).join('')}${delAllHTML('run')}`:''}
   </section>`;
   const on=(id,f)=>{ const e=document.getElementById(id); if(e) e.onclick=f; };
   on('cGo', ()=>{ if(!('geolocation' in navigator)){ corsaMsg='Questo telefono non dà la posizione al browser.'; corsaPaint(); return; } corsaStart(); });
@@ -4881,7 +4889,9 @@ const RSEG = {
  sog:{n:'Ritmo soglia', s:'Ritmo soglia: comodamente faticoso, riesci a dire solo poche parole', z:[.80,.88], c:'#E8833A'},
  int:{n:'Veloce', s:'Veloce! Forte ma costante, senza scatti', z:[.85,.95], c:'#d6341e'},
  all:{n:'Allungo', s:'Allungo: veloce e sciolto, non uno sprint', z:null, c:'#b06d00'},
- pro:{n:'Prova', s:'Prova: corri al tuo ritmo migliore, regolare dall\'inizio alla fine', z:null, c:'#7a3fb0'}
+ pro:{n:'Prova', s:'Prova: corri al tuo ritmo migliore, regolare dall\'inizio alla fine', z:null, c:'#7a3fb0'},
+ cvl:{n:'Camminata veloce', s:'Cammina più veloce che puoi, senza correre', z:[.65,.80], c:'#0f7f9e'},
+ cpi:{n:'Camminata tranquilla', s:'Cammina tranquillo e recupera il fiato', z:[.45,.60], c:'#7a9cc0'}
 };
 const M_ = m=>Math.round(m*60);
 function rRep(n, a, b){ const o=[]; for(let i=0;i<n;i++){ o.push(a.slice()); if(b && i<n-1) o.push(b.slice()); } return o; }
@@ -4935,22 +4945,48 @@ const RP_D = [[30,6,0,35],[35,8,0,40],[40,10,0,45],[30,6,0,35],[40,10,8,50],[45,
   const iv = n => rSess(`Intervalli brevi ${n} × 1' veloce (2' cammino)`, [['cam',M_(5)], ...rRep(n,['int',60],['cam',120]), ['cam',M_(5)]]);
   const cw = m => rSess(`Camminata svelta ${m}'`, [['cam',M_(m)]]);
   return [cw(a), wr(b), cw(a), c?iv(c):wr(b), rSess(`Camminata lunga ${l}'`, [['cam',M_(l)]])]; });
+// CAMMINATA VELOCE: 4 uscite, 8 settimane; 1 volta a settimana camminata a intervalli 3' veloce + 3' tranquilla (Nemoto e coll., Mayo Clin Proc 2007)
+const RP_C = [[25,2,35],[25,3,40],[30,3,45],[25,2,35],[30,4,45],[35,4,50],[35,5,55],[30,4,45]].map(([a,n,l])=>{
+  const cw = m => rSess(`Camminata svelta ${m}'`, [['cam',M_(m)]]);
+  const iw = rSess(`Camminata a intervalli ${n} × (3' veloce + 3' tranquilla)`, [['cam',M_(5)], ...rRep(n,['cvl',M_(3)],['cpi',M_(3)]), ['cpi',M_(3)], ['cam',M_(3)]]);
+  return [cw(a), iw, cw(a), rSess(`Camminata lunga ${l}'`, [['cam',M_(l)]])]; });
+// CORSA LENTA (ZONA 2): 3 uscite, 8 settimane, tutto facile; settimane 4 e 8 più leggere
+const RP_Z = [[25,35],[30,40],[30,45],[25,35],[35,50],[35,55],[40,60],[30,45]].map(([f,l])=>[facS(f), facS(f), lnS(l)]);
+// INTERVALLI BREVI (HIIT): 3 uscite, 6 settimane, tratti da 1' forte (Little e coll., J Physiol 2010)
+const RP_H = [[6,120],[7,120],[8,90],[6,90],[9,90],[10,60]].map(([n,r])=>{
+  const h = rSess(`${n} × 1' forte (${r>=120?'2\'':r===90?'1\'30"':'1\''} camminando)`, [['cam',M_(3)], ['fac',M_(3)], ...rRep(n,['int',60],['cpi',r]), ['cam',M_(4)]]);
+  return [h, h, h]; });
 const RUNPLANS = {
- principiante:{name:'Principiante', weeks:RP_P, days:'3 uscite a settimana con un giorno di riposo in mezzo (es. lun-mer-ven)',
+ principiante:{name:'Principiante', ic:'🌱', lvl:'Facile', weeks:RP_P, days:'3 uscite a settimana con un giorno di riposo in mezzo (es. lun-mer-ven)',
   info:'Per chi parte da zero. Alterni corsa lenta e camminata: in 9 settimane arrivi a correre 30 minuti di fila. Corri così piano da riuscire a parlare. Se una settimana ti è sembrata dura, ripetila: va benissimo.'},
- intermedio:{name:'Intermedio', weeks:RP_I, days:'4 uscite a settimana (es. lun, mer, ven, dom col lungo)',
+ intermedio:{name:'Intermedio', ic:'🏃', lvl:'Medio', weeks:RP_I, days:'4 uscite a settimana (es. lun, mer, ven, dom col lungo)',
   info:'Per chi corre già 30 minuti di fila. 3 uscite su 4 sono facili e 1 è veloce: è la regola 80/20. Le settimane 4 e 8 sono più leggere per recuperare. Il lungo cresce al massimo del 10%.'},
- esperto:{name:'Esperto', weeks:RP_E, days:'5 uscite a settimana, mai due sedute dure di fila',
+ esperto:{name:'Esperto', ic:'⚡', lvl:'Difficile', weeks:RP_E, days:'5 uscite a settimana, mai due sedute dure di fila',
   info:'Per chi corre già 4–5 volte a settimana con un lungo di almeno 65 minuti. Due sedute dure (intervalli 4×4 e soglia), il resto facile: circa 80% facile e 20% duro. Settimane 4 e 8 più leggere.'},
- k5:{name:'5 km', g:1, weeks:RP_5, days:'3 uscite a settimana per 8 settimane',
+ k5:{name:'5 km', ic:'5K', lvl:'Medio', g:1, weeks:RP_5, days:'3 uscite a settimana per 8 settimane',
   info:'Per correre i 5 km più veloce. Serve già correre 30 minuti di fila. Una seduta veloce, una facile e un lungo. L\'ultima settimana è più leggera e finisce con la prova sui 5 km: il GPS ti dice quando arrivi.'},
- k10:{name:'10 km', g:1, weeks:RP_10, days:'4 uscite a settimana per 10 settimane',
+ k10:{name:'10 km', ic:'10K', lvl:'Medio', g:1, weeks:RP_10, days:'4 uscite a settimana per 10 settimane',
   info:'Per preparare i 10 km. Serve correre già 3 volte a settimana e almeno 45 minuti di fila. Intervalli e soglia a settimane alterne, il resto facile. Ultima settimana di scarico e prova sui 10 km.'},
- dim:{name:'Dimagrire', g:1, weeks:RP_D, days:'5 uscite a settimana per 12 settimane',
+ dim:{name:'Dimagrire', ic:'⚖️', lvl:'Facile', g:1, weeks:RP_D, days:'5 uscite a settimana per 12 settimane',
   info:'Per perdere peso muovendoti tanto ma senza farti male: soprattutto camminata svelta, poi brevi tratti di corsetta. Si parte da 150 minuti a settimana e si arriva a 300. Da solo il movimento fa perdere poco peso: conta soprattutto l\'alimentazione (scheda Dieta e un nutrizionista). Insieme funzionano meglio e aiutano a non riprendere i chili.'},
- k21:{name:'Mezza maratona', g:1, weeks:RP_21, days:'4 uscite a settimana per 12 settimane',
-  info:'Per arrivare a correre i 21 km. Serve correre già 3–4 volte a settimana con un lungo di almeno 55 minuti. Il lungo arriva a 100 minuti, poi 2 settimane di scarico e la prova sui 21,1 km. Se corri piano (più di 7 minuti al km), ripeti le settimane 9 e 10 prima dello scarico.'}
+ k21:{name:'Mezza maratona', ic:'21K', lvl:'Difficile', g:1, weeks:RP_21, days:'4 uscite a settimana per 12 settimane',
+  info:'Per arrivare a correre i 21 km. Serve correre già 3–4 volte a settimana con un lungo di almeno 55 minuti. Il lungo arriva a 100 minuti, poi 2 settimane di scarico e la prova sui 21,1 km. Se corri piano (più di 7 minuti al km), ripeti le settimane 9 e 10 prima dello scarico.'},
+ cam:{name:'Camminata veloce', ic:'🚶', lvl:'Facile', g:1, weeks:RP_C, days:'4 uscite a settimana per 8 settimane',
+  info:'Per chi vuole muoversi senza correre. Camminata svelta e, una volta a settimana, la camminata a intervalli: 3 minuti più veloce che puoi e 3 minuti tranquilli. Si arriva a circa 160 minuti a settimana, più dei 150 consigliati dall\'OMS. Va bene anche sul tapis roulant con un po\' di pendenza.'},
+ z2:{name:'Corsa lenta (Zona 2)', ic:'💚', lvl:'Medio', g:1, weeks:RP_Z, days:'3 uscite a settimana per 8 settimane',
+  info:'Tutto a ritmo lento: devi riuscire a parlare (circa 60–75% del battito massimo, la "zona 2"). A questo ritmo il corpo usa più grassi come carburante, ma per dimagrire contano soprattutto i minuti che fai e cosa mangi. Il bello è che puoi correre tanto senza farti male. Serve già correre 20 minuti di fila. Con la fascia cardio è più preciso.'},
+ hiit:{name:'Intervalli brevi (HIIT)', ic:'🔥', lvl:'Medio', g:1, weeks:RP_H, days:'3 uscite a settimana per 6 settimane, mai due giorni di fila',
+  info:'Poco tempo, tanta fatica: tratti da 1 minuto forte e camminata per recuperare, circa 25–30 minuti in tutto. Per perdere grasso funziona come la camminata lunga, ma in meno tempo. Serve già camminare svelto e fare qualche minuto di corsetta. Se hai problemi di cuore o di pressione, chiedi prima al medico.'}
 };
+// programmi divisi per obiettivo (schede che scorrono di lato)
+const RPGROUPS = [
+ {n:'Inizia a muoverti', k:['principiante','cam'], c:'#1f8a5b'},
+ {n:'Dimagrisci e brucia grassi', k:['dim','z2','hiit'], c:'#c8361f'},
+ {n:'Corri più forte', k:['intermedio','esperto'], c:'#2f5fb3'},
+ {n:'Prepara una gara', k:['k5','k10','k21'], c:'#7a3fb0'}];
+function rpCardHTML(k, c){ const P=RUNPLANS[k], T=P.weeks.flat().map(rpTot), mn=Math.round(Math.min(...T)/60), mx=Math.round(Math.max(...T)/60), dw=Math.max(...P.weeks.map(w=>w.length));
+  const dn=Object.keys(rplan.done).filter(x=>x.startsWith(k+'|')).length, on=k===rplan.lv;
+  return `<button type="button" class="rpcard${on?' on':''}" data-rpl="${k}" style="--c:${c}" aria-pressed="${on}"><span class="rpic" aria-hidden="true">${P.ic}</span>${on?'<em>Il tuo programma</em>':''}<small>${mn===mx?mn:mn+'–'+mx} min</small><b>${esc(P.name)}</b><i>${P.weeks.length} settimane · ${dw} volte a settimana</i><i>${P.lvl}${dn?' · fatte '+dn+' di '+T.length:''}</i></button>`; }
 const SCI_RUN = `<div class="sci">
   <p>${pill('s')}<b>80% facile, 20% duro.</b> Gli atleti di resistenza più forti fanno circa l'80% degli allenamenti piano e il 20% duro. Negli studi questo schema migliora il fiato almeno quanto, o più, di fare tutto a ritmo medio.<cite>Seiler e Kjerland, Scand J Med Sci Sports 2006 · Stöggl e Sperlich, Front Physiol 2014 · Rosenblat e coll., J Strength Cond Res 2019 (meta-analisi)</cite></p>
   <p>${pill('s')}<b>Intervalli 4 × 4 minuti.</b> 4 minuti forte (85–95% del battito massimo) con 3 minuti di recupero leggero: hanno migliorato il VO2max più della corsa lunga e lenta a parità di fatica.<cite>Helgerud e coll., Med Sci Sports Exerc 2007 · Milanović e coll., Sports Med 2015 (meta-analisi)</cite></p>
@@ -4972,6 +5008,13 @@ const SCI_RUN = `<div class="sci">
   <p>${pill('m')}<b>Quanto è stata dura, da 1 a 10.</b> Il voto di fatica a fine allenamento è un modo semplice e affidabile per capire se il carico è giusto. Le corse facili devono restare sotto il 5.<cite>Foster e coll., J Strength Cond Res 2001</cite></p>
   <p>${pill('m')}<b>Un piccolo fastidio.</b> Si può continuare se durante la corsa non peggiora ed è sparito la mattina dopo; se no, si riposa.<cite>Silbernagel e coll., Am J Sports Med 2007</cite></p>
   <p>${pill('m')}<b>Dopo una pausa si torna un passo indietro.</b> Dopo 2–4 settimane senza allenamento il fiato cala in modo misurabile: per questo, se sei fermo da più di 10 giorni, l'app ti propone di ripartire dalla settimana prima.<cite>Mujika e Padilla, Sports Med 2000</cite></p>
+  <p>${pill('s')}<b>Camminata a intervalli.</b> 3 minuti di camminata veloce e 3 tranquilli, ripetuti: in 5 mesi hanno migliorato fiato, forza delle gambe e pressione più della camminata sempre uguale.<cite>Nemoto e coll., Mayo Clin Proc 2007</cite></p>
+  <p>${pill('s')}<b>Intervalli da 1 minuto.</b> 10 tratti da 1 minuto forte con recupero, 3 volte a settimana: in poche settimane i muscoli migliorano come con allenamenti molto più lunghi.<cite>Little e coll., J Physiol 2010 · Milanović e coll., Sports Med 2015 (meta-analisi)</cite></p>
+  <p>${pill('m')}<b>Zona 2 e grassi.</b> A ritmo lento il corpo usa in proporzione più grassi (il massimo è intorno al 60–65% del VO2max), ma per dimagrire conta il totale: il vantaggio vero della corsa lenta è che puoi farne tanta senza farti male.<cite>Achten, Gleeson e Jeukendrup, Med Sci Sports Exerc 2002</cite></p>
+  <p>${pill('m')}<b>In salita tieni la fatica, non la velocità.</b> Salendo il costo della corsa cresce molto anche andando piano: per questo la voce ti dice di rallentare e tenere la stessa fatica.<cite>Minetti e coll., J Appl Physiol 2002</cite></p>
+  <p>${pill('m')}<b>In discesa passi corti.</b> Passi un po' più corti e frequenti riducono il carico su ginocchia e anche.<cite>Heiderscheit e coll., Med Sci Sports Exerc 2011</cite></p>
+  <p>${pill('w')}<b>Respiro a tempo coi passi.</b> Inspirare e espirare ogni 3 passi quando vai piano, ogni 2 quando vai forte, è un consiglio pratico degli allenatori: aiuta a restare calmi, ma le prove scientifiche sono poche. Se ti viene naturale un altro ritmo, va bene.</p>
+  <p>${pill('w')}<b>Salite misurate col GPS.</b> Il GPS del telefono sbaglia l'altezza di 5–20 metri. L'app la filtra e conta solo i cambi di almeno 4 metri: il totale è una stima e sulle strade quasi piatte può essere poco preciso. Il grafico mostra l'altezza rispetto al punto più basso del giro.</p>
   <p class="note">Se hai problemi di cuore, pressione alta, dolori o non ti alleni da tanto, senti prima il medico. Se senti dolore al petto, giramenti di testa o fiato che non torna, fermati.</p>
 </div>`;
 let rplan = Object.assign({lv:'principiante', done:{}}, store.get('runplan',{}));
@@ -4980,7 +5023,7 @@ const rpSave = ()=>store.set('runplan', rplan);
 if(!(rplan.vf>=4 && rplan.vf<=20)) rplan.vf=8;
 const kmh = v => (Math.round(v*2)/2).toLocaleString('it-IT',{maximumFractionDigits:1});
 // velocità consigliate sul tapis roulant, partendo dalla velocità facile scelta (stima)
-function tmSpeed(k, vf){ vf=vf||rplan.vf; return k==='cam' ? '5,5–6,5' : k==='fac' ? kmh(vf) : k==='rec' ? kmh(Math.max(5.5,vf-1.5)) : k==='sog' ? kmh(vf*1.2) : k==='int' ? kmh(vf*1.3) : k==='all' ? kmh(vf*1.4) : ''; }
+function tmSpeed(k, vf){ vf=vf||rplan.vf; return k==='cam' ? '5,5–6,5' : k==='cvl' ? '6,5–7,5' : k==='cpi' ? '4,5–5' : k==='fac' ? kmh(vf) : k==='rec' ? kmh(Math.max(5.5,vf-1.5)) : k==='sog' ? kmh(vf*1.2) : k==='int' ? kmh(vf*1.3) : k==='all' ? kmh(vf*1.4) : ''; }
 const rpKey = (lv,w,d)=>lv+'|'+w+'|'+d;
 const rpGet = (lv,w,d)=>{ const P=RUNPLANS[lv]; return P && P.weeks[w] && P.weeks[w][d]; };
 const segSec = x => x[2] ? Math.round(x[2]*0.36) : x[1];
@@ -5005,8 +5048,10 @@ function rpCue(p, i){ const sg=p.segs[i], T=RSEG[sg[0]];
   if((sg[0]==='int'||sg[0]==='sog'||sg[0]==='all') && hard>1) txt = (sg[0]==='all'?'Allungo ':'Ripetizione ')+k+' di '+hard+'. '+txt;
   if(sg[0]==='int'||sg[0]==='sog'){ const mx=hrMax(); if(mx) txt += ' Battito tra '+Math.round(T.z[0]*mx)+' e '+Math.round(T.z[1]*mx)+'.'; }
   const nx=p.segs[i+1]; if(i===0) txt = 'Settimana '+(p.w+1)+', giorno '+(p.d+1)+'. '+txt;
-  if(p.tm){ const v=tmSpeed(sg[0],p.vf); if(v) txt += sg[0]==='cam' ? ' Velocità tra 5 e mezzo e 6 e mezzo.' : ' Velocità circa '+v.replace(',5',' e mezzo')+' chilometri all\'ora.'; else if(sg[2]) txt += ' Quando il tapis roulant segna la distanza, premi Arrivato.'; }
+  if(p.tm){ const v=tmSpeed(sg[0],p.vf); if(v) txt += sg[0]==='cam' ? ' Velocità tra 5 e mezzo e 6 e mezzo.' : sg[0]==='cvl' ? ' Velocità tra 6 e mezzo e 7 e mezzo.' : sg[0]==='cpi' ? ' Velocità tra 4 e mezzo e 5.' : ' Velocità circa '+v.replace(',5',' e mezzo')+' chilometri all\'ora.'; else if(sg[2]) txt += ' Quando il tapis roulant segna la distanza, premi Arrivato.'; }
   if(!nx && p.segs.length>1) txt += ' È l\'ultima parte.';
+  const rb = sg[0]==='rec' && i>0 && ['int','sog','all'].includes(p.segs[i-1][0]) ? BREATH.dopo : sg[0]==='cpi' && i>0 && p.segs[i-1][0]==='int' ? BREATH.dopo : BREATH[sg[0]];
+  if(rb) txt += ' '+rb;
   return txt; }
 function rpTick(){
   const p=corsa&&corsa.plan; if(!p || corsa.paused || corsa.cd || p.fin) return;
@@ -5018,18 +5063,102 @@ function rpTick(){
   if(sg[2]){ const ml=q.mLeft; if(ml<=1000 && sg[2]>1500 && p.k1!==q.i){ p.k1=q.i; say('Ultimo chilometro, dai!', true); } if(ml<=200 && p.k2!==q.i){ p.k2=q.i; say('Ultimi 200 metri!', true); } }
   else if(L<=3 && L>=1 && p.cd!==q.i+'-'+L){ p.cd=q.i+'-'+L; beep('tick'); }
   if(!sg[2] && sg[1]>=240 && L===60 && p.min!==q.i){ p.min=q.i; say('Ancora un minuto.', true); }
-  if(!sg[2] && sg[1]>=1200 && Math.abs(q.el-sg[1]/2)<0.6 && p.half!==q.i){ p.half=q.i; say('Sei a metà. Continua così, piano.', true); }
+  { const tot=rpTot(p); if(tot>=900 && !p.segs.some(x=>x[2]) && !p.halfAll && q.t>=tot/2 && q.t<tot/2+90 && quietFor(8000)){ p.halfAll=1; say(cfHalf(), true); } }
   if(motOn()){ const tot=rpTot(p), left=tot-q.t; if(tot>900 && !p.segs.some(x=>x[2]) && Math.abs(left-300)<0.6 && !p.m5){ p.m5=1; say(pick(['Ultimi 5 minuti, ce la fai!','Mancano solo 5 minuti. Il più è fatto.','5 minuti alla fine: stai andando alla grande.']), true); }
-    if(sg[0]==='int' && q.el>0 && Math.abs(q.left-30)<0.6 && p.m30!==q.i){ p.m30=q.i; say('Ultimi 30 secondi, tieni duro!', true); } }
+    if(sg[0]==='int' && q.el>0 && Math.abs(q.left-30)<0.6 && p.m30!==q.i && quietFor(5000)){ p.m30=q.i; say('Ultimi 30 secondi, tieni duro!', true); } }
   // consigli dal battito (solo con la fascia o l'orologio collegati)
   const T=RSEG[sg[0]], mx=hrMax();
   if(T.z && mx && hrLive() && q.el>60){ const b=hr.bpm, now=Date.now();
-    if(['cam','fac','rec'].includes(sg[0]) && !(sg[0]==='rec' && q.i>0 && ['int','sog'].includes(p.segs[q.i-1][0])) && b>T.z[1]*mx+3){ if(!p.hiAt) p.hiAt=now; if(now-p.hiAt>20000 && now-(p.warn||0)>60000){ p.warn=now; say('Rallenta: battito '+b+', sei sopra la zona facile.', true); } }
+    if(['cam','fac','rec','cpi','cvl'].includes(sg[0]) && !(sg[0]==='rec' && q.i>0 && ['int','sog'].includes(p.segs[q.i-1][0])) && b>T.z[1]*mx+3){ if(!p.hiAt) p.hiAt=now; if(now-p.hiAt>20000 && now-(p.warn||0)>60000){ p.warn=now; say('Rallenta: battito '+b+', sei sopra la zona facile.', true); } }
     else p.hiAt=0;
     if(sg[0]==='int' && q.el>100 && b<T.z[0]*mx-3 && p.push!==q.i){ p.push=q.i; say('Puoi spingere un po\' di più.', true); }
   }
-  rcTips(p, q, sg);
+  rcTips(p, q, sg); cfTips(p, q, sg);
 }
+/* ---------------- GUIDA A VOCE: RESPIRO, COME STAI ANDANDO, SALITE ----------------
+   - Respiro a tempo coi passi (3:3 piano, 2:2 forte): consiglio pratico degli allenatori, poche prove dirette.
+   - Come stai andando: velocità dal GPS confrontata col tratto prima e col tuo ritmo facile (anche senza fascia).
+   - Salite: stessa fatica, non stessa velocità (Minetti e coll., J Appl Physiol 2002).
+   - Discese: passi corti e frequenti caricano meno ginocchia e anche (Heiderscheit e coll., Med Sci Sports Exerc 2011). */
+const BREATH = {
+ cam:'Respira tranquillo, col naso se ci riesci.',
+ cvl:'Braccia che spingono. Respira a tempo coi passi: 2 passi dentro, 2 fuori.',
+ cpi:'Respira lento e profondo.',
+ fac:'Respira con calma: 3 passi inspiri, 3 passi espiri.',
+ rec:'Respira con calma, spalle basse.',
+ sog:'Respiro regolare: 2 passi inspiri, 2 passi espiri.',
+ int:'Respira forte e a ritmo: 2 passi dentro, 2 fuori. Spalle basse.',
+ all:'Respira sciolto, spalle rilassate.',
+ pro:'Respiro regolare e spalle basse.',
+ dopo:'Ora butta fuori tutta l\'aria, lentamente, e lascia scendere il fiato.'};
+const BREATH2 = {
+ fac:['Ricorda il respiro: 3 passi dentro, 3 fuori.','Spalle basse e braccia morbide. Respiro tranquillo.','Prova a dire una frase ad alta voce: se ci riesci, il ritmo è giusto.','Sguardo avanti, passi leggeri. Respira con calma.'],
+ cam:['Cammina dritto, sguardo avanti, braccia che oscillano.','Respira tranquillo e allunga un po\' il passo.'],
+ cvl:['Braccia piegate che spingono, passi rapidi.'],
+ sog:['Respiro regolare, 2 dentro e 2 fuori. Riesci a dire solo poche parole: è giusto così.'],
+ int:['Spalle basse, mani morbide. Respira a ritmo.']};
+const quietFor = ms => Date.now()-(mic.saidAt||0) > ms;
+const paceV = v => { const t=Math.round(3600/Math.max(1,v)), m=Math.floor(t/60), x=t%60; return m+' minuti'+(x?' e '+x+' secondi':'')+' al chilometro'; };
+function cfHalf(){ const E=corsa.el, sec=corsaSec(); let t='Sei a metà allenamento';
+  if(!(corsa.plan&&corsa.plan.tm) && corsa.m>=300) t += ': '+kmSay(corsa.m).replace(',',' virgola ')+' chilometri fatti, ritmo medio '+paceV(rcSpd(corsa.m,sec));
+  if(E && E.up>=10) t += ', circa '+Math.round(E.up)+' metri di salita';
+  return t+'. Stai andando bene, continua così.'; }
+function cfStatus(p, sg, v){ const k=sg[0];
+  let t='Come stai andando: '+rcKmh(v)+' chilometri all\'ora'+(['fac','sog','int'].includes(k)&&v>=6?', '+paceV(v):'')+'. ';
+  if(k==='fac'){ if(p.ez==null) p.ez=rcEasy(); t += p.ez ? (v>p.ez*1.1 ? 'Più forte del tuo ritmo facile: rallenta un po\'.' : v<p.ez*0.85 ? 'Più piano del solito: va benissimo, oggi conta il tempo.' : 'È il tuo ritmo facile, perfetto.') : 'Se riesci a parlare, il ritmo è giusto.'; }
+  else if(k==='cam') t += v>=5 ? 'Passo svelto, perfetto.' : 'Puoi allungare un po\' il passo.';
+  else if(k==='cvl') t += v>=6 ? 'Ottimo, tieni così.' : 'Prova a camminare più veloce.';
+  else t += 'Tieni così.';
+  return t; }
+function cfTips(p, q, sg){ if(!sg || q.end || sg[2]) return; const k=sg[0], el=q.el, now=Date.now(), live=hrMax()&&hrLive(); p.cf=p.cf||{};
+  const once = (key, gap) => { const a=p.cf[q.i+'|'+key]; if(a && (!gap || now-a<gap)) return false; return true; };
+  const mark = key => { p.cf[q.i+'|'+key]=now; };
+  // 1) correzioni dalla velocità del GPS (anche senza fascia), non in salita o discesa
+  const gpsOk = corsa.win && corsa.win.length && now-corsa.win[corsa.win.length-1].t<6000;
+  const fastSeg = k==='int'||k==='sog';
+  if(!p.tm && gpsOk && !corsa.hill && el>=(fastSeg?25:75) && q.left>(fastSeg?12:25)){ const w=rcWin(p, fastSeg?20:60);
+    if(w && w.s>=(fastSeg?15:50) && w.v>=2){ const v=w.v; let tip=null;
+      if(k==='cam' && v<4.5) tip=['slow','Allunga il passo: cammina più svelto, come se fossi in ritardo.'];
+      else if((k==='cam'||k==='cpi') && v>8.5) tip=['fast','Stai correndo: qui si cammina, così recuperi.'];
+      else if(k==='cpi' && v>6.5) tip=['fast','Rallenta: ora cammina tranquillo e recupera.'];
+      else if(k==='cvl' && v<5.5) tip=['slow','Più veloce! Passi corti e rapidi, braccia che spingono.'];
+      else if(k==='fac' && v<5 && sg[1]>=120) tip=['walk','Stai camminando. Se ce la fai, riparti con una corsetta leggera: anche piano piano va bene.'];
+      else if((k==='int'||k==='sog') && !live && el<130){ const pr=(p.sr||[]).filter(x=>['fac','cam','rec','cpi','cvl'].includes(x[0]) && x[2]>=100).slice(-1)[0];
+        if(pr && v<rcSpd(pr[2],pr[1])*1.05) tip=['push', k==='int' ? 'Accelera! Questo è il tratto veloce: vai più forte di prima.' : 'Un po\' più veloce: ritmo comodamente faticoso.']; }
+      if(tip && once(tip[0], 180000) && quietFor(12000) && rcSay(p, tip[1])) mark(tip[0]); } }
+  // 2) come stai andando: nei tratti lunghi dopo 2 minuti e mezzo, poi ogni 6 minuti
+  if(!p.tm && ['fac','cam','cvl'].includes(k) && sg[1]>=360 && q.left>40){ const st=p.st&&p.st.i===q.i ? p.st : (p.st={i:q.i, at:150});
+    if(el>=st.at && quietFor(15000)){ const w=rcWin(p,60); st.at+=360; if(gpsOk && w && w.s>=50 && w.m>=60) rcSay(p, cfStatus(p, sg, w.v)); } }
+  // 3) promemoria del respiro e della postura nei tratti lunghi (anche sul tapis roulant)
+  const B=BREATH2[k]; if(B && sg[1]>=300 && q.left>40){ const br=p.br&&p.br.i===q.i ? p.br : (p.br={i:q.i, at:(k==='int'||k==='sog')?Math.min(90,sg[1]/2):330, n:0});
+    if(el>=br.at && quietFor(20000)){ br.at+=330; if(rcSay(p, B[br.n%B.length])) br.n++; } }
+}
+// salite e discese dal GPS: l'altezza del GPS sbaglia di 5–20 m, quindi la filtro (media mobile + conto solo cambi di almeno 4 m)
+function elevAdd(c){ const a=c.altitude; if(a==null || !isFinite(a)) return null; if(c.altitudeAccuracy!=null && c.altitudeAccuracy>30) return null;
+  const E=corsa.el||(corsa.el={s:null, ref:null, up:0, dn:0, n:0, h:[]}); E.n++;
+  E.s = E.s==null ? a : E.s + (E.n<6 ? 0.5 : 0.2)*(a-E.s);
+  if(E.n<6) return Math.round(E.s);
+  if(E.ref==null) E.ref=E.s;
+  const d=E.s-E.ref; if(d>=4){ E.up+=d; E.ref=E.s; } else if(d<=-4){ E.dn-=d; E.ref=E.s; }
+  E.h.push([Math.round(corsa.m), Math.round(E.s*10)/10]); if(E.h.length>80) E.h.shift();
+  return Math.round(E.s); }
+function elevGrade(){ const E=corsa&&corsa.el; if(!E || E.h.length<4) return 0; const L=E.h[E.h.length-1];
+  for(let i=E.h.length-2;i>=0;i--){ const d=L[0]-E.h[i][0]; if(d>=120) return d<=260 ? (L[1]-E.h[i][1])/d : 0; } return 0; }
+function hillTick(){ const E=corsa&&corsa.el; if(!E || corsa.cd || corsa.paused) return; const g=elevGrade(), now=Date.now(), prev=corsa.hill||'';
+  const st = g>=0.05 ? 'up' : g<=-0.05 ? 'dn' : Math.abs(g)<0.02 ? '' : prev; if(st===prev) return; corsa.hill=st;
+  const p=corsa.plan, sg=p && !p.fin && p.i>=0 ? p.segs[p.i] : null, walk = sg ? ['cam','cvl','cpi'].includes(sg[0]) : (corsa.spd||0)<7;
+  const ok = now-(corsa.hillAt||0)>90000 && quietFor(6000);
+  if(st==='up'){ corsa.hillUp0=E.up; if(ok){ corsa.hillAt=now; say(walk ? 'Inizia una salita. Passi corti e busto un po\' in avanti. Va bene rallentare.' : 'Inizia una salita. Passi corti, braccia che spingono, sguardo avanti. Tieni la stessa fatica, non la stessa velocità: va bene andare più piano.', true); } }
+  else if(st==='dn'){ if(ok){ corsa.hillAt=now; say('Discesa. Passi corti e veloci, piedi sotto il corpo: non frenare coi talloni.', true); } }
+  else if(prev==='up'){ const gn=Math.round(E.up-(corsa.hillUp0||E.up)); if(gn>=8 && quietFor(6000)) say('Salita finita, circa '+gn+' metri. Respira profondo e riprendi il tuo ritmo.', true); } }
+const elevTxt = E => E && E.n>=6 ? `↑ ${Math.round(E.up)} m · ↓ ${Math.round(E.dn)} m` : '';
+// profilo delle salite nel Diario (altezza relativa: il GPS non è preciso sull'altezza sul mare)
+function elevSVG(pts, w=340, h=96){ const P=(pts||[]).filter(p=>p && p.length>2); if(P.length<5) return '';
+  let d=0; const D=[0]; for(let i=1;i<P.length;i++){ d+=hav(P[i-1],P[i]); D.push(d); }
+  const A=P.map(p=>p[2]), mn=Math.min(...A), mx=Math.max(...A); if(mx-mn<3 || d<200) return '';
+  const pad=Math.max(4,(mx-mn)*0.15), lo=mn-pad, hi=mx+pad, X=i=>(40+D[i]/d*(w-48)).toFixed(1), Y=a=>(8+(hi-a)/(hi-lo)*(h-26)).toFixed(1), B=h-18;
+  const line=P.map((p,i)=>X(i)+','+Y(p[2])).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" class="celev" role="img" aria-label="Salite e discese"><polygon points="40,${B} ${line} ${X(P.length-1)},${B}" fill="#2a9d4b30"/><polyline points="${line}" fill="none" stroke="#2a9d4b" stroke-width="2.5" stroke-linejoin="round"/><line x1="40" y1="${B}" x2="${w-8}" y2="${B}" stroke="currentColor" opacity=".25"/><text x="34" y="${+Y(mx)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">+${Math.round(mx-mn)} m</text><text x="34" y="${+Y(mn)+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">0 m</text><text x="40" y="${h-4}" font-size="10" fill="currentColor" opacity=".75">0 km</text><text x="${w-8}" y="${h-4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".75">${kmTxt(d)} km</text></svg>`; }
 /* ---------------- CONSIGLI IN BASE ALL'ANDAMENTO (durante la corsa e tra una corsa e l'altra) ----------------
    - Ritmo facile: confronto col tuo ritmo facile delle corse passate (solo GPS, quando non c'è la fascia).
    - Ripetute regolari: ognuna confrontata con la prima (Abbiss e Laursen, Sports Med 2008: ritmo regolare = meno spreco).
@@ -5064,7 +5193,7 @@ function rcClose(p, t){ if(p.i<0 || !p.s0 || p.cl===p.i) return ''; p.cl=p.i; co
 function rcSay(p, txt){ const now=Date.now(); if(now-(p.tipAt||0)<75000) return false; p.tipAt=now; say(txt, true); return true; }
 function rcTips(p, q, sg){ if(!sg || q.end) return; const T=RSEG[sg[0]], mx=hrMax(), live=mx && hrLive();
   // 1) parti facili troppo veloci (senza fascia, col GPS)
-  if(!p.tm && !live && ['fac','rec'].includes(sg[0]) && sg[1]>=480 && q.el>=150 && (p.fast||0)<3 && Date.now()-(p.fastAt||0)>240000){
+  if(!p.tm && !live && !corsa.hill && ['fac','rec'].includes(sg[0]) && sg[1]>=480 && q.el>=150 && (p.fast||0)<3 && Date.now()-(p.fastAt||0)>240000){
     if(p.ez==null) p.ez=rcEasy(); const w=rcWin(p,120);
     if(p.ez && w && w.m>=200 && w.v>p.ez*1.1){ if(rcSay(p, (p.fast? 'Ancora un po\' veloce. ' : 'Stai andando a '+rcKmh(w.v)+' chilometri all\'ora, più forte del tuo ritmo facile di '+rcKmh(p.ez)+'. ')+'Rallenta: oggi deve essere facile, devi riuscire a parlare.')){ p.fast=(p.fast||0)+1; p.fastAt=Date.now(); } } }
   // 2) ripetute: a metà, confronto con la prima
@@ -5131,7 +5260,7 @@ function rpGuideHTML(){ const p=corsa&&corsa.plan; if(!p) return '';
   return `<div class="card rpguide" id="rpG"><div class="rpgh"><span>${esc(RUNPLANS[p.lv].name)} · Sett. ${p.w+1} · Giorno ${p.d+1}</span><small>${esc(p.t)}</small></div>
     <div class="rpnow"><b id="rpN">–</b><span id="rpL">0:00</span></div><p class="rpz" id="rpZ"></p>
     <div class="rpbar" aria-hidden="true">${p.segs.map(x=>`<i style="flex:${segSec(x)};background:${RSEG[x[0]].c}"></i>`).join('')}<u id="rpC"></u></div>
-    <p class="note" id="rpX"></p>
+    <p class="note" id="rpX"></p><p class="rpsay" id="rpS" aria-live="polite"></p>
     ${p.tm?`<button class="btn small" type="button" id="rpOk" hidden>✓ Arrivato alla distanza</button>
     <div class="hrage"><label for="rpKm">Km sul display del tapis roulant</label><input id="rpKm" inputmode="decimal" placeholder="0,0" value="${corsa.m?kmTxt(corsa.m):''}"></div>`:''}</div>`; }
 function rpPaint(){ const p=corsa&&corsa.plan, el=document.getElementById('rpG'); if(!p||!el) return; const q=rpPos(); if(!q) return;
@@ -5146,6 +5275,7 @@ function rpPaint(){ const p=corsa&&corsa.plan, el=document.getElementById('rpG')
     set('rpX', p.segs.length===1 ? `mancano ${sg[2]?'circa ':''}${fmtDur(Math.max(0,rest))}` : `Parte ${q.i+1} di ${p.segs.length}`+(nx?` · poi ${RSEG[nx[0]].n.toLowerCase()} ${nx[2]?kmSay(nx[2])+' km':fmtDur(nx[1])}`:' · ultima parte')+` · mancano ${sg[2]||p.segs.slice(q.i+1).some(x=>x[2])?'circa ':''}${fmtDur(Math.max(0,rest))}`); }
   const before = p.segs.slice(0,q.end?p.segs.length:q.i).reduce((x,y)=>x+segSec(y),0) + (q.end?0:segSec(p.segs[q.i])*q.fr);
   const c=document.getElementById('rpC'); if(c) c.style.left=Math.min(100,before/tot*100)+'%';
+  set('rpS', mic.said && Date.now()-(mic.saidAt||0)<20000 && !/^Si parte tra/.test(mic.said) ? '🔊 '+mic.said : '');
 }
 function rpPlansHTML(){
   const lv=rplan.lv, P=RUNPLANS[lv], nx=rpNext(lv);
@@ -5159,11 +5289,10 @@ function rpPlansHTML(){
     <p class="rpgl">Dove corri</p><div class="chips" role="group" aria-label="Dove corri"><button class="chip" type="button" data-rptm="0" aria-pressed="${!rplan.tm}">All'aperto (GPS)</button><button class="chip" type="button" data-rptm="1" aria-pressed="${!!rplan.tm}">Tapis roulant</button><button class="chip" type="button" id="rpMot" aria-pressed="${motOn()}">📣 Voce che motiva</button></div>
     ${rplan.tm?`<div class="hrage" style="margin-top:8px"><label for="rpVf">La tua velocità facile (km/h), quella a cui riesci a parlare</label><input id="rpVf" inputmode="decimal" value="${kmh(rplan.vf)}"></div>
     <p class="note" style="margin:6px 0 0">Metti la pendenza all'1%. La voce ti dice la velocità di ogni parte: veloce ${tmSpeed('int')} · soglia ${tmSpeed('sog')} · facile ${tmSpeed('fac')} · recupero ${tmSpeed('rec')} · camminata 5,5–6,5 km/h.</p>`:''}
-    <p class="rpch">Scegli un altro piano</p>
-    <p class="rpgl">Per livello</p><div class="chips" role="group" aria-label="Livello corsa">${Object.keys(RUNPLANS).filter(k=>!RUNPLANS[k].g).map(k=>`<button class="chip" type="button" data-rpl="${k}" aria-pressed="${k===lv}">${RUNPLANS[k].name}</button>`).join('')}</div>
-    <p class="rpgl">Per obiettivo</p><div class="chips" role="group" aria-label="Obiettivo corsa">${Object.keys(RUNPLANS).filter(k=>RUNPLANS[k].g).map(k=>`<button class="chip" type="button" data-rpl="${k}" aria-pressed="${k===lv}">${RUNPLANS[k].name}</button>`).join('')}</div>
+    <p class="rpch">Scegli un programma</p>
+    ${RPGROUPS.map(g=>`<p class="rpgl">${g.n}</p><div class="rpcards" role="group" aria-label="${g.n}">${g.k.map(k=>rpCardHTML(k,g.c)).join('')}</div>`).join('')}
     <details class="more"><summary>Com'è fatto questo piano</summary><p class="note" style="margin:8px 0 0">Basati sugli studi più recenti. La voce ti guida: quando correre, camminare o spingere.</p><p class="lead" style="margin:8px 0 4px">${esc(P.info)}</p><p class="note" style="margin:0 0 8px"><b>${esc(P.days)}</b></p>
-    <div class="rpleg">${['cam','fac','rec','sog','int','all','pro'].map(k=>`<span><u style="background:${RSEG[k].c}"></u>${RSEG[k].n}${RSEG[k].z?' '+Math.round(RSEG[k].z[0]*100)+'–'+Math.round(RSEG[k].z[1]*100)+'%':''}</span>`).join('')}</div>
+    <div class="rpleg">${['cam','cvl','cpi','fac','rec','sog','int','all','pro'].filter(k=>P.weeks.flat().some(x=>x.segs.some(y=>y[0]===k))).map(k=>`<span><u style="background:${RSEG[k].c}"></u>${RSEG[k].n}${RSEG[k].z?' '+Math.round(RSEG[k].z[0]*100)+'–'+Math.round(RSEG[k].z[1]*100)+'%':''}</span>`).join('')}</div>
     ${hrAge()?'':'<p class="note">Scrivi la tua età nella scheda <a href="#corpo">Corpo</a> (o collega il cardio): così l\'app calcola i tuoi battiti per ogni zona.</p>'}</details>
     <details class="more"><summary>Tutte le settimane</summary><div class="rpweeks">${P.weeks.map((W,w)=>`<div class="rpw"><b>Settimana ${w+1}</b>${W.map((s,d)=>{ const k=rpKey(lv,w,d), dn=rplan.done[k];
       return `<div class="rpd${dn?' ok':''}"><span>${dn?'✓':'G'+(d+1)}</span><p>${esc(s.t)} <small>· ${Math.round(rpTot(s)/60)}'</small></p><button class="btn ghost small" type="button" data-rpgo="${w}|${d}" aria-label="Inizia settimana ${w+1} giorno ${d+1}">▶</button><button class="btn ghost small" type="button" data-rpok="${k}" aria-label="${dn?'Segna da fare':'Segna come fatta'}">${dn?'↺':'✓'}</button></div>`; }).join('')}</div>`).join('')}</div></details>
@@ -5201,7 +5330,7 @@ function runProgress(){
     <p class="note" style="margin:4px 0 0">Km per settimana, ultime 8 settimane</p></div>`;
 }
 function lapRows(L, K){ let c=0; return (L||[]).map((l,i)=>{ c+=l; const t=(K&&K[i]&&K[i].s)||c; return `<div class="clap"><span>Km ${i+1}</span><b>${fmtDur(l)}</b><i>totale ${fmtDur(t)}</i></div>`; }).join(''); }
-function runDetail(w){ const r=w.run; return `<p>Tempo finale <b>${fmtDur(r.sec)}</b> · <b>${kmTxt(r.m)} km</b> · media <b>${(r.m/Math.max(1,r.sec)*3.6).toLocaleString('it-IT',{maximumFractionDigits:1})} km/h</b>${r.vmax?` · max <b>${r.vmax.toLocaleString('it-IT')} km/h</b>`:''} · passo <b>${paceTxt(r.sec,r.m)} /km</b> · <b>${r.kcal!=null?r.kcal:kcalOf(r.m)} kcal</b></p>${(r.laps||[]).length?`<div class="claps">${lapRows(r.laps,r.kms)}</div>`:''}${pathSVG(r.pts,340,190,r.kms)}`; }
+function runDetail(w){ const r=w.run; return `<p>Tempo finale <b>${fmtDur(r.sec)}</b> · <b>${kmTxt(r.m)} km</b> · media <b>${(r.m/Math.max(1,r.sec)*3.6).toLocaleString('it-IT',{maximumFractionDigits:1})} km/h</b>${r.vmax?` · max <b>${r.vmax.toLocaleString('it-IT')} km/h</b>`:''} · passo <b>${paceTxt(r.sec,r.m)} /km</b> · <b>${r.kcal!=null?r.kcal:kcalOf(r.m)} kcal</b>${r.up!=null?` · salita <b>↑ ${r.up} m</b> · discesa <b>↓ ${r.dn} m</b>`:''}</p>${(r.laps||[]).length?`<div class="claps">${lapRows(r.laps,r.kms)}</div>`:''}${pathSVG(r.pts,340,190,r.kms)}${elevSVG(r.pts)}`; }
 
 function viewDiary(){
   view='diary'; brand(); setTab('progressi');
