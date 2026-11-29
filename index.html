@@ -7691,6 +7691,7 @@ function viewAltro(){
   $app.innerHTML = `<section class="view">
     <div><h1 style="font-size:40px;text-transform:uppercase">Altro</h1></div>
     <div class="list">
+      ${row('#community','👥','Community','Chat, amici, gruppi di corsa e chi corre vicino')}
       ${row('#coach','🧠','Mental coach', coachOn()?'Attivo · obiettivi, sagoma, il tuo perché':'Spento · una voce che ti motiva, se vuoi')}
       ${row('#dieta','🍎','Alimentazione','Il piano del nutrizionista, acqua, consigli')}
       ${row('#integratori','💊','Integratori', integOn()?'Attivo · '+(INTEG.items.length?INTEG.items.length+(INTEG.items.length===1?' integratore':' integratori'):'fotografa l\'etichetta'):'Spento · dalla foto dell\'etichetta, quando e come prenderli')}
@@ -7737,6 +7738,7 @@ function route(soft){
     if(h.startsWith('test-')) return viewTestEx(h.slice(5));
     if(h==='importa') return viewImport();
     if(h==='corsa') return viewCorsa();
+    if(h.startsWith('community') && typeof viewCommunity==='function') return viewCommunity(h.slice(9));
     if(h==='sessioni') return viewSessions();
     if(h==='sessioni-palestra') return viewSessions('palestra');
     if(h==='sessioni-casa') return viewSessions('casa');
@@ -7773,4 +7775,5 @@ initDb();
 if('serviceWorker' in navigator){ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
 </script>
+<script src="community.js"></script>
 </body></html>

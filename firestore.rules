@@ -1,0 +1,169 @@
+rules_version = '2';
+// Fortivo Run · Community corridori: regole di sicurezza del database (Firebase › Firestore › Regole).
+// Copia tutto questo testo nella scheda "Regole" e premi "Pubblica".
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function today() { return int(request.time.toMillis() / 86400000); }
+    function keysOnly(ks) { return request.resource.data.keys().hasOnly(ks); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function hasProfile() { return exists(/databases/$(database)/documents/users/$(me())); }
+    function chatOf(cid) { return get(/databases/$(database)/documents/chats/$(cid)).data; }
+    function friends(pid) {
+      return exists(/databases/$(database)/documents/reqs/$(pid))
+        && get(/databases/$(database)/documents/reqs/$(pid)).data.ok == true;
+    }
+    function blockedBy(uid) {
+      return exists(/databases/$(database)/documents/priv/$(uid))
+        && me() in get(/databases/$(database)/documents/priv/$(uid)).data.blocked;
+    }
+    // limiti giornalieri (30 messaggi, 4 vocali): ogni invio deve far salire di 1 il contatore di oggi
+    function bumped(k) {
+      let qp = /databases/$(database)/documents/quota/$(me());
+      let after = getAfter(qp).data;
+      let before = exists(qp) ? get(qp).data : {'d': -1};
+      return after.d == today() && after[k] == (before.d == today() ? before[k] : 0) + 1;
+    }
+
+    // profilo pubblico: nickname e foto (mai nome vero o email)
+    match /users/{uid} {
+      allow read: if signed();
+      allow create, update: if signed() && me() == uid
+        && keysOnly(['nick', 'photo', 'plan', 'last', 't', 'age16'])
+        && request.resource.data.age16 == true
+        && request.resource.data.nick is string
+        && getAfter(/databases/$(database)/documents/nicks/$(request.resource.data.nick)).data.uid == uid
+        && (!('photo' in request.resource.data) || (request.resource.data.photo is string && request.resource.data.photo.size() < 40000));
+      allow delete: if signed() && me() == uid;
+    }
+    // nickname unici
+    match /nicks/{nick} {
+      allow read: if signed();
+      allow create: if signed() && nick.matches('^[a-z0-9_.]{3,20}$')
+        && keysOnly(['uid']) && request.resource.data.uid == me();
+      allow delete: if signed() && resource.data.uid == me();
+    }
+    // privato: chi ho bloccato
+    match /priv/{uid} {
+      allow read, write: if signed() && me() == uid;
+    }
+    match /quota/{uid} {
+      allow read: if signed() && me() == uid;
+      allow create, update: if signed() && me() == uid
+        && keysOnly(['d', 'n', 'a'])
+        && request.resource.data.d == today()
+        && request.resource.data.n is int && request.resource.data.a is int
+        && request.resource.data.n <= 30 && request.resource.data.a <= 4
+        && ((resource == null || resource.data.d != today())
+            ? (request.resource.data.n <= 1 && request.resource.data.a <= 1)
+            : (request.resource.data.n >= resource.data.n && request.resource.data.n <= resource.data.n + 1
+               && request.resource.data.a >= resource.data.a && request.resource.data.a <= resource.data.a + 1));
+    }
+    // richieste di amicizia: un documento per coppia ("uidA_uidB" in ordine)
+    match /reqs/{pid} {
+      allow read: if signed() && (resource == null || me() == resource.data.from || me() == resource.data.to);
+      allow create: if signed() && hasProfile()
+        && keysOnly(['from', 'to', 'ok', 't'])
+        && request.resource.data.from == me() && request.resource.data.ok == false
+        && request.resource.data.to != me()
+        && request.resource.data.t == request.time
+        && (pid == me() + '_' + request.resource.data.to || pid == request.resource.data.to + '_' + me())
+        && exists(/databases/$(database)/documents/users/$(request.resource.data.to))
+        && !blockedBy(request.resource.data.to);
+      allow update: if signed() && resource.data.to == me()
+        && changed().hasOnly(['ok', 't']) && request.resource.data.ok == true;
+      allow delete: if signed() && (me() == resource.data.from || me() == resource.data.to);
+    }
+    // chat: a due ("dm", solo tra amici) o di gruppo (pubblico o privato con link d'invito)
+    match /chats/{cid} {
+      allow read: if signed() && (resource == null || me() in resource.data.members || resource.data.pub == true);
+      allow create: if signed() && hasProfile() && request.resource.data.read is map && (
+        (request.resource.data.type == 'dm'
+          && keysOnly(['type', 'members', 'read', 'last', 't'])
+          && request.resource.data.members.size() == 2 && me() in request.resource.data.members
+          && friends(cid)
+          && request.resource.data.members.hasAll([get(/databases/$(database)/documents/reqs/$(cid)).data.from, get(/databases/$(database)/documents/reqs/$(cid)).data.to]))
+        || (request.resource.data.type == 'group'
+          && keysOnly(['type', 'members', 'read', 'last', 't', 'name', 'pub', 'owner'])
+          && request.resource.data.owner == me() && request.resource.data.members == [me()]
+          && request.resource.data.name is string && request.resource.data.name.size() >= 3 && request.resource.data.name.size() <= 40
+          && request.resource.data.pub is bool));
+      allow update: if signed() && (
+        // un membro: ultimo messaggio, "letto", uscire dal gruppo (o il creatore toglie qualcuno)
+        (me() in resource.data.members
+          && changed().hasOnly(['last', 'read', 'members'])
+          && request.resource.data.read.diff(resource.data.read).affectedKeys().hasOnly([me()])
+          && (request.resource.data.members == resource.data.members
+              || (resource.data.type == 'group' && resource.data.members.hasAll(request.resource.data.members)
+                  && (resource.data.owner == me() || request.resource.data.members == resource.data.members.removeAll([me()])))))
+        // entrare in un gruppo (pubblico, o privato con il link d'invito): max 50 persone
+        || (resource.data.type == 'group' && !(me() in resource.data.members) && hasProfile()
+          && changed().hasOnly(['members'])
+          && resource.data.members.size() < 50
+          && request.resource.data.members.size() == resource.data.members.size() + 1
+          && request.resource.data.members.hasAll(resource.data.members)
+          && me() in request.resource.data.members));
+      allow delete: if signed() && resource.data.type == 'group' && resource.data.owner == me();
+
+      // messaggi: max 300 caratteri, 30 al giorno; si cancellano dopo 7 giorni o subito da chi li ha scritti (per tutti)
+      match /msgs/{mid} {
+        allow read: if signed() && (me() in chatOf(cid).members || chatOf(cid).pub == true);
+        allow create: if signed() && me() in chatOf(cid).members
+          && keysOnly(['u', 'x', 't', 'au', 'po', 'v'])
+          && (!('po' in request.resource.data) || (request.resource.data.po.keys().hasOnly(['o'])
+              && request.resource.data.po.o is list && request.resource.data.po.o.size() >= 2 && request.resource.data.po.o.size() <= 4
+              && request.resource.data.v == {}))
+          && request.resource.data.u == me()
+          && request.resource.data.t == request.time
+          && request.resource.data.x is string && request.resource.data.x.size() <= 300
+          && (!('au' in request.resource.data) || (request.resource.data.au is int && request.resource.data.au >= 1 && request.resource.data.au <= 35))
+          && (chatOf(cid).type != 'dm' || friends(cid))
+          && bumped('n');
+        // sondaggi: ognuno cambia solo il proprio voto
+        allow update: if signed() && me() in chatOf(cid).members && 'po' in resource.data
+          && changed().hasOnly(['v'])
+          && request.resource.data.v.diff(resource.data.v).affectedKeys().hasOnly([me()])
+          && (!(me() in request.resource.data.v) || (request.resource.data.v[me()] is int
+              && request.resource.data.v[me()] >= 0 && request.resource.data.v[me()] < resource.data.po.o.size()));
+        allow delete: if signed() && (resource.data.u == me()
+          || (me() in chatOf(cid).members && resource.data.t < request.time - duration.value(7, 'd')));
+      }
+      // vocali: max 35 secondi, 4 al giorno, compressi (stanno nel database, non serve lo spazio file a pagamento)
+      match /audio/{mid} {
+        allow read: if signed() && (me() in chatOf(cid).members || chatOf(cid).pub == true);
+        allow create: if signed() && me() in chatOf(cid).members
+          && keysOnly(['u', 'b', 't'])
+          && request.resource.data.u == me()
+          && request.resource.data.t == request.time
+          && request.resource.data.b is string && request.resource.data.b.size() <= 160000
+          && getAfter(/databases/$(database)/documents/chats/$(cid)/msgs/$(mid)).data.au is int
+          && bumped('a');
+        allow delete: if signed() && (resource.data.u == me()
+          || (me() in chatOf(cid).members && resource.data.t < request.time - duration.value(7, 'd')));
+      }
+      // posizione esatta durante la corsa: la vedono solo i membri del gruppo
+      match /live/{uid} {
+        allow read: if signed() && me() in chatOf(cid).members;
+        allow create, update: if signed() && me() == uid && me() in chatOf(cid).members
+          && keysOnly(['lat', 'lng', 'km', 't'])
+          && request.resource.data.t == request.time;
+        allow delete: if signed() && me() == uid;
+      }
+    }
+    // posizione "Tutti": solo la zona (circa 1 km), mai il punto esatto
+    match /live/{uid} {
+      allow read: if signed();
+      allow create, update: if signed() && me() == uid && hasProfile()
+        && keysOnly(['cell', 'lat', 'lng', 'km', 't'])
+        && request.resource.data.t == request.time;
+      allow delete: if signed() && me() == uid;
+    }
+    // segnalazioni: le legge solo chi gestisce l'app (dalla console Firebase)
+    match /reports/{id} {
+      allow create: if signed() && keysOnly(['by', 'who', 'cid', 'mid', 'x', 'why', 't'])
+        && request.resource.data.by == me() && request.resource.data.t == request.time
+        && request.resource.data.x is string && request.resource.data.x.size() <= 400;
+    }
+  }
+}
