@@ -10,7 +10,8 @@
    Server: Firebase (piano gratuito). Le regole di sicurezza sono in firestore.rules. */
 
 // Incolla qui il blocco firebaseConfig del progetto Firebase (console.firebase.google.com › Impostazioni progetto › Le tue app).
-const COM_CFG = null;
+const COM_CFG = { apiKey: 'AIzaSyDDR7v6Sfc-zDuUBpb1iFyrybR3sQpOcQg', authDomain: 'fortivo-run.firebaseapp.com', projectId: 'fortivo-run',
+  storageBucket: 'fortivo-run.firebasestorage.app', messagingSenderId: '851662747472', appId: '1:851662747472:web:3c5ebfaee80a3f3df85e55' };
 const COM_LIM = { len: 300, day: 30, audio: 4, sec: 35, days: 7, minM: 400, group: 50 };
 const COM_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const COM_EMU = (()=>{ try{ return localStorage.getItem('pf-com-emu')==='1'; }catch(e){ return false; } })();
