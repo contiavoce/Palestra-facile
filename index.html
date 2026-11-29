@@ -578,11 +578,18 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--blue) 16%
 .rcleg{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 2px 0}.rcbox .chips{display:flex;gap:8px;flex-wrap:wrap}.rcbox .cbtns{display:flex;gap:8px;justify-content:flex-end}.rcbox .btn[disabled]{opacity:.45}
 .rplans .chips{display:flex;gap:8px;flex-wrap:wrap}
 .rpcards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 8px;margin:0 -6px;scrollbar-width:none}.rpcards::-webkit-scrollbar{display:none}
-.rpcard{flex:0 0 74%;max-width:270px;scroll-snap-align:start;position:relative;text-align:left;display:grid;gap:3px;align-content:end;min-height:156px;padding:14px;border-radius:16px;border:0;color:#fff;background:var(--c);background:linear-gradient(155deg,var(--c) 0%,color-mix(in srgb,var(--c) 40%,#0b0d10) 100%);font:inherit;cursor:pointer;overflow:hidden;box-shadow:0 2px 8px #0002}
-.rpcard .rpic{position:absolute;right:10px;top:4px;font-size:50px;line-height:1.1;font-family:var(--display);font-weight:800;opacity:.92;letter-spacing:-.02em}
-.rpcard small{color:#c9ff8a;font-weight:700;font-size:15px}.rpcard b{font-family:var(--display);font-size:25px;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
-.rpcard i{font-style:normal;font-size:13px;opacity:.92}.rpcard em{position:absolute;left:10px;top:10px;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
-.rpcard.on{outline:3px solid var(--fg);outline-offset:2px}
+.rpcard{flex:0 0 80%;max-width:300px;scroll-snap-align:start;position:relative;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-height:212px;padding:14px 14px 12px;border-radius:20px;border:0;color:#fff;font:inherit;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:0 6px 16px -6px #0006;background-color:var(--c);
+ background-image:linear-gradient(115deg,transparent 0 46%,#ffffff1f 46% 60%,transparent 60% 100%),linear-gradient(115deg,transparent 0 66%,#ffffff14 66% 74%,transparent 74%),radial-gradient(circle at 85% 20%,#ffffff33 0,transparent 55%),linear-gradient(160deg,var(--c) 0%,color-mix(in srgb,var(--c) 35%,#06080b) 100%)}
+.rpcard::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#ffffff2e 1.2px,transparent 1.6px) 0 0/14px 14px;-webkit-mask:linear-gradient(200deg,#000 0,transparent 45%);mask:linear-gradient(200deg,#000 0,transparent 45%)}
+.rpcard .rpfig{position:absolute;right:6px;top:8px;width:92px;height:auto;z-index:-1;opacity:.95;filter:drop-shadow(0 3px 6px #0004)}
+.rpcard .rpbig{position:absolute;right:12px;top:6px;z-index:-1;font-family:var(--display);font-weight:800;font-size:76px;line-height:1;color:#fff;letter-spacing:-.03em;text-shadow:0 4px 14px #0005;font-style:italic}
+.rpcard small{color:#d4ff8f;font-weight:700;font-size:15px}.rpcard b{font-family:var(--display);font-size:26px;text-transform:uppercase;line-height:1.02;letter-spacing:.01em;max-width:78%;text-shadow:0 1px 8px #0004}
+.rpcard i{font-style:normal;font-size:13px;opacity:.95}.rpcard em{position:absolute;left:12px;top:12px;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}.rpcard em.nw{background:#0009;color:#d4ff8f}
+.rpss{display:grid;gap:3px;margin:6px 0 2px}.rpsb{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;background:#fff3}.rpsb i{display:block;min-width:2px;opacity:1;box-shadow:inset 0 0 0 1px #fff5}.rpsl{font-size:12px;opacity:.9}
+.rplv{display:flex;align-items:center;gap:6px}.rpdots{display:inline-flex;gap:3px}.rpdots u{width:7px;height:7px;border-radius:50%;background:#fff4;text-decoration:none}.rpdots u.f{background:#fff}
+.rpprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0003}.rpprog u{display:block;height:100%;background:#d4ff8f}
+.rpdotsrow{display:flex;justify-content:center;gap:6px;margin:0 0 4px}.rpdotsrow u{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}.rpdotsrow u.on{width:20px;background:var(--fg)}
+.rpcard.on{outline:3px solid var(--fg);outline-offset:2px}.rpcard:active{transform:scale(.98)}
 .celev{display:block;width:100%;height:auto;margin-top:6px;color:var(--fg)}.cpar .cel:empty{display:none}.crun .cpar{flex-wrap:wrap}.cpar .cel{font-weight:700;font-variant-numeric:tabular-nums;text-transform:none!important;letter-spacing:0!important}
 .rpsay{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--sunk);font-size:14px;line-height:1.3}.rpsay:empty{display:none}.rpgl{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .rpnext{display:grid;gap:4px;background:var(--sunk);border-radius:14px;padding:12px;margin:0 0 10px}.rpnext span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.rpnext b{font-size:19px}.rpnext i{font-style:normal;color:var(--muted);font-size:14px;margin-bottom:6px}
@@ -4984,9 +4991,25 @@ const RPGROUPS = [
  {n:'Dimagrisci e brucia grassi', k:['dim','z2','hiit'], c:'#c8361f'},
  {n:'Corri più forte', k:['intermedio','esperto'], c:'#2f5fb3'},
  {n:'Prepara una gara', k:['k5','k10','k21'], c:'#7a3fb0'}];
-function rpCardHTML(k, c){ const P=RUNPLANS[k], T=P.weeks.flat().map(rpTot), mn=Math.round(Math.min(...T)/60), mx=Math.round(Math.max(...T)/60), dw=Math.max(...P.weeks.map(w=>w.length));
-  const dn=Object.keys(rplan.done).filter(x=>x.startsWith(k+'|')).length, on=k===rplan.lv;
-  return `<button type="button" class="rpcard${on?' on':''}" data-rpl="${k}" style="--c:${c}" aria-pressed="${on}"><span class="rpic" aria-hidden="true">${P.ic}</span>${on?'<em>Il tuo programma</em>':''}<small>${mn===mx?mn:mn+'–'+mx} min</small><b>${esc(P.name)}</b><i>${P.weeks.length} settimane · ${dw} volte a settimana</i><i>${P.lvl}${dn?' · fatte '+dn+' di '+T.length:''}</i></button>`; }
+// figure disegnate da noi (niente foto): camminata, corsa, scatto
+const RPFIG = {
+ walk:[[52,14],[[52,26],[50,64]],[[52,32],[61,49],[64,62]],[[52,32],[44,49],[41,61]],[[50,64],[59,86],[64,108]],[[50,64],[43,86],[34,106]]],
+ run:[[60,15],[[56,27],[47,61]],[[54,33],[69,46],[80,37]],[[54,33],[39,42],[31,57]],[[47,61],[64,78],[57,103]],[[47,61],[34,82],[15,88]]],
+ sprint:[[70,19],[[63,30],[45,58]],[[61,35],[78,41],[87,29]],[[61,35],[44,37],[33,26]],[[45,58],[68,68],[66,93]],[[45,58],[29,78],[7,77]]]};
+function rpFigSVG(f){ const F=RPFIG[f], pl=a=>a.map(p=>p.join(',')).join(' ');
+  return `<svg class="rpfig" viewBox="0 0 100 116" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${F.slice(1).map(l=>`<polyline points="${pl(l)}"/>`).join('')}</g><circle cx="${F[0][0]}" cy="${F[0][1]}" r="10" fill="#fff"/></svg>`; }
+const RPCARD = {principiante:['run',''], cam:['walk',''], dim:['walk',''], z2:['run',''], hiit:['sprint',''], intermedio:['run',''], esperto:['sprint',''], k5:['run','5K'], k10:['run','10K'], k21:['run','21K']};
+const RPNEW = ['cam','z2','hiit'];
+function rpCardHTML(k, c){ const P=RUNPLANS[k], T=P.weeks.flat().map(rpTot), T2=P.weeks.flat().filter(x=>!x.segs.some(y=>y[2])).map(rpTot), mn=Math.round(Math.min(...T2)/60), mx=Math.round(Math.max(...T2)/60), dw=Math.max(...P.weeks.map(w=>w.length));
+  const dn=Object.keys(rplan.done).filter(x=>x.startsWith(k+'|')).length, on=k===rplan.lv, nx=rpNext(k), ss=nx?P.weeks[nx[0]][nx[1]]:P.weeks[0][0], st=rpTot(ss), [fig,big]=RPCARD[k]||['run',''];
+  const bar = ss.segs.map(x=>`<i style="flex:${segSec(x)};background:${RSEG[x[0]].c}"></i>`).join('');
+  return `<button type="button" class="rpcard${on?' on':''}" data-rpl="${k}" style="--c:${c}" aria-pressed="${on}">
+    ${big?`<span class="rpbig" aria-hidden="true">${big}</span>`:rpFigSVG(fig)}
+    ${on?'<em>✓ Il tuo programma</em>':RPNEW.includes(k)?'<em class="nw">● Nuovo</em>':''}
+    <small>${mn===mx?mn:mn+'–'+mx} min</small><b>${esc(P.name)}</b><i>${P.weeks.length} settimane · ${dw} volte a settimana</i>
+    <span class="rpss"><span class="rpsb">${bar}</span><span class="rpsl">${nx?(dn?'Prossima':'Prima seduta'):'Completato 🎉'} · ${Math.round(st/60)} min</span></span>
+    <i class="rplv"><span class="rpdots" aria-hidden="true">${[1,2,3].map(n=>`<u class="${n<=({Facile:1,Medio:2,Difficile:3}[P.lvl]||1)?'f':''}"></u>`).join('')}</span>${P.lvl}${dn?' · fatte '+dn+' di '+T.length:''}</i>
+    ${dn?`<span class="rpprog" aria-hidden="true"><u style="width:${Math.round(dn/T.length*100)}%"></u></span>`:''}</button>`; }
 const SCI_RUN = `<div class="sci">
   <p>${pill('s')}<b>80% facile, 20% duro.</b> Gli atleti di resistenza più forti fanno circa l'80% degli allenamenti piano e il 20% duro. Negli studi questo schema migliora il fiato almeno quanto, o più, di fare tutto a ritmo medio.<cite>Seiler e Kjerland, Scand J Med Sci Sports 2006 · Stöggl e Sperlich, Front Physiol 2014 · Rosenblat e coll., J Strength Cond Res 2019 (meta-analisi)</cite></p>
   <p>${pill('s')}<b>Intervalli 4 × 4 minuti.</b> 4 minuti forte (85–95% del battito massimo) con 3 minuti di recupero leggero: hanno migliorato il VO2max più della corsa lunga e lenta a parità di fatica.<cite>Helgerud e coll., Med Sci Sports Exerc 2007 · Milanović e coll., Sports Med 2015 (meta-analisi)</cite></p>
@@ -5290,7 +5313,7 @@ function rpPlansHTML(){
     ${rplan.tm?`<div class="hrage" style="margin-top:8px"><label for="rpVf">La tua velocità facile (km/h), quella a cui riesci a parlare</label><input id="rpVf" inputmode="decimal" value="${kmh(rplan.vf)}"></div>
     <p class="note" style="margin:6px 0 0">Metti la pendenza all'1%. La voce ti dice la velocità di ogni parte: veloce ${tmSpeed('int')} · soglia ${tmSpeed('sog')} · facile ${tmSpeed('fac')} · recupero ${tmSpeed('rec')} · camminata 5,5–6,5 km/h.</p>`:''}
     <p class="rpch">Scegli un programma</p>
-    ${RPGROUPS.map(g=>`<p class="rpgl">${g.n}</p><div class="rpcards" role="group" aria-label="${g.n}">${g.k.map(k=>rpCardHTML(k,g.c)).join('')}</div>`).join('')}
+    ${RPGROUPS.map(g=>`<p class="rpgl">${g.n}</p><div class="rpcards" role="group" aria-label="${g.n}">${g.k.map(k=>rpCardHTML(k,g.c)).join('')}</div><div class="rpdotsrow" aria-hidden="true">${g.k.map((k,i)=>`<u class="${i?'':'on'}"></u>`).join('')}</div>`).join('')}
     <details class="more"><summary>Com'è fatto questo piano</summary><p class="note" style="margin:8px 0 0">Basati sugli studi più recenti. La voce ti guida: quando correre, camminare o spingere.</p><p class="lead" style="margin:8px 0 4px">${esc(P.info)}</p><p class="note" style="margin:0 0 8px"><b>${esc(P.days)}</b></p>
     <div class="rpleg">${['cam','cvl','cpi','fac','rec','sog','int','all','pro'].filter(k=>P.weeks.flat().some(x=>x.segs.some(y=>y[0]===k))).map(k=>`<span><u style="background:${RSEG[k].c}"></u>${RSEG[k].n}${RSEG[k].z?' '+Math.round(RSEG[k].z[0]*100)+'–'+Math.round(RSEG[k].z[1]*100)+'%':''}</span>`).join('')}</div>
     ${hrAge()?'':'<p class="note">Scrivi la tua età nella scheda <a href="#corpo">Corpo</a> (o collega il cardio): così l\'app calcola i tuoi battiti per ogni zona.</p>'}</details>
@@ -5299,6 +5322,10 @@ function rpPlansHTML(){
     <details class="more"><summary>Da dove vengono questi piani</summary>${SCI_RUN}</details></div>`;
 }
 function rpBind(){
+  $app.querySelectorAll('.rpcards').forEach(row=>{ const dots=row.nextElementSibling, cards=[...row.children];
+    const upd=()=>{ const i=Math.round(row.scrollLeft/Math.max(1,(cards[1]||cards[0]).offsetLeft-cards[0].offsetLeft)); if(dots) [...dots.children].forEach((u,j)=>u.classList.toggle('on', j===Math.min(cards.length-1,i))); };
+    const sel=row.querySelector('.rpcard.on'); if(sel && sel!==cards[0]) row.scrollLeft=sel.offsetLeft-cards[0].offsetLeft;
+    row.addEventListener('scroll', upd, {passive:true}); upd(); });
   const okb=document.getElementById('rpOk'); if(okb) okb.onclick=()=>{ const q=rpPos(); if(q&&!q.end){ corsa.plan.ok=q.i; corsaSave(); rpTick(); corsaPaint(); } };
   const ki=document.getElementById('rpKm'); if(ki) ki.onchange=()=>{ const v=parseFloat(ki.value.replace(',','.')); if(v>=0&&v<100){ corsa.m=Math.round(v*1000); corsaSave(); corsaPaint(); } };
   const mb=document.getElementById('rpMot'); if(mb) mb.onclick=()=>{ rplan.mot=!motOn(); rpSave(); keepScroll(viewCorsa); };
