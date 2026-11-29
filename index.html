@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Palestra Facile</title>
+<title>Fortivo Run</title>
 <meta name="theme-color" content="#EEF0EE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Palestra">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192-v2.png">
-<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<link rel="icon" href="icon-192-v3.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
 <script src="lingua.js"></script>
 <style>@font-face {
   font-family: 'Barlow';
@@ -98,6 +98,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
 .brand{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand .logo{width:32px;height:32px;border-radius:9px;object-fit:cover;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .plates{display:flex;gap:3px;align-items:center}
 .plates i{display:block;width:6px;border-radius:2px}
 .plates i:nth-child(1){height:22px;background:var(--red)}
@@ -3016,7 +3017,7 @@ let pacerTimer=null, tick=null, wake=null, edit=null;
 let run = store.get('run',null), lastSaid = '';
 const saveRun = ()=> run ? store.set('run',run) : store.del('run');
 
-function brand(){ $top.innerHTML = '<div class="brand"><span class="plates" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Palestra Facile</div><span class="sync" id="sync"></span><a class="gear" href="#impostazioni" aria-label="Impostazioni" title="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>'; paintSync(); }
+function brand(){ $top.innerHTML = '<div class="brand"><img class="logo" src="icon-192-v3.png" alt="">Fortivo Run</div><span class="sync" id="sync"></span><a class="gear" href="#impostazioni" aria-label="Impostazioni" title="Impostazioni"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>'; paintSync(); }
 function backBar(label, href){
   $top.innerHTML = `<a class="back" href="${href}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>${esc(label)}</a><span class="sync" id="sync"></span>`; paintSync();
 }
@@ -4279,7 +4280,7 @@ let VOL = AU.mvol!=null ? AU.mvol : 1; const DUCK = .3;
 function mEl(){ if(!music.el){ const a=new Audio(); a.preload='auto'; a.onended=()=>mNext(); a.onplay=a.onpause=()=>paintMbar(); music.el=a; } return music.el; }
 async function mLoad(i){ const s=music.list[i]; if(!s) return false; const blob=await mdb.get(s.id); if(!blob) return false;
   if(music.url) URL.revokeObjectURL(music.url); music.url=URL.createObjectURL(blob); const a=mEl(); a.src=music.url; music.i=i; music.loaded=true;
-  try{ if('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:s.name, artist:'Palestra Facile', artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]}); }catch(e){}
+  try{ if('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({title:s.name, artist:'Fortivo Run', artwork:[{src:'icon-512-v3.png',sizes:'512x512',type:'image/png'}]}); }catch(e){}
   return true; }
 async function mPlay(i){ if(!music.list.length) return; if(i!=null || !music.loaded){ if(!(await mLoad(i!=null?i:Math.min(music.i,music.list.length-1)))) return; }
   const a=mEl(); a.volume=VOL; try{ await a.play(); }catch(e){} paintMbar(); }
@@ -5654,7 +5655,7 @@ async function bkSave(){
 async function bkShare(){
   const data = await bkBuild();
   const file = new File([JSON.stringify(data)], bkName(), {type:'application/json'});
-  if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Backup Palestra Facile'}); bkSetT('pf-bklast', Date.now()); return true; }
+  if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Backup Fortivo Run'}); bkSetT('pf-bklast', Date.now()); return true; }
   return false;
 }
 /* unisce senza cancellare niente: aggiunge ciò che manca, le liste con id vengono unite */
@@ -5672,7 +5673,7 @@ function bkMerge(cur, add){
   return cur;
 }
 async function bkRestore(d){
-  if(!d || d.app!=='palestra-facile') return 'Questo file non è un backup di Palestra Facile.';
+  if(!d || d.app!=='palestra-facile') return 'Questo file non è un backup di Fortivo Run.';
   let before = S.workouts.length;
   if(d.ls){
     Object.keys(d.ls).forEach(k=>{ if(!k.startsWith('pf-') || BK_SKIP(k)) return;
@@ -5759,7 +5760,7 @@ function bindBackup(){
   };
   document.getElementById('bkLoad').onclick = async ()=>{
     let d; try{ d = JSON.parse(document.getElementById('bkText').value.trim()); }catch(e){ d=null; }
-    if(!d || d.app!=='palestra-facile'){ msg('Questo testo non è un backup di Palestra Facile. Incolla tutto il testo copiato.'); return; }
+    if(!d || d.app!=='palestra-facile'){ msg('Questo testo non è un backup di Fortivo Run. Incolla tutto il testo copiato.'); return; }
     bkDone(await bkRestore(d));
   };
 }
@@ -6033,7 +6034,7 @@ function viewImport(){
     <label class="btn ghost big" style="width:100%"><input id="impGal" type="file" accept="image/*" hidden>🖼️ Scegli una foto dalla galleria</label>
     <p class="err" id="impMsg" hidden></p>
     <div class="card" style="padding:14px"><b>✍️ Scheda scritta a mano?</b>
-      <p class="muted" style="font-size:15px;margin:8px 0 0">La scrittura a mano la legge meglio Google Lens. Apri la foto con <b>Google Lens</b>, premi <b>Testo</b>, poi <b>Seleziona tutto</b> e <b>Condividi</b> → <b>Palestra Facile</b>. Oppure premi <b>Copia</b> e incolla qui sotto. L'app capisce giorni, gruppi muscolari, piramidi (4x15-12-10-8), serie divise (3 larghe x12 + 3 presa inversa x12) e alternative (/ Pectoral machine).</p></div>
+      <p class="muted" style="font-size:15px;margin:8px 0 0">La scrittura a mano la legge meglio Google Lens. Apri la foto con <b>Google Lens</b>, premi <b>Testo</b>, poi <b>Seleziona tutto</b> e <b>Condividi</b> → <b>Fortivo Run</b>. Oppure premi <b>Copia</b> e incolla qui sotto. L'app capisce giorni, gruppi muscolari, piramidi (4x15-12-10-8), serie divise (3 larghe x12 + 3 presa inversa x12) e alternative (/ Pectoral machine).</p></div>
     <details class="card" id="impTxtBox" style="padding:14px" ${imp&&imp.text?'open':''}><summary style="font-weight:600;cursor:pointer">📋 Incolla o scrivi il testo della scheda</summary>
       <p class="muted" style="font-size:14px;margin:10px 0">Un esercizio per riga, per esempio:<br><code>Giorno A<br>Panca piana 4x8 rec 2'<br>Lat machine 3x10-12 rec 90"<br>Giorno B<br>Leg press 4x12</code><br>Trucco: su Android apri la foto con Google Lens, premi <b>Testo</b> e poi <b>Copia</b>, e incollalo qui.</p>
       <textarea id="impTxt" rows="8" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:16px;background:var(--surface);color:var(--fg)" placeholder="Incolla qui la scheda">${esc(imp&&imp.text||'')}</textarea>
@@ -7597,7 +7598,7 @@ function route(soft){
     open.forEach(id=>{ const b=id&&$app.querySelector(`[data-del="${id}"]`); if(b) b.closest('details').open=true; }); }
   else { go(); window.scrollTo(0,0); }
 }
-/* testo condiviso da un'altra app (Google Lens → Condividi → Palestra Facile) */
+/* testo condiviso da un'altra app (Google Lens → Condividi → Fortivo Run) */
 try{ const q=new URLSearchParams(location.search), st=[q.get('title'),q.get('text')].filter(Boolean).join('\n');
   if(st){ history.replaceState(null,'',location.pathname+'#importa'); const d=parseScheda(st); imp={days:d.length?d:null, text:st}; } }catch(e){}
 window.addEventListener('hashchange',()=>route());
