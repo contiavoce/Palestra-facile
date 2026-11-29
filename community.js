@@ -159,7 +159,8 @@ function comFriendsHTML(){
     <div class="group-title"><h2>Amici</h2></div>
     <div class="list comlist">${fr.map(u=>{ const p=C.users[u]||{}, run=p.last&&Date.now()-p.last.t<86400000*2;
       return `<a class="comrow" href="#community-u-${u}">${comAv(u)}<span class="comrt"><b>@${esc(comNick(u))}</b><small>${p.plan?'🏃 '+esc(p.plan.name):''}${run?' · ha corso '+(Date.now()-p.last.t<86400000?'oggi':'ieri')+' '+kmTxt(p.last.m)+' km':''}</small></span>${chev}</a>`; }).join('') || `<p class="note">Cerca il nickname di un amico e chiedi l'amicizia: quando accetta potete scrivervi.</p>`}</div>
-    ${out.length?`<p class="note">In attesa: ${out.map(r=>'@'+esc(comNick(r.to))).join(', ')}</p>`:''}`; }
+    ${out.length?`<p class="note">In attesa: ${out.map(r=>'@'+esc(comNick(r.to))).join(', ')}</p>`:''}
+    <div class="card"><p style="margin:0"><strong>Il tuo amico non ha ancora l'app?</strong></p><button class="btn" type="button" onclick="shareApp()">📤 Invitalo a Fortivo Run</button></div>`; }
 
 function comUser(uid){
   const me=C.user.uid; if(uid===me){ location.hash='community-p'; return ''; }

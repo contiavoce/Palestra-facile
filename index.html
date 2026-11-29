@@ -257,6 +257,17 @@ nav.tabs a[aria-current="page"] svg{stroke-width:2.4}
 .sprog li.ok{color:var(--fg)}.sprog li.ok::after{content:'✓';margin-left:auto;color:var(--green);font-weight:700}
 .sprog li.now{color:var(--fg);font-weight:600}.sprog li.now::after{content:'ora';margin-left:auto;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .undo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto}
+.intro .iskip{align-self:flex-end;background:none;border:0;color:var(--muted);font:inherit;font-size:16px;padding:8px}
+.intro .ibody{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:460px;width:100%;margin:0 auto}
+.intro h1{font-size:34px;text-transform:uppercase;margin:0;line-height:1.05}
+.intro p{margin:0;font-size:18px;line-height:1.4;color:var(--muted)}
+.intro .ilogo{width:120px;height:120px;border-radius:28px;align-self:center}
+.intro .istep{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 14px}
+.intro .istep b{display:block;font-size:17px}.intro .istep div span{color:var(--muted);font-size:15px}
+.intro .idots{display:flex;gap:8px;justify-content:center;margin:18px 0 14px}.intro .idots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.intro .idots i.on{background:var(--fg)}
+.intro .ibtns{display:grid;gap:10px;max-width:460px;width:100%;margin:0 auto}
+.apptoast{position:fixed;left:16px;right:16px;bottom:90px;z-index:70;background:#17191C;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
 .altro{display:contents}.altro summary{list-style:none;cursor:pointer}.altro summary::-webkit-details-marker{display:none}
 .altro[open]>div{flex-basis:100%;margin-top:2px}
 .restnx{display:grid;gap:4px;text-align:center}.restnx h2{margin:0;font-size:26px;text-transform:uppercase;line-height:1.05}
@@ -7730,6 +7741,7 @@ function viewAltro(){
     <div><h1 style="font-size:40px;text-transform:uppercase">Altro</h1></div>
     <div class="list">
       ${row('#community','👥','Community','Chat, amici, gruppi di corsa e chi corre vicino')}
+      <a class="row mrow" href="#altro" onclick="shareApp();return false"><span class="mico" aria-hidden="true">📤</span><span><strong>Condividi l'app</strong><small>Mandala a un amico su WhatsApp, Telegram o dove vuoi</small></span>${chev}</a>
       ${row('#coach','🧠','Mental coach', coachOn()?'Attivo · obiettivi, sagoma, il tuo perché':'Spento · una voce che ti motiva, se vuoi')}
       ${row('#dieta','🍎','Alimentazione','Il piano del nutrizionista, acqua, consigli')}
       ${row('#integratori','💊','Integratori', integOn()?'Attivo · '+(INTEG.items.length?INTEG.items.length+(INTEG.items.length===1?' integratore':' integratori'):'fotografa l\'etichetta'):'Spento · dalla foto dell\'etichetta, quando e come prenderli')}
@@ -7746,6 +7758,7 @@ function viewSettings(){
     <div id="langSlot"></div>
     ${audioCardHTML()}
     ${backupHTML()}
+    <div class="links"><button class="btn ghost small" type="button" onclick="introShow()">Rivedi l'introduzione</button></div>
   </section>`;
   bindAudioCard(()=>viewSettings());
   bindBackup();
@@ -7795,6 +7808,39 @@ function route(soft){
     open.forEach(id=>{ const b=id&&$app.querySelector(`[data-del="${id}"]`); if(b) b.closest('details').open=true; }); }
   else { go(); window.scrollTo(0,0); }
 }
+/* ---------------- CONDIVIDI L'APP ---------------- */
+const APP_URL='https://contiavoce.github.io/Palestra-facile/';
+function appToast(t){ const e=document.createElement('div'); e.className='apptoast'; e.textContent=t; document.body.appendChild(e); setTimeout(()=>e.remove(),3200); }
+function shareApp(){
+  const T=(window.I18N&&I18N.t)||(x=>x);
+  const text=T("Ti consiglio Fortivo Run: allenamenti in palestra, a casa e di corsa, con video, voce che ti guida e community. È gratis e funziona anche senza internet.");
+  const copy=()=>{ const all=text+' '+APP_URL;
+    (navigator.clipboard&&navigator.clipboard.writeText ? navigator.clipboard.writeText(all) : Promise.reject()).then(()=>appToast(T('Link copiato: incollalo dove vuoi.')))
+      .catch(()=>{ try{ const t=document.createElement('textarea'); t.value=all; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); appToast(T('Link copiato: incollalo dove vuoi.')); }catch(e){ prompt('Copia il link', APP_URL); } }); };
+  if(navigator.share) navigator.share({title:'Fortivo Run', text, url:APP_URL}).catch(e=>{ if(e&&e.name!=='AbortError') copy(); });
+  else copy();
+}
+/* ---------------- INTRODUZIONE (prima apertura, si può saltare) ---------------- */
+let introI=0;
+function introShow(){ introI=0; introPaint(); }
+function introClose(go){ store.set('intro',1); const o=document.getElementById('intro'); if(o) o.remove(); document.body.style.overflow='';
+  if(go){ if(location.hash==='#'+go) route(); else location.hash=go; } }
+function introPaint(){
+  let o=document.getElementById('intro'); if(!o){ o=document.createElement('div'); o.id='intro'; o.className='intro'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); document.body.appendChild(o); document.body.style.overflow='hidden'; }
+  const st=(ic,t,d)=>`<div class="istep"><span class="mico" aria-hidden="true">${ic}</span><div><b>${t}</b><span>${d}</span></div></div>`;
+  const P=[
+    `<img class="ilogo" src="icon-512-v3.png" alt=""><h1>Benvenuto in Fortivo Run</h1><p>Palestra, casa e corsa in una sola app. È gratis e funziona anche senza internet.</p>`,
+    `<h1>Come si usa</h1>${st('🏋️','Allenati','Scegli palestra, casa, corsa o stretching.')}${st('🎧','Segui video e voce','Ti dice cosa fare, quante ripetizioni e quando riposare.')}${st('📈','Progressi','Vedi pesi, corse e quali muscoli hai allenato.')}`,
+    `<h1>Da dove vuoi iniziare?</h1><p>Puoi cambiare quando vuoi.</p>`];
+  const last=introI===P.length-1;
+  o.innerHTML=`${last?'':'<button class="iskip" type="button" id="introSkip">Salta</button>'}<div class="ibody">${P[introI]}</div>
+    <div class="idots" aria-hidden="true">${P.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join('')}</div>
+    <div class="ibtns">${last?`<button class="btn big" type="button" data-igo="sessioni-palestra">🏋️ In palestra</button><button class="btn big" type="button" data-igo="sessioni-casa">🏠 A casa</button><button class="btn big" type="button" data-igo="corsa">🏃 Di corsa</button><button class="btn ghost" type="button" data-igo="home">Guardo prima in giro</button>`
+      :`<button class="btn big" type="button" id="introNext">Avanti</button>`}</div>`;
+  const sk=document.getElementById('introSkip'); if(sk) sk.onclick=()=>introClose();
+  const nx=document.getElementById('introNext'); if(nx) nx.onclick=()=>{ introI++; introPaint(); };
+  o.querySelectorAll('[data-igo]').forEach(b=>b.onclick=()=>introClose(b.dataset.igo));
+}
 /* testo condiviso da un'altra app (Google Lens → Condividi → Fortivo Run) */
 try{ const q=new URLSearchParams(location.search), st=[q.get('title'),q.get('text')].filter(Boolean).join('\n');
   if(st){ history.replaceState(null,'',location.pathname+'#importa'); const d=parseScheda(st); imp={days:d.length?d:null, text:st}; } }catch(e){}
@@ -7804,6 +7850,7 @@ window.addEventListener('hashchange',()=>route());
   const lastT=run.sets.reduce((a,x)=>Math.max(a,x.t||0), run.start||0); if(Date.now()-lastT < 30*60000) history.replaceState(null,'','#allena-'+run.id); }catch(e){} })();
 route();
 initDb();
+try{ const h=(location.hash||'#home').slice(1); if(!store.get('intro') && !S.workouts.length && (h==='home'||h==='')) introShow(); }catch(e){}
 </script>
 
 <script>
