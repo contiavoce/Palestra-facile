@@ -35,7 +35,7 @@ function comStart(){
   comBoot = (window.firebase && firebase.firestore ? Promise.resolve() : comScript(COM_SDK+'firebase-app-compat.js')
       .then(()=>Promise.all([comScript(COM_SDK+'firebase-auth-compat.js'), comScript(COM_SDK+'firebase-firestore-compat.js')])))
     .then(()=>{
-      firebase.initializeApp(COM_CFG || {apiKey:'demo', authDomain:'demo-fortivo.firebaseapp.com', projectId:'demo-fortivo'});
+      firebase.initializeApp(COM_EMU ? {apiKey:'demo', authDomain:'demo-fortivo.firebaseapp.com', projectId:'demo-fortivo'} : COM_CFG);
       C.auth=firebase.auth(); C.db=firebase.firestore();
       if(COM_EMU){ C.db.useEmulator('127.0.0.1',8080); C.auth.useEmulator('http://127.0.0.1:9099'); }
       C.auth.onAuthStateChanged(u=>comOnUser(u));
@@ -51,7 +51,7 @@ function comOnUser(u){
   C.unsub.push(db.doc('priv/'+u.uid).onSnapshot(d=>{ C.blocked=(d.exists&&d.data().blocked)||[]; comPaint(); }, ()=>{}));
   C.unsub.push(db.doc('quota/'+u.uid).onSnapshot(d=>{ C.quota=d.exists?d.data():{d:-1,n:0,a:0}; }, ()=>{}));
   C.unsub.push(db.collection('chats').where('members','array-contains',u.uid).onSnapshot(s=>{
-    C.chats={}; s.forEach(d=>{ C.chats[d.id]={id:d.id, ...d.data()}; });
+    C.chats={}; s.forEach(d=>{ C.chats[d.id]={id:d.id, ...d.data({serverTimestamps:'estimate'})}; });
     comNeedUsers(Object.values(C.chats).flatMap(c=>c.members)); comPaint(); }, comErr));
   ['from','to'].forEach(k=> C.unsub.push(db.collection('reqs').where(k,'==',u.uid).onSnapshot(s=>{
     Object.keys(C.reqs).forEach(id=>{ if(C.reqs[id][k]===u.uid) delete C.reqs[id]; });
@@ -251,7 +251,7 @@ function comRoomOn(cid){
 }
 function comRoomOff(){ if(C.roomUnsub){ try{C.roomUnsub()}catch(e){} } C.roomUnsub=null; C.room=null; C.msgs=[]; comRecStop(true); if(C.audio){ try{C.audio.pause()}catch(e){} C.audio=null; } }
 function comRead(c){ if(!c || document.visibilityState!=='visible') return; const me=C.user.uid, l=c.last;
-  if(l && l.u!==me && comTs(l.t)>comTs(c.read&&c.read[me])) C.db.doc('chats/'+c.id).update({['read.'+me]: comFS().serverTimestamp()}).catch(comErr); }
+  C.readT=C.readT||{}; if(l && l.u!==me && comTs(l.t)>comTs(c.read&&c.read[me]) && C.readT[c.id]!==comTs(l.t)){ C.readT[c.id]=comTs(l.t); C.db.doc('chats/'+c.id).update({['read.'+me]: comFS().serverTimestamp()}).catch(comErr); } }
 // invio: messaggio + contatore del giorno + "ultimo messaggio" della chat, tutto insieme
 function comSend(cid, text, audioB64, dur, poll){
   const me=C.user.uid, today=comToday(), q=C.quota.d===today?C.quota:{d:today,n:0,a:0};
