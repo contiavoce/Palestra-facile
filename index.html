@@ -589,6 +589,7 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--blue) 16%
 .rplv{display:flex;align-items:center;gap:6px}.rpdots{display:inline-flex;gap:3px}.rpdots u{width:7px;height:7px;border-radius:50%;background:#fff4;text-decoration:none}.rpdots u.f{background:#fff}
 .rpprog{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0003}.rpprog u{display:block;height:100%;background:#d4ff8f}
 .rpdotsrow{display:flex;justify-content:center;gap:6px;margin:0 0 4px}.rpdotsrow u{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}.rpdotsrow u.on{width:20px;background:var(--fg)}
+.rpcard.ph{background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 88%,#000) 0%,color-mix(in srgb,var(--c) 55%,transparent) 48%,transparent 75%),linear-gradient(0deg,#000a 0%,transparent 55%),var(--img);background-size:cover;background-position:center right}.rpcard.ph::after{display:none}
 .rpcard.on{outline:3px solid var(--fg);outline-offset:2px}.rpcard:active{transform:scale(.98)}
 .celev{display:block;width:100%;height:auto;margin-top:6px;color:var(--fg)}.cpar .cel:empty{display:none}.crun .cpar{flex-wrap:wrap}.cpar .cel{font-weight:700;font-variant-numeric:tabular-nums;text-transform:none!important;letter-spacing:0!important}
 .rpsay{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--sunk);font-size:14px;line-height:1.3}.rpsay:empty{display:none}.rpgl{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
@@ -5000,11 +5001,14 @@ function rpFigSVG(f){ const F=RPFIG[f], pl=a=>a.map(p=>p.join(',')).join(' ');
   return `<svg class="rpfig" viewBox="0 0 100 116" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">${F.slice(1).map(l=>`<polyline points="${pl(l)}"/>`).join('')}</g><circle cx="${F[0][0]}" cy="${F[0][1]}" r="10" fill="#fff"/></svg>`; }
 const RPCARD = {principiante:['run',''], cam:['walk',''], dim:['walk',''], z2:['run',''], hiit:['sprint',''], intermedio:['run',''], esperto:['sprint',''], k5:['run','5K'], k10:['run','10K'], k21:['run','21K']};
 const RPNEW = ['cam','z2','hiit'];
+// foto delle schede (create con Gemini da Ale): se c'è la foto, niente figura disegnata
+const RPIMG = ['z2','hiit','intermedio','k10','k21'];
 function rpCardHTML(k, c){ const P=RUNPLANS[k], T=P.weeks.flat().map(rpTot), T2=P.weeks.flat().filter(x=>!x.segs.some(y=>y[2])).map(rpTot), mn=Math.round(Math.min(...T2)/60), mx=Math.round(Math.max(...T2)/60), dw=Math.max(...P.weeks.map(w=>w.length));
   const dn=Object.keys(rplan.done).filter(x=>x.startsWith(k+'|')).length, on=k===rplan.lv, nx=rpNext(k), ss=nx?P.weeks[nx[0]][nx[1]]:P.weeks[0][0], st=rpTot(ss), [fig,big]=RPCARD[k]||['run',''];
   const bar = ss.segs.map(x=>`<i style="flex:${segSec(x)};background:${RSEG[x[0]].c}"></i>`).join('');
-  return `<button type="button" class="rpcard${on?' on':''}" data-rpl="${k}" style="--c:${c}" aria-pressed="${on}">
-    ${big?`<span class="rpbig" aria-hidden="true">${big}</span>`:rpFigSVG(fig)}
+  const ph = RPIMG.includes(k);
+  return `<button type="button" class="rpcard${on?' on':''}${ph?' ph':''}" data-rpl="${k}" style="--c:${c}${ph?`;--img:url(rp-${k}.webp)`:''}" aria-pressed="${on}">
+    ${ph?'':big?`<span class="rpbig" aria-hidden="true">${big}</span>`:rpFigSVG(fig)}
     ${on?'<em>✓ Il tuo programma</em>':RPNEW.includes(k)?'<em class="nw">● Nuovo</em>':''}
     <small>${mn===mx?mn:mn+'–'+mx} min</small><b>${esc(P.name)}</b><i>${P.weeks.length} settimane · ${dw} volte a settimana</i>
     <span class="rpss"><span class="rpsb">${bar}</span><span class="rpsl">${nx?(dn?'Prossima':'Prima seduta'):'Completato 🎉'} · ${Math.round(st/60)} min</span></span>
