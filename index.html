@@ -5002,7 +5002,7 @@ function rpFigSVG(f){ const F=RPFIG[f], pl=a=>a.map(p=>p.join(',')).join(' ');
 const RPCARD = {principiante:['run',''], cam:['walk',''], dim:['walk',''], z2:['run',''], hiit:['sprint',''], intermedio:['run',''], esperto:['sprint',''], k5:['run','5K'], k10:['run','10K'], k21:['run','21K']};
 const RPNEW = ['cam','z2','hiit'];
 // foto delle schede (create con Gemini da Ale): se c'è la foto, niente figura disegnata
-const RPIMG = ['z2','hiit','intermedio','k10','k21'];
+const RPIMG = ['principiante','cam','dim','z2','hiit','intermedio','esperto','k5','k10','k21'];
 function rpCardHTML(k, c){ const P=RUNPLANS[k], T=P.weeks.flat().map(rpTot), T2=P.weeks.flat().filter(x=>!x.segs.some(y=>y[2])).map(rpTot), mn=Math.round(Math.min(...T2)/60), mx=Math.round(Math.max(...T2)/60), dw=Math.max(...P.weeks.map(w=>w.length));
   const dn=Object.keys(rplan.done).filter(x=>x.startsWith(k+'|')).length, on=k===rplan.lv, nx=rpNext(k), ss=nx?P.weeks[nx[0]][nx[1]]:P.weeks[0][0], st=rpTot(ss), [fig,big]=RPCARD[k]||['run',''];
   const bar = ss.segs.map(x=>`<i style="flex:${segSec(x)};background:${RSEG[x[0]].c}"></i>`).join('');
