@@ -3571,15 +3571,28 @@ function sessCard(s, mine, day, today){
       ${mine?`<a class="btn ghost" href="#scheda-${s.id}">Modifica</a>`:`<button class="btn ghost" type="button" data-copy="${s.id}">Personalizza</button>`}</div>
   </article>`;
 }
+/* "Le mie schede": una sola card compatta come i piani, si apre con la lista */
+function mieNext(){ const lw=S.workouts.find(w=>S.routines.some(r=>r.id===w.sid)); return lw?nextOf(lw.sid):S.routines[0]; }
+function mieCard(){
+  if(!S.routines.length) return '';
+  const n=S.routines.length, nx=mieNext(), ex=nx&&nx.items[0]&&nx.items[0][0];
+  const img=(typeof THUMB!=='undefined'&&ex&&THUMB[ex])?`<img src="${THUMB[ex]}" alt="" aria-hidden="true">`:'';
+  return `<a class="card ccard wc" href="#sessioni-mie" style="border-left-color:#c9900e"><div><b>Le mie schede</b><span>${n===1?'1 scheda':n+' schede'}${nx?` · oggi tocca a ${esc(nx.name)}`:''}</span><i class="cgo" style="color:#a87400">Apri →</i></div>${img}</a>`;
+}
 /* schede pronte uguali ai piani per livello: restano per lo storico ma non si mostrano più */
 const SESS_DOPPIE = ['full-body-a','full-body-b','parte-alta','parte-bassa'];
 let lvlSel = (()=>{ try{ const v=localStorage.getItem('pf-lvl'); return LIVELLI[v]?v:'principiante'; }catch(e){ return 'principiante'; } })();
 let clSel = (()=>{ try{ const v=localStorage.getItem('pf-cl'); return LIVELLI_CL[v]?v:'principiante'; }catch(e){ return 'principiante'; } })();
 function viewSessions(sub){
   view='sessions'; brand(); setTab('sessioni');
-  const T = {palestra:'In palestra', casa:'Senza palestra'};
+  const T = {palestra:'In palestra', casa:'Senza palestra', mie:'Le mie schede'};
   if(sub && T[sub]) backBar('Allenati','#sessioni');
-  const body = sub==='palestra' ? `
+  if(sub==='mie' && !S.routines.length){ location.hash='sessioni'; return; }
+  const body = sub==='mie' ? `
+    <div><div class="eyebrow">Allenati</div><h1 style="font-size:40px;text-transform:uppercase">Le mie schede</h1></div>
+    <div class="sessions">${S.routines.map((s,i)=>{ const nx=mieNext(); return sessCard(s,true,i+1,s===nx); }).join('')}</div>
+    <div class="links"><a class="btn ghost small" href="#importa">📷 Importa da foto</a><a class="btn ghost small" href="#scheda-nuova">+ Nuova scheda</a></div>
+` : sub==='palestra' ? `
     <div><div class="eyebrow">Allenati</div><h1 style="font-size:40px;text-transform:uppercase">In palestra</h1></div>
     <p class="lead">Scegli il tuo livello: l'app ti dice quale scheda fare oggi e ti guida esercizio per esercizio.</p>
     <div class="chips" role="group" aria-label="Livello">${Object.keys(LIVELLI).map(k=>`<button class="chip" type="button" data-lvl="${k}" aria-pressed="${k===lvlSel}">${LIVELLI[k].name}</button>`).join('')}</div>
@@ -3603,12 +3616,9 @@ function viewSessions(sub){
     <details class="more"><summary>Da dove vengono questi piani</summary>${SCI_CL}</details>
 ` : `
     ${runBanner()}
-    ${S.routines.length?`<div><div class="eyebrow">Allenati</div><h1 style="font-size:40px;text-transform:uppercase">Le mie schede</h1></div>
-    <div class="sessions">${S.routines.map((s,i)=>{ const lw=S.workouts.find(w=>S.routines.some(r=>r.id===w.sid)), nx=lw?nextOf(lw.sid):null; return sessCard(s,true,i+1,s===nx); }).join('')}</div>
-    <div class="links"><a class="btn ghost small" href="#importa">📷 Importa da foto</a><a class="btn ghost small" href="#scheda-nuova">+ Nuova scheda</a></div>
-    <div class="group-title"><h2>Oppure scegli dove</h2></div>`
-    :`<div><div class="eyebrow">Allenati</div><h1 style="font-size:40px;text-transform:uppercase">Dove ti alleni?</h1></div>`}
+    <div><div class="eyebrow">Allenati</div><h1 style="font-size:40px;text-transform:uppercase">Dove ti alleni?</h1></div>
     <div class="where">
+      ${mieCard()}
       <a class="card ccard wc" href="#sessioni-palestra" style="border-left-color:#2f6fd6"><div><b>In palestra</b><span>Piani per livello: l'app ti dice cosa fare oggi</span><i class="cgo" style="color:#2f6fd6">Apri →</i></div>${(typeof THUMB!=='undefined'&&THUMB['lat-machine'])?`<img src="${THUMB['lat-machine']}" alt="" aria-hidden="true">`:''}</a>
       <a class="card ccard wc" href="#sessioni-casa" style="border-left-color:#1f8a5b"><div><b>Senza palestra</b><span>A corpo libero, a casa o al parco, 3 livelli</span><i class="cgo" style="color:#1f8a5b">Apri →</i></div><img class="wide" src="cl-copertina.webp" alt="" aria-hidden="true"></a>
       ${corsaCard()}
@@ -3648,7 +3658,7 @@ function viewEditor(id){
     if(id==='nuova'){ edit={id:'my'+Date.now().toString(36), name:'', items:[], isNew:true}; history.replaceState(null,'','#scheda-'+edit.id); }
     else { const r = S.routines.find(r=>r.id===id); if(!r){ location.hash='sessioni'; return; } edit = Object.assign(clone(r),{isNew:false}); }
   }
-  backBar('Allenati','#sessioni');
+  backBar(S.routines.length?'Le mie schede':'Allenati', S.routines.length?'#sessioni-mie':'#sessioni');
   drawEditor();
 }
 function drawEditor(opts){
@@ -3697,13 +3707,13 @@ function drawEditor(opts){
     const r = {id:edit.id, name:edit.name, items:clone(edit.items)}; if(edit.zona) r.zona=edit.zona; if(edit.fedele) r.fedele=true;
     const i = S.routines.findIndex(x=>x.id===r.id);
     if(i>=0) S.routines[i]=r; else S.routines.push(r);
-    saveRoutines(); edit=null; location.hash='sessioni';
+    saveRoutines(); edit=null; location.hash='sessioni-mie';
   };
   const del = document.getElementById('delR');
   if(del) del.onclick = ()=>{
     document.getElementById('delWrap').innerHTML = '<span>Eliminare questa scheda?</span><button class="btn small" type="button" id="delYes">Sì, elimina</button><button class="btn ghost small" type="button" id="delNo">Annulla</button>';
     document.getElementById('delNo').onclick = ()=>keepScroll(drawEditor);
-    document.getElementById('delYes').onclick = ()=>{ S.routines = S.routines.filter(x=>x.id!==edit.id); saveRoutines(); edit=null; location.hash='sessioni'; };
+    document.getElementById('delYes').onclick = ()=>{ S.routines = S.routines.filter(x=>x.id!==edit.id); saveRoutines(); edit=null; location.hash='sessioni-mie'; };
   };
 }
 function pickerHTML(){
@@ -7883,6 +7893,7 @@ function route(soft){
     if(h==='sessioni') return viewSessions();
     if(h==='sessioni-palestra') return viewSessions('palestra');
     if(h==='sessioni-casa') return viewSessions('casa');
+    if(h==='sessioni-mie') return viewSessions('mie');
     if(h==='diario') return viewDiary();
     if(h==='corpo') return viewBody();
     if(h==='coach') return viewCoach();

@@ -1,5 +1,9 @@
 /* Dizionario italiano → inglese per Palestra Facile. Per tradurre un testo nuovo aggiungi una riga "testo italiano": "English". {*} = parte che cambia (numeri, nomi). */
 window.PF_EN={
+"{*} schede · oggi tocca a {*}": "{*} workouts · today: {*}",
+"1 scheda · oggi tocca a {*}": "1 workout · today: {*}",
+"{*} schede": "{*} workouts",
+"1 scheda": "1 workout",
 "Se non ne fai 5 di fila, usa le trazioni assistite": "If you can't do 5 in a row, use assisted pull-ups",
 "Se sono troppo difficili, usa la dip machine": "If they're too hard, use the dip machine",
 "Panca presa stretta": "Close-grip bench press",
