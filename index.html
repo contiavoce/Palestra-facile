@@ -604,6 +604,14 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--blue) 16%
 .rpdotsrow{display:flex;justify-content:center;gap:6px;margin:0 0 4px}.rpdotsrow u{width:7px;height:7px;border-radius:99px;background:var(--line);transition:width .2s}.rpdotsrow u.on{width:20px;background:var(--fg)}
 .rpcard.ph{background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 88%,#000) 0%,color-mix(in srgb,var(--c) 55%,transparent) 48%,transparent 75%),linear-gradient(0deg,#000a 0%,transparent 55%),var(--img);background-size:cover;background-position:center right}.rpcard.ph::after{display:none}
 .rpcard.on{outline:3px solid var(--fg);outline-offset:2px}.rpcard:active{transform:scale(.98)}
+.celev3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px;background:#2a9d4b14;border-radius:12px;padding:5px 4px}.celev3 span{font-size:11px!important;text-transform:none!important;letter-spacing:0!important}.celev3 b{font-size:20px!important}
+.rppage{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);overscroll-behavior:contain}body.rpopen{overflow:hidden}
+.rptop{position:sticky;top:0;z-index:2;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.rpback{border:0;background:var(--sunk);color:var(--fg);font:inherit;font-weight:800;font-size:17px;padding:10px 16px;border-radius:99px;cursor:pointer}
+.rpshead{position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;color:#fff;background-color:var(--c);background-image:linear-gradient(0deg,#000b 0%,transparent 65%),linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,transparent) 0%,transparent 70%),var(--img,none);background-size:cover;background-position:center right}
+.rpshead b{font-family:var(--display);font-size:32px;text-transform:uppercase;line-height:1}.rpshead small{color:#d4ff8f;font-weight:700}.rpshead em{position:absolute;left:14px;top:14px;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+.rpsbody{padding:14px 16px 40px;max-width:560px;margin:0 auto}.rpsbody .rpnext{margin:0 0 10px}.rpsb.big{height:12px;margin:6px 0 10px}.rpsbody .hrbox{margin-top:12px}.rpsbody .chips{flex-wrap:wrap}
+.rpmy .rpcard{flex:none;width:100%;max-width:none;min-height:200px}.rpmy .rpcard.on{outline:0}.rpmy .rpcard em{display:none}.rpgo1{width:100%;margin-top:10px}
+.rpfeat{display:grid;gap:4px;margin:0 0 10px;font-size:14px}.rpfeat span{background:var(--sunk);border-radius:10px;padding:6px 10px}
 .celev{display:block;width:100%;height:auto;margin-top:6px;color:var(--fg)}.cpar .cel:empty{display:none}.crun .cpar{flex-wrap:wrap}.cpar .cel{font-weight:700;font-variant-numeric:tabular-nums;text-transform:none!important;letter-spacing:0!important}
 .rpsay{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--sunk);font-size:14px;line-height:1.3}.rpsay:empty{display:none}.rpgl{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 .rpnext{display:grid;gap:4px;background:var(--sunk);border-radius:14px;padding:12px;margin:0 0 10px}.rpnext span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.rpnext b{font-size:19px}.rpnext i{font-style:normal;color:var(--muted);font-size:14px;margin-bottom:6px}
@@ -4982,7 +4990,7 @@ function corsaLoop(){ clearInterval(corsaTick); corsaTick=setInterval(()=>{ if(c
 function corsaPaint(){
   if(view!=='corsa') return; const sec=corsaSec(), m=corsa?corsa.m:0;
   const set=(id,v)=>{ const e=document.getElementById(id); if(e) e.textContent=v; };
-  set('cT', fmtDur(sec)); set('cKm', kmTxt(m)); set('cP', paceTxt(sec,m)); set('cK', kcalOf(m)); set('cPar', corsa ? fmtDur(sec-(corsa.lapAt||0)) : '0:00'); set('cEl', corsa ? elevTxt(corsa.el) : '');
+  set('cT', fmtDur(sec)); set('cKm', kmTxt(m)); set('cP', paceTxt(sec,m)); set('cK', kcalOf(m)); set('cPar', corsa ? fmtDur(sec-(corsa.lapAt||0)) : '0:00'); const E=corsa&&corsa.el, eok=E&&E.n>=6; set('cAlt', E&&E.s!=null ? 'circa '+altSea(E.s)+' m' : (corsa&&corsa.m>50&&!E ? 'non disp.' : '–')); set('cUp', eok ? Math.round(E.up)+' m' : '–'); set('cDn', eok ? Math.round(E.dn)+' m' : '–');
   const live = corsa && !corsa.paused && corsa.win && corsa.win.length && (Date.now()-corsa.win[corsa.win.length-1].t<5000) ? corsa.spd||0 : 0;
   set('cV', live.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})); set('cVavg', sec>5? (m/sec*3.6).toLocaleString('it-IT',{maximumFractionDigits:1}) : '0'); set('cVmax', ((corsa&&corsa.vmax)||0).toLocaleString('it-IT',{maximumFractionDigits:1}));
   const g=document.getElementById('cGauge'); if(g) g.innerHTML=gaugeSVG(live);
@@ -5013,7 +5021,8 @@ function viewCorsa(){
       <div><span>Km</span><b id="cKm">0,00</b></div>
       <div><span>Passo /km</span><b id="cP">–</b></div>
       <div><span>Calorie</span><b id="cK">0</b></div>
-      <div class="cpar"><span>Parziale km in corso</span><b id="cPar">0:00</b><span class="cel" id="cEl" ${TM?'hidden':''}></span></div>
+      <div class="cpar"><span>Parziale km in corso</span><b id="cPar">0:00</b></div>
+      ${TM?'':`<div class="celev3"><div><span>⛰️ Altezza</span><b id="cAlt">–</b></div><div><span>↗ Salita</span><b id="cUp">–</b></div><div><span>↘ Discesa</span><b id="cDn">–</b></div></div>`}
     </div>
     ${cBtns+hrBox()+musicRowHTML()}
     ${corsa&&canListen?`<div class="chips wrapchips qa" role="group" aria-label="Comandi a voce"><button class="chip" type="button" id="qMic" aria-pressed="${!!AU.mic}">${AU.mic?'🎙 Comandi a voce':'🎙 Comandi a voce: spenti'}</button></div>${AU.mic?'':`<button class="btn big" type="button" id="qPtt" aria-pressed="false">🎙 Parla</button><p class="note" style="margin:4px 0 8px">Tocca «Parla» e di' il comando: la musica di Spotify si ferma solo per quei secondi.</p>`}<div class="micbar" id="micBar" hidden></div>`:''}
@@ -5331,6 +5340,8 @@ function hillTick(){ const E=corsa&&corsa.el; if(!E || corsa.cd || corsa.paused)
   if(st==='up'){ corsa.hillUp0=E.up; if(ok){ corsa.hillAt=now; say(walk ? 'Inizia una salita. Passi corti e busto un po\' in avanti. Va bene rallentare.' : 'Inizia una salita. Passi corti, braccia che spingono, sguardo avanti. Tieni la stessa fatica, non la stessa velocità: va bene andare più piano.', true); } }
   else if(st==='dn'){ if(ok){ corsa.hillAt=now; say('Discesa. Passi corti e veloci, piedi sotto il corpo: non frenare coi talloni.', true); } }
   else if(prev==='up'){ const gn=Math.round(E.up-(corsa.hillUp0||E.up)); if(gn>=8 && quietFor(6000)) say('Salita finita, circa '+gn+' metri. Respira profondo e riprendi il tuo ritmo.', true); } }
+// il GPS dà l'altezza sull'ellissoide WGS84: in Italia è circa 47 m più alta del livello del mare (geoide), quindi la correggo
+const altSea = a => { const l=corsa&&corsa.last&&corsa.last.p; const it = l && l[0]>35.5 && l[0]<47.5 && l[1]>6 && l[1]<19; return Math.max(0, Math.round(a - (it?47:0))); };
 const elevTxt = E => E && E.n>=6 ? `↑ ${Math.round(E.up)} m · ↓ ${Math.round(E.dn)} m` : '';
 // profilo delle salite nel Diario (altezza relativa: il GPS non è preciso sull'altezza sul mare)
 function elevSVG(pts, w=340, h=96){ const P=(pts||[]).filter(p=>p && p.length>2); if(P.length<5) return '';
@@ -5458,26 +5469,62 @@ function rpPaint(){ const p=corsa&&corsa.plan, el=document.getElementById('rpG')
   set('rpS', mic.said && Date.now()-(mic.saidAt||0)<20000 && !/^Si parte tra/.test(mic.said) ? '🔊 '+mic.said : '');
 }
 function rpPlansHTML(){
-  const lv=rplan.lv, P=RUNPLANS[lv], nx=rpNext(lv);
-  const ns = nx && rpGet(lv,nx[0],nx[1]);
-  const doneN = Object.keys(rplan.done).filter(k=>k.startsWith(lv+'|')).length, totN=P.weeks.reduce((a,w)=>a+w.length,0);
+  const lv=rplan.lv, P=RUNPLANS[lv], nx=rpNext(lv), ns = nx && rpGet(lv,nx[0],nx[1]);
+  const g=RPGROUPS.find(x=>x.k.includes(lv))||{c:'#2f5fb3'};
   return `<div class="card rplans">${rcBoxHTML(lv)}
-    ${ns ? `<div class="rpnext"><b class="rpnm">${esc(P.name)}</b><span>Prossima: settimana ${nx[0]+1}, giorno ${nx[1]+1}</span><b>${esc(ns.t)}</b><i>Circa ${Math.round(rpTot(ns)/60)} minuti · fatte ${doneN} di ${totN}</i>
-      <button class="btn big" type="button" data-rpgo="${nx[0]}|${nx[1]}">▶ Inizia con la guida</button></div>`
+    <p class="rpch" style="margin:0 0 6px;padding:0;border:0">Il tuo programma</p>
+    <div class="rpmy">${rpCardHTML(lv,g.c)}</div>
+    ${ns ? `<button class="btn big rpgo1" type="button" data-rpgo="${nx[0]}|${nx[1]}">▶ Inizia la prossima corsa</button>`
       : `<div class="rpnext"><b>Piano completato! 🎉</b><span>Puoi passare al livello successivo o ricominciare.</span><button class="btn ghost small" type="button" id="rpReset">Ricomincia questo piano</button></div>`}
-    ${hrBox()}
+    <p class="note" style="margin:6px 0 0;text-align:center">Tocca la foto per vedere il programma</p>
+    <p class="rpch">Cambia programma</p>
+    ${RPGROUPS.map(g=>`<p class="rpgl">${g.n}</p><div class="rpcards" role="group" aria-label="${g.n}">${g.k.map(k=>rpCardHTML(k,g.c)).join('')}</div><div class="rpdotsrow" aria-hidden="true">${g.k.map((k,i)=>`<u class="${i?'':'on'}"></u>`).join('')}</div>`).join('')}
+  </div>`;
+}
+// pagina del programma: si apre toccando una scheda; freccia ← in alto per tornare alla scelta
+let rpPg=null;
+function rpPageClose(fromPop){ const v=document.querySelector('.rppage'); if(!v) return; v.remove(); document.body.classList.remove('rpopen'); rpPg=null;
+  if(!fromPop && history.state && history.state.rpPage) history.back(); keepScroll(viewCorsa); }
+window.addEventListener('popstate', ()=>{ if(document.querySelector('.rppage')) rpPageClose(true); });
+function rpSheet(k){ const P=RUNPLANS[k]; if(!P) return;
+  let v=document.querySelector('.rppage'); const first=!v;
+  if(first){ v=document.createElement('div'); v.className='rppage'; v.setAttribute('role','dialog'); document.body.appendChild(v); document.body.classList.add('rpopen');
+    try{ history.pushState({rpPage:1}, '', location.hash||'#corsa'); }catch(e){} }
+  rpPg=k; v.setAttribute('aria-label',P.name);
+  const g=RPGROUPS.find(x=>x.k.includes(k))||{c:'#2f5fb3'}, nx=rpNext(k), ss=nx?P.weeks[nx[0]][nx[1]]:null, T=P.weeks.flat(), dn=Object.keys(rplan.done).filter(x=>x.startsWith(k+'|')).length, ph=RPIMG.includes(k), mine=k===rplan.lv;
+  const bar = s0 => `<div class="rpsb big">${s0.segs.map(x=>`<i style="flex:${segSec(x)};background:${RSEG[x[0]].c}"></i>`).join('')}</div>`;
+  const st=v.scrollTop;
+  v.innerHTML=`<div class="rptop"><button class="rpback" type="button">← Programmi</button></div>
+    <div class="rpshead" style="--c:${g.c}${ph?`;--img:url(rp-${k}.webp)`:''}">
+      ${mine?'<em>✓ Il tuo programma</em>':''}<small>${P.weeks.length} settimane · ${Math.max(...P.weeks.map(w=>w.length))} volte a settimana · ${P.lvl}</small><b>${esc(P.name)}</b></div>
+    <div class="rpsbody">
+    ${ss?`<div class="rpnext"><span>${dn?'Prossima':'Prima seduta'}: settimana ${nx[0]+1}, giorno ${nx[1]+1}</span><b>${esc(ss.t)}</b><i>Circa ${Math.round(rpTot(ss)/60)} minuti${dn?' · fatte '+dn+' di '+T.length:''}</i>${bar(ss)}
+      <button class="btn big" type="button" data-sgo="${nx[0]}|${nx[1]}">▶ Inizia con la guida</button></div>`:`<div class="rpnext"><b>Programma completato! 🎉</b><button class="btn ghost small" type="button" id="rpReset2">Ricomincia questo programma</button></div>`}
+    ${mine?'':`<button class="btn ghost" type="button" id="rpPick" style="width:100%">✓ Scegli questo programma</button>`}
+    <p class="lead" style="margin:14px 0 4px">${esc(P.info)}</p><p class="note" style="margin:0 0 10px"><b>${esc(P.days)}</b></p>
     <p class="rpgl">Dove corri</p><div class="chips" role="group" aria-label="Dove corri"><button class="chip" type="button" data-rptm="0" aria-pressed="${!rplan.tm}">All'aperto (GPS)</button><button class="chip" type="button" data-rptm="1" aria-pressed="${!!rplan.tm}">Tapis roulant</button><button class="chip" type="button" id="rpMot" aria-pressed="${motOn()}">📣 Voce che motiva</button></div>
     ${rplan.tm?`<div class="hrage" style="margin-top:8px"><label for="rpVf">La tua velocità facile (km/h), quella a cui riesci a parlare</label><input id="rpVf" inputmode="decimal" value="${kmh(rplan.vf)}"></div>
     <p class="note" style="margin:6px 0 0">Metti la pendenza all'1%. La voce ti dice la velocità di ogni parte: veloce ${tmSpeed('int')} · soglia ${tmSpeed('sog')} · facile ${tmSpeed('fac')} · recupero ${tmSpeed('rec')} · camminata 5,5–6,5 km/h.</p>`:''}
-    <p class="rpch">Scegli un programma</p>
-    ${RPGROUPS.map(g=>`<p class="rpgl">${g.n}</p><div class="rpcards" role="group" aria-label="${g.n}">${g.k.map(k=>rpCardHTML(k,g.c)).join('')}</div><div class="rpdotsrow" aria-hidden="true">${g.k.map((k,i)=>`<u class="${i?'':'on'}"></u>`).join('')}</div>`).join('')}
-    <details class="more"><summary>Com'è fatto questo piano</summary><p class="note" style="margin:8px 0 0">Basati sugli studi più recenti. La voce ti guida: quando correre, camminare o spingere.</p><p class="lead" style="margin:8px 0 4px">${esc(P.info)}</p><p class="note" style="margin:0 0 8px"><b>${esc(P.days)}</b></p>
-    <div class="rpleg">${['cam','cvl','cpi','fac','rec','sog','int','all','pro'].filter(k=>P.weeks.flat().some(x=>x.segs.some(y=>y[0]===k))).map(k=>`<span><u style="background:${RSEG[k].c}"></u>${RSEG[k].n}${RSEG[k].z?' '+Math.round(RSEG[k].z[0]*100)+'–'+Math.round(RSEG[k].z[1]*100)+'%':''}</span>`).join('')}</div>
-    ${hrAge()?'':'<p class="note">Scrivi la tua età nella scheda <a href="#corpo">Corpo</a> (o collega il cardio): così l\'app calcola i tuoi battiti per ogni zona.</p>'}</details>
-    <details class="more"><summary>Tutte le settimane</summary><div class="rpweeks">${P.weeks.map((W,w)=>`<div class="rpw"><b>Settimana ${w+1}</b>${W.map((s,d)=>{ const k=rpKey(lv,w,d), dn=rplan.done[k];
-      return `<div class="rpd${dn?' ok':''}"><span>${dn?'✓':'G'+(d+1)}</span><p>${esc(s.t)} <small>· ${Math.round(rpTot(s)/60)}'</small></p><button class="btn ghost small" type="button" data-rpgo="${w}|${d}" aria-label="Inizia settimana ${w+1} giorno ${d+1}">▶</button><button class="btn ghost small" type="button" data-rpok="${k}" aria-label="${dn?'Segna da fare':'Segna come fatta'}">${dn?'↺':'✓'}</button></div>`; }).join('')}</div>`).join('')}</div></details>
-    <details class="more"><summary>Da dove vengono questi piani</summary>${SCI_RUN}</details></div>`;
-}
+    ${hrBox()}
+    <p class="rpgl" style="margin-top:14px">Durante la corsa</p>
+    <div class="rpfeat"><span>🔊 La voce ti dice quando correre, camminare o accelerare</span><span>🌬️ Come respirare</span><span>⛰️ Altezza, salita e discesa sullo schermo (col GPS)</span><span>❤️ Battito, se colleghi la fascia</span></div>
+    <details class="more"><summary>Tutte le settimane</summary><div class="rpweeks" style="margin-top:8px">${P.weeks.map((W,w)=>`<div class="rpw"><b>Settimana ${w+1}</b>${W.map((s0,d)=>{ const kk=rpKey(k,w,d), ok=rplan.done[kk];
+      return `<div class="rpd${ok?' ok':''}"><span>${ok?'✓':'G'+(d+1)}</span><p>${esc(s0.t)} <small>· ${Math.round(rpTot(s0)/60)}'</small></p><button class="btn ghost small" type="button" data-sgo="${w}|${d}" aria-label="Inizia settimana ${w+1} giorno ${d+1}">▶</button><button class="btn ghost small" type="button" data-sok="${kk}" aria-label="${ok?'Segna da fare':'Segna come fatta'}">${ok?'↺':'✓'}</button></div>`; }).join('')}</div>`).join('')}</div>
+      <div class="rpleg">${['cam','cvl','cpi','fac','rec','sog','int','all','pro'].filter(x=>T.some(y=>y.segs.some(z=>z[0]===x))).map(x=>`<span><u style="background:${RSEG[x].c}"></u>${RSEG[x].n}${RSEG[x].z?' '+Math.round(RSEG[x].z[0]*100)+'–'+Math.round(RSEG[x].z[1]*100)+'%':''}</span>`).join('')}</div>
+      ${hrAge()?'':'<p class="note">Scrivi la tua età nella scheda <a href="#corpo">Corpo</a> (o collega il cardio): così l\'app calcola i tuoi battiti per ogni zona.</p>'}</details>
+    <details class="more"><summary>Da dove vengono questi piani</summary>${SCI_RUN}</details>
+    </div>`;
+  v.scrollTop = first ? 0 : st;
+  const re=()=>rpSheet(k);
+  v.querySelector('.rpback').onclick=()=>rpPageClose(false);
+  const pk=v.querySelector('#rpPick'); if(pk) pk.onclick=()=>{ rplan.lv=k; rpSave(); re(); };
+  const r2=v.querySelector('#rpReset2'); if(r2) r2.onclick=()=>{ Object.keys(rplan.done).forEach(x=>{ if(x.startsWith(k+'|')) delete rplan.done[x]; }); rpSave(); re(); };
+  v.querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{ const [w,d]=b.dataset.sgo.split('|').map(Number); rplan.lv=k; rpSave(); v.remove(); document.body.classList.remove('rpopen'); rpPg=null; if(history.state&&history.state.rpPage) history.back(); rpStart(k,w,d); });
+  v.querySelectorAll('[data-sok]').forEach(b=>b.onclick=()=>{ const x=b.dataset.sok; if(rplan.done[x]) delete rplan.done[x]; else rplan.done[x]=Date.now(); rpSave(); re(); });
+  v.querySelectorAll('[data-rptm]').forEach(b=>b.onclick=()=>{ rplan.tm = b.dataset.rptm==='1'; rpSave(); re(); });
+  const mb=v.querySelector('#rpMot'); if(mb) mb.onclick=()=>{ rplan.mot=!motOn(); rpSave(); re(); };
+  const vf=v.querySelector('#rpVf'); if(vf) vf.onchange=()=>{ const x=parseFloat(vf.value.replace(',','.')); if(x>=4&&x<=20){ rplan.vf=x; rpSave(); re(); } };
+  const hb=document.getElementById('hrBox'); if(hb) hb.dataset.k=''; hrPaint(); }
 function rpBind(){
   $app.querySelectorAll('.rpcards').forEach(row=>{ const dots=row.nextElementSibling, cards=[...row.children];
     const upd=()=>{ const i=Math.round(row.scrollLeft/Math.max(1,(cards[1]||cards[0]).offsetLeft-cards[0].offsetLeft)); if(dots) [...dots.children].forEach((u,j)=>u.classList.toggle('on', j===Math.min(cards.length-1,i))); };
@@ -5488,7 +5535,7 @@ function rpBind(){
   const mb=document.getElementById('rpMot'); if(mb) mb.onclick=()=>{ rplan.mot=!motOn(); rpSave(); keepScroll(viewCorsa); };
   $app.querySelectorAll('[data-rptm]').forEach(b=>b.onclick=()=>{ rplan.tm = b.dataset.rptm==='1'; rpSave(); keepScroll(viewCorsa); });
   const vf=document.getElementById('rpVf'); if(vf) vf.onchange=()=>{ const v=parseFloat(vf.value.replace(',','.')); if(v>=4&&v<=20){ rplan.vf=v; rpSave(); keepScroll(viewCorsa); } };
-  $app.querySelectorAll('[data-rpl]').forEach(b=>b.onclick=()=>{ rplan.lv=b.dataset.rpl; rpSave(); keepScroll(viewCorsa); });
+  $app.querySelectorAll('[data-rpl]').forEach(b=>b.onclick=()=>rpSheet(b.dataset.rpl));
   $app.querySelectorAll('[data-rpgo]').forEach(b=>b.onclick=()=>{ const [w,d]=b.dataset.rpgo.split('|').map(Number); rpStart(rplan.lv,w,d); });
   $app.querySelectorAll('[data-rpok]').forEach(b=>b.onclick=()=>{ const k=b.dataset.rpok; if(rplan.done[k]) delete rplan.done[k]; else rplan.done[k]=Date.now(); rpSave(); keepScroll(viewCorsa); });
   const rr=document.getElementById('rcRep2'); if(rr) rr.onclick=()=>{ delete rplan.done[rplan.adv.k]; rplan.adv.rep=0; rpSave(); keepScroll(viewCorsa); };
