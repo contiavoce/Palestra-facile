@@ -438,6 +438,10 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;
 details.more summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
 details.more[open] summary{margin-bottom:8px}
 #myVideo{display:grid;gap:10px}
+.myvprev{width:100%;max-height:52vh;border-radius:12px;background:#000;display:block}
+.myvrange{display:grid;gap:4px}.myvrange input{width:100%;accent-color:var(--green)}
+.myvbar{height:12px;border-radius:6px}.myvbar i{background:var(--green)}
+.myvok{color:var(--green);font-weight:700;margin:0}
 @media (prefers-reduced-motion: reduce){.pacer,.progress i,.ring .arc,.btn{transition:none!important}}
 
 /* audio e musica */
@@ -3389,6 +3393,71 @@ const vdb = {
   async del(k){ try{ const d=await this.open(); await new Promise(res=>{ const t=d.transaction('v','readwrite'); t.objectStore('v').delete(k); t.oncomplete=res; t.onerror=res; }); }catch(e){} }
 };
 let videoURLs = [];
+const MYV_S = 30, MYV_MB = 20;
+const myvIds = ()=>{ try{ return JSON.parse(localStorage.getItem('pf-myvids')||'[]'); }catch(e){ return []; } };
+const myvMark = (id,on)=>{ try{ const l=myvIds().filter(k=>k!==id); if(on) l.push(id); localStorage.setItem('pf-myvids', JSON.stringify(l)); }catch(e){} };
+const hasMyVid = id => myvIds().includes(id);
+(async()=>{ try{ if(localStorage.getItem('pf-myvids')!=null) return; const d=await vdb.open(); const r=d.transaction('v').objectStore('v').getAllKeys(); r.onsuccess=()=>{ try{ localStorage.setItem('pf-myvids', JSON.stringify((r.result||[]).filter(k=>typeof k==='string' && typeof EXMAP!=='undefined' && EXMAP[k]))); }catch(e){} }; }catch(e){} })();
+const mmss = t => { t=Math.max(0,Math.round(t||0)); return Math.floor(t/60)+':'+String(t%60).padStart(2,'0'); };
+/* taglia a 30 secondi e alleggerisce il video, tutto sul telefono (niente internet) */
+function myvErr(code){ const e=new Error(code); e.code=code; return e; }
+async function prepMyVideo(file, start, onProg, alive){
+  const url = URL.createObjectURL(file);
+  const v = document.createElement('video'); v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='auto'; v.src=url;
+  const cleanup = ()=>{ try{ v.pause(); v.removeAttribute('src'); v.load(); }catch(e){} URL.revokeObjectURL(url); };
+  try{
+    await new Promise((res,rej)=>{ const t=setTimeout(()=>rej(myvErr('read')),20000); v.onloadedmetadata=()=>{ clearTimeout(t); res(); }; v.onerror=()=>{ clearTimeout(t); rej(myvErr('read')); }; });
+    const dur = isFinite(v.duration) ? v.duration : 0;
+    const len = Math.min(MYV_S, dur ? dur-start : MYV_S);
+    const canRec = typeof MediaRecorder!=='undefined' && HTMLCanvasElement.prototype.captureStream;
+    // già piccolo e corto: si salva così com'è (più veloce, qualità piena)
+    if(dur && dur<=MYV_S+1 && file.size<=8*1024*1024) return file;
+    if(!canRec){ if(dur && dur<=MYV_S+5 && file.size<=MYV_MB*1024*1024) return file; throw myvErr(dur>MYV_S+5?'long':'nosupport'); }
+    const vw=v.videoWidth||640, vh=v.videoHeight||360, k=Math.min(1, 720/Math.max(vw,vh));
+    const W=Math.max(2,Math.round(vw*k/2)*2), H=Math.max(2,Math.round(vh*k/2)*2);
+    const c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+    const mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>{ try{ return MediaRecorder.isTypeSupported(m); }catch(e){ return false; } });
+    if(start>0){ v.currentTime=start; await new Promise(res=>{ const t=setTimeout(res,5000); v.onseeked=()=>{ clearTimeout(t); res(); }; }); }
+    g.drawImage(v,0,0,W,H);
+    const stream=c.captureStream(30);
+    const rec=new MediaRecorder(stream, Object.assign({videoBitsPerSecond:1500000}, mime?{mimeType:mime}:{}));
+    const parts=[]; rec.ondataavailable=e=>{ if(e.data&&e.data.size) parts.push(e.data); };
+    const stopped=new Promise(res=>rec.onstop=res);
+    await v.play().catch(()=>{ throw myvErr('read'); });
+    rec.start(1000);
+    await new Promise((res,rej)=>{
+      let lastT=-1, lastMove=Date.now(), done=false;
+      const end=(err)=>{ if(done) return; done=true; clearInterval(iv); document.removeEventListener('visibilitychange',vis); v.pause(); err?rej(err):res(); };
+      const vis=()=>{ if(document.hidden) end(myvErr('hidden')); };
+      document.addEventListener('visibilitychange',vis);
+      const draw=()=>{ if(done) return; try{ g.drawImage(v,0,0,W,H); }catch(e){} if(v.requestVideoFrameCallback) v.requestVideoFrameCallback(draw); else requestAnimationFrame(draw); };
+      draw();
+      const iv=setInterval(()=>{
+        if(alive && !alive()) return end(myvErr('cancel'));
+        const t=v.currentTime-start;
+        if(t!==lastT){ lastT=t; lastMove=Date.now(); }
+        else if(Date.now()-lastMove>10000) return end(myvErr('stall'));
+        onProg && onProg(Math.min(1,Math.max(0,t/len)));
+        if(t>=len || v.ended) end();
+      },200);
+      v.onended=()=>end();
+    });
+    rec.stop(); await stopped; stream.getTracks().forEach(t=>t.stop());
+    const out=new Blob(parts,{type:(mime||'video/webm').split(';')[0]});
+    if(out.size<5000) throw myvErr('read');
+    if(out.size>MYV_MB*1024*1024) throw myvErr('big');
+    return out;
+  } finally { cleanup(); }
+}
+const MYV_MSG = {
+  read:'Questo video non si riesce ad aprire su questo telefono. Prova con un altro video (meglio se registrato con la fotocamera).',
+  long:'Il video è troppo lungo per questo telefono. Taglialo a 30 secondi con la Galleria e riprova.',
+  nosupport:'Su questo telefono non si può alleggerire il video. Prova con un video più corto (massimo 30 secondi).',
+  stall:'Il video si è bloccato mentre lo preparavo. Riprova, oppure usa un altro video.',
+  hidden:'Ti sei spostato su un\'altra app e la preparazione si è fermata. Riprova e tieni aperta questa schermata.',
+  big:'Il video è ancora troppo pesante (più di 20 MB). Prova con un video più corto.',
+  save:'Il video non si è salvato: il telefono è quasi pieno. Libera un po\' di spazio e riprova.'
+};
 const MUIT = {lats:'Dorsali',biceps:'Bicipiti',rhomb:'Romboidi',delt_p:'Spalle dietro',traps:'Trapezio',forearm:'Avambracci',pecs:'Pettorali',triceps:'Tricipiti',delt_a:'Spalle davanti',delt_l:'Spalle laterali',abs:'Addominali',obliq:'Obliqui',serr:'Dentato',lowback:'Lombari',glutes:'Glutei',gmed:'Gluteo medio',quads:'Quadricipiti',hams:'Femorali',adduct:'Adduttori',calves:'Polpacci',tibialis:'Tibiali'};
 function muNames(id){ const E=(typeof G3!=='undefined'&&G3.E&&G3.E[id])||(MUW[id]?{prim:MUW[id][0],sec:MUW[id][1]}:{}); const f=a=>[...new Set((a||[]).map(k=>MUIT[k]||k))].join(', '); return {p:f(E.prim), s:f(E.sec)}; }
 const builtinVid = id => (typeof VIDS!=='undefined' && VIDS.includes(id)) ? 'v-'+id+'.mp4' : null;
@@ -3412,7 +3481,7 @@ async function paintMyVideo(id){
       ${(!v.mine && typeof GVIDS!=='undefined' && GVIDS.includes(id))?`<button class="btn small gvaud" type="button" id="gvAud">🔊 Guarda con voce e respiro</button>`:''}
       <div class="gvlg">${mu.p?`<span><i class="r"></i>Lavora: <b>${esc(mu.p)}</b></span>`:''}${mu.s?`<span><i class="o"></i>Aiutano: ${esc(mu.s)}</span>`:''}</div>
       <div class="gvsteps"><b>Come si fa</b><ol>${x.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>
-      <div class="confirm" id="vidDelWrap">${v.mine?'<button class="btn ghost small" type="button" id="vidDel">Togli il mio video</button>':upl('Metti un altro video')}<button class="btn ghost small" type="button" id="showOm">Mostra l'omino</button></div><p class="err" id="vidErr" hidden></p>`;
+      <div class="confirm" id="vidDelWrap">${v.mine?'<button class="btn ghost small" type="button" id="vidDel">Togli il mio video</button>':upl('＋ Metti il tuo video')}<button class="btn ghost small" type="button" id="showOm">Mostra l'omino</button></div><p class="err" id="vidErr" hidden></p>`;
     const gv=document.getElementById('gv');
     const ga=document.getElementById('gvAud');
     if(ga) ga.onclick=()=>{ const vv=document.getElementById('gvv'), on=ga.dataset.on!=='1'; ga.dataset.on=on?'1':'';
@@ -3424,20 +3493,57 @@ async function paintMyVideo(id){
     document.getElementById('showOm').onclick=()=>{ if(playerCard){ playerCard.hidden=!playerCard.hidden; document.getElementById('showOm').textContent=playerCard.hidden?'Mostra l\'omino':'Nascondi l\'omino'; } };
     const del=document.getElementById('vidDel');
     if(del) del.onclick = ()=>{
-      document.getElementById('vidDelWrap').innerHTML = '<span>Togliere il tuo video dal telefono?</span><button class="btn small" type="button" id="vYes">Sì, togli</button><button class="btn ghost small" type="button" id="vNo">Annulla</button>';
+      document.getElementById('vidDelWrap').innerHTML = '<span>Togliere il tuo video? Torna quello dell\'app.</span><button class="btn small" type="button" id="vYes">Sì, togli</button><button class="btn ghost small" type="button" id="vNo">Annulla</button>';
       document.getElementById('vNo').onclick = ()=>paintMyVideo(id);
-      document.getElementById('vYes').onclick = async ()=>{ await vdb.del(id); if(playerCard) playerCard.hidden=false; paintMyVideo(id); };
+      document.getElementById('vYes').onclick = async ()=>{ await vdb.del(id); myvMark(id,false); if(playerCard) playerCard.hidden=false; paintMyVideo(id); };
     };
   } else {
     if(playerCard) playerCard.hidden=false; card.querySelector('h2').textContent='Il tuo video';
     box.innerHTML = `<div class="gvang">${upl('＋ Carica un tuo video')}</div>
-      <p class="note">Puoi caricare il video fatto con Gemini, uno registrato da te o quello di un istruttore. Resta salvato su questo telefono e si vede anche senza internet.</p><p class="err" id="vidErr" hidden></p>`;
+      <p class="note">Puoi mettere il video del tuo istruttore, uno registrato da te o qualsiasi altro. L'app tiene 30 secondi e lo alleggerisce. Resta solo su questo telefono e si vede anche senza internet. Su iPhone può essere più lento.</p><p class="err" id="vidErr" hidden></p>`;
   }
   const inp=document.getElementById('vfMain');
-  if(inp) inp.onchange = async e=>{
-    const f = e.target.files && e.target.files[0]; if(!f) return;
-    try{ await vdb.set(id, f); paintMyVideo(id); }
-    catch(err){ const el=document.getElementById('vidErr'); el.textContent='Il video non si è salvato: probabilmente è troppo grande. Prova con un video più corto.'; el.hidden=false; }
+  if(inp) inp.onchange = e=>{ const f = e.target.files && e.target.files[0]; if(f) pickMyVideo(id, f); };
+}
+function pickMyVideo(id, f){
+  const box = document.getElementById('myVideo'); if(!box) return;
+  const card = box.closest('.card'); card.querySelector('h2').textContent='Il tuo video';
+  const url = URL.createObjectURL(f); videoURLs.push(url);
+  box.innerHTML = `<video class="myvprev" id="myvPrev" src="${url}" muted playsinline preload="metadata"></video>
+    <p class="note" id="myvInfo">Apro il video…</p>
+    <div class="myvrange" id="myvRange" hidden><label for="myvStart"><b>Scegli da dove parte</b> · <span id="myvFrom">0:00</span> → <span id="myvTo">0:30</span></label><input type="range" id="myvStart" min="0" max="0" step="1" value="0"></div>
+    <div class="confirm" id="myvBtns"><button class="btn small" type="button" id="myvSave" disabled>✓ Salva il video</button><button class="btn ghost small" type="button" id="myvNo">Annulla</button></div>
+    <div id="myvWork" hidden><p class="note"><b id="myvPct">Preparo il video… 0%</b><br>Tieni aperta questa schermata, ci vogliono circa 30 secondi.</p><div class="progress myvbar"><i id="myvBar" style="width:0%"></i></div></div>
+    <p class="err" id="vidErr" hidden></p>`;
+  const pv=document.getElementById('myvPrev'), info=document.getElementById('myvInfo'), rg=document.getElementById('myvStart'), sv=document.getElementById('myvSave');
+  const showErr = m=>{ const el=document.getElementById('vidErr'); if(!el) return; el.textContent=m; el.hidden=false; };
+  let dur=0;
+  document.getElementById('myvNo').onclick=()=>paintMyVideo(id);
+  pv.onerror=()=>{ info.textContent=''; showErr(MYV_MSG.read); };
+  pv.onloadedmetadata=()=>{
+    dur = isFinite(pv.duration)?pv.duration:0; sv.disabled=false;
+    const mb=(f.size/1048576).toFixed(f.size<10485760?1:0).replace('.',',');
+    if(dur>MYV_S+1){
+      info.innerHTML=`Il video dura <b>${mmss(dur)}</b>. Ne teniamo <b>30 secondi</b>: sposta la barra per scegliere il pezzo.`;
+      document.getElementById('myvRange').hidden=false; rg.max=String(Math.floor(dur-MYV_S));
+    } else info.innerHTML=`Video di <b>${dur?mmss(dur):'?'}</b> · ${mb} MB.`;
+    info.innerHTML+=' Si salva solo su questo telefono, senza audio.';
+    pv.currentTime=0.1;
+  };
+  const upd=()=>{ const a=+rg.value; document.getElementById('myvFrom').textContent=mmss(a); document.getElementById('myvTo').textContent=mmss(Math.min(dur||a+MYV_S,a+MYV_S)); try{ pv.currentTime=a+0.1; }catch(e){} };
+  rg.oninput=upd;
+  pv.onclick=()=>{ if(pv.paused){ try{ pv.currentTime=Math.max(pv.currentTime,+rg.value); }catch(e){} pv.play().catch(()=>{}); } else pv.pause(); };
+  pv.ontimeupdate=()=>{ if(!pv.paused && pv.currentTime>+rg.value+MYV_S) { pv.currentTime=+rg.value; } };
+  sv.onclick=async()=>{
+    const start=+rg.value||0;
+    pv.pause(); document.getElementById('myvBtns').hidden=true; document.getElementById('myvRange').hidden=true; document.getElementById('myvWork').hidden=false; document.getElementById('vidErr').hidden=true;
+    const bar=document.getElementById('myvBar'), pct=document.getElementById('myvPct');
+    let blob;
+    try{ blob=await prepMyVideo(f, start, p=>{ const n=Math.round(p*100); bar.style.width=n+'%'; pct.textContent='Preparo il video… '+n+'%'; }, ()=>box.isConnected); }
+    catch(err){ if(!box.isConnected) return; document.getElementById('myvWork').hidden=true; document.getElementById('myvBtns').hidden=false; if(dur>MYV_S+1) document.getElementById('myvRange').hidden=false; showErr(MYV_MSG[err&&err.code]||MYV_MSG.read); return; }
+    try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); await vdb.set(id, blob); myvMark(id,true); }
+    catch(err){ if(!box.isConnected) return; document.getElementById('myvWork').hidden=true; document.getElementById('myvBtns').hidden=false; showErr(MYV_MSG.save); return; }
+    if(box.isConnected){ await paintMyVideo(id); const d=document.getElementById('vidDelWrap'); if(d) d.insertAdjacentHTML('beforebegin','<p class="myvok">✓ Video salvato sul telefono</p>'); }
   };
 }
 
@@ -3826,7 +3932,7 @@ function runTidy(resting, x, p, d, timeEx){
   if(anchor) anchor.before(box); else sec.appendChild(box);
   // schermo intero con l'omino all'inizio di ogni serie
   const pl=sec.querySelector('.player.mini');
-  if(resting || !pl || !builtinVid(x.id)) { document.body.classList.remove('runfull'); return; }
+  if(resting || !pl || !(builtinVid(x.id)||hasMyVid(x.id))) { document.body.classList.remove('runfull'); return; }
   const total=run.plan.reduce((a,q)=>a+q.sets,0), done=run.sets.length;
   const info=document.createElement('div'); info.className='fullinfo';
   info.innerHTML=`<div class="fulltop"><div class="progress"><i style="width:${Math.min(100,Math.round(done/total*100))}%"></i></div><span>Esercizio ${run.i+1} di ${run.plan.length}</span>${(q=>q&&run.set>=p.sets?`<div class="fnext">${(typeof THUMB!=='undefined'&&THUMB[q.ex])?`<img src="${THUMB[q.ex]}" alt="">`:''}<span><small>Ultima serie · dopo tocca a</small><b>${esc(EXMAP[q.ex].name)}</b><small>${q.sets>1?q.sets+' × ':''}${esc(String(q.reps))}</small></span></div>`:'')(run.plan[run.i+1])}</div>
@@ -3905,7 +4011,7 @@ function drawRun(){
       ${run.rirMsg?`<div class="remind rirm"><span><b>🎯 Fatica:</b> ${esc(run.rirMsg)}</span></div>`:''}
       <div class="remind"><span><b>Intanto:</b> respira lento e profondo, inspira dal naso ed espira dalla bocca.</span></div>`
     : `
-      ${builtinVid(x.id)?`<div class="player mini"><video class="runvid" src="${builtinVid(x.id)}" autoplay muted loop playsinline></video></div>`:ANIM[x.id]?`<div class="player mini"><canvas class="demo" id="demo2" role="img" aria-label="Animazione di ${esc(x.name)}"></canvas><div class="label"><b id="w2"></b></div></div>`:''}
+      ${(builtinVid(x.id)||hasMyVid(x.id))?`<div class="player mini"><video class="runvid"${builtinVid(x.id)?` src="${builtinVid(x.id)}"`:''} autoplay muted loop playsinline></video></div>`:ANIM[x.id]?`<div class="player mini"><canvas class="demo" id="demo2" role="img" aria-label="Animazione di ${esc(x.name)}"></canvas><div class="label"><b id="w2"></b></div></div>`:''}
       <div class="prev">Serie <b>${run.set} / ${p.sets}</b> · obiettivo <b>${esc(p.reps)}</b>${P0.pyr?` <span class="muted">(piramide ${esc(P0.pyr.join('–'))})</span>`:''}${!timeEx&&last?` · volta scorsa <b>${last.sets.map(s=>setTxt(s)).join(', ')}</b>`:''}</div>
       ${progHTML(run.i, true)}
       ${timeEx ? '' : `<div class="logger">
@@ -3950,7 +4056,7 @@ function drawRun(){
     });
     const d2 = document.getElementById('demo2'), pl2 = d2 ? d2.closest('.player') : $app.querySelector('.player.mini');
     if(d2){ animCtl = makeAnim(x, d2, document.getElementById('w2'), null); if(!reduceMotion) animCtl.play(); }
-    if(pl2) videoSrc(x.id).then(v=>{ if(!v||!pl2.isConnected) return; if(!d2 && !v.mine) return; if(animCtl&&animCtl.playing) animCtl.pause(); if(typeof dispose3D==='function') dispose3D(); const w=pl2; w.innerHTML=`<video class="runvid" src="${v.src}" autoplay muted loop playsinline></video>`; });
+    if(pl2) videoSrc(x.id).then(v=>{ if(!v||!pl2.isConnected) return; if(!d2 && !v.mine) return; if(animCtl&&animCtl.playing) animCtl.pause(); if(typeof dispose3D==='function') dispose3D(); const ov=pl2.querySelector('video.runvid'); if(ov){ ov.src=v.src; ov.play().catch(()=>{}); return; } const w=pl2; w.innerHTML=`<video class="runvid" src="${v.src}" autoplay muted loop playsinline></video>`; });
     $app.querySelectorAll('[data-rir]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.rir; rirSel = rirSel===k ? null : k; $app.querySelectorAll('[data-rir]').forEach(c=>c.setAttribute('aria-pressed', String(+c.dataset.rir===rirSel))); });
     document.getElementById('addSet').onclick = ()=>{ P0.sets++; saveRun(); drawRun(); };
     const rx=document.getElementById('restartEx'); if(rx) rx.onclick=()=>{ rx.parentNode.innerHTML=`<span>Cancellare le serie fatte di ${esc(x.name)} e ripartire dalla serie 1?</span><button class="btn small" type="button" id="rxYes">Sì, ricomincia</button><button class="btn ghost small" type="button" id="rxNo">No</button>`; document.getElementById('rxYes').onclick=restartEx; document.getElementById('rxNo').onclick=drawRun; };
