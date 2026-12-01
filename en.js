@@ -1,5 +1,9 @@
 /* Dizionario italiano → inglese per Palestra Facile. Per tradurre un testo nuovo aggiungi una riga "testo italiano": "English". {*} = parte che cambia (numeri, nomi). */
 window.PF_EN={
+"🎵 La mia musica": "🎵 My music",
+"❚❚ La mia musica": "❚❚ My music",
+"Salvo le canzoni…": "Saving songs…",
+"Non salvate: telefono pieno?": "Not saved: phone full?",
 "Ultima serie · dopo tocca a": "Last set · next up",
 "Serie fatta ✓ · inizia recupero": "Set done ✓ · start rest",
 "Fatto ✓ · inizia recupero": "Done ✓ · start rest",
