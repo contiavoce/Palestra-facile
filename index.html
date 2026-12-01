@@ -616,7 +616,8 @@ body.runfull{overflow:hidden}
 .fulltop,.fullbot{position:fixed;left:0;right:0;z-index:71;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
 .fulltop{top:0;padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(#fffe,#fff0);font-weight:700;font-size:15px;color:#333}
 .fullbot{bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000c 45%);color:#fff;text-align:center}
-.fullbot b{font-family:var(--display);font-size:34px;text-transform:uppercase;line-height:1}.fullbot span{font-size:19px;font-weight:600}.fullbot small{opacity:.8;font-size:14px}
+.fullbot{pointer-events:auto}.fstats{display:flex;justify-content:center;gap:8px;margin:4px 0}.fstats span{flex:1;max-width:130px;display:flex;flex-direction:column;background:#ffffff26;border-radius:14px;padding:8px 4px}.fstats small{font-size:13px;opacity:.85}.fstats b{font-family:var(--display);font-size:30px;line-height:1.1;text-transform:none}.fulldone{width:100%;background:#fff;color:#111;margin-top:4px}
+.fullbot>b{font-family:var(--display);font-size:34px;text-transform:uppercase;line-height:1}.fullbot span{font-size:19px;font-weight:600}.fullbot small{opacity:.8;font-size:14px}
 .plpage,.rppage{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);overscroll-behavior:contain}body.rpopen{overflow:hidden}
 .pcard{width:100%;text-align:left;font:inherit;cursor:pointer;color:inherit}.pcard.today{outline:2px solid var(--green);outline-offset:-2px}.pcard .otag{font-style:normal;margin-bottom:2px}.pcard .ztag{margin:0}
 .plhead{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;color:#fff;background:var(--c)}.plhead b{font-family:var(--display);font-size:32px;text-transform:uppercase;line-height:1}.plhead small{color:#d4ff8f;font-weight:700}.plhead em{align-self:flex-start;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
@@ -3811,7 +3812,7 @@ function startRun(id){
 /* ALLENAMENTO pulito: mentre ti alleni vedi solo l'omino a schermo intero; tocchi e tornano i comandi.
    Gli altri tasti non spariscono: stanno tutti dentro "Altro". */
 let runMoreOpen=false, runFullKey='';
-function runTidy(resting, x, p){
+function runTidy(resting, x, p, d, timeEx){
   const sec=$app.querySelector('section.run'); if(!sec) return;
   const box=document.createElement('details'); box.className='runmore'; box.open=runMoreOpen;
   box.innerHTML='<summary class="btn ghost">⋯ Altro</summary><div class="runmore-b"></div>'; const b=box.lastChild;
@@ -3829,7 +3830,10 @@ function runTidy(resting, x, p){
   const total=run.plan.reduce((a,q)=>a+q.sets,0), done=run.sets.length;
   const info=document.createElement('div'); info.className='fullinfo';
   info.innerHTML=`<div class="fulltop"><div class="progress"><i style="width:${Math.min(100,Math.round(done/total*100))}%"></i></div><span>Esercizio ${run.i+1} di ${run.plan.length}</span></div>
-    <div class="fullbot"><b>${esc(x.name)}</b><span>Serie ${run.set} di ${p.sets} · obiettivo ${esc(String(p.reps))}</span><small>Tocca lo schermo per i comandi</small></div>`;
+    <div class="fullbot"><b>${esc(x.name)}</b>
+      <div class="fstats"><span><small>Serie</small><b>${run.set} / ${p.sets}</b></span>${timeEx?'':`<span><small>Peso</small><b>${d&&d.kg!==''&&+d.kg>0?kgf(+d.kg)+' kg':'—'}</b></span>`}<span><small>Obiettivo</small><b>${esc(String(p.reps))}</b></span></div>
+      <button class="btn big fulldone" type="button">${timeEx?'Fatto ✓':'Serie fatta ✓'}${p.rest>0 && !(run.set>=p.sets && run.i>=run.plan.length-1) ? ' · inizia recupero' : ''}</button>
+      <small>Tocca lo schermo per gli altri comandi</small></div>`;
   sec.appendChild(info);
   const fb=document.createElement('button'); fb.type='button'; fb.className='fullbtn'; fb.textContent='⛶ Solo omino'; pl.appendChild(fb);
   const setFull=on=>{ sec.classList.toggle('full',on); document.body.classList.toggle('runfull',on); runFullKey = on ? '' : run.setKey; };
@@ -3837,6 +3841,7 @@ function runTidy(resting, x, p){
   const tap=e=>{ if(sec.classList.contains('full')){ e.preventDefault(); e.stopPropagation(); setFull(false); } };
   pl.addEventListener('click', e=>{ if(sec.classList.contains('full')) return tap(e); setFull(true); });
   info.addEventListener('click', tap);
+  info.querySelector('.fulldone').addEventListener('click', e=>{ e.stopPropagation(); const b=document.getElementById('doneSet'); if(b) b.click(); });
 }
 function defaults(p, setNo){
   if(run.pre && run.pre.ex===p.ex) return {kg:run.pre.kg??'', reps:run.pre.reps??''};
@@ -3901,7 +3906,7 @@ function drawRun(){
       <div class="remind"><span><b>Intanto:</b> respira lento e profondo, inspira dal naso ed espira dalla bocca.</span></div>`
     : `
       ${builtinVid(x.id)?`<div class="player mini"><video class="runvid" src="${builtinVid(x.id)}" autoplay muted loop playsinline></video></div>`:ANIM[x.id]?`<div class="player mini"><canvas class="demo" id="demo2" role="img" aria-label="Animazione di ${esc(x.name)}"></canvas><div class="label"><b id="w2"></b></div></div>`:''}
-      <div class="prev">Serie <b>${run.set} di ${p.sets}</b> · obiettivo <b>${esc(p.reps)}</b>${P0.pyr?` <span class="muted">(piramide ${esc(P0.pyr.join('–'))})</span>`:''}${!timeEx&&last?` · volta scorsa <b>${last.sets.map(s=>setTxt(s)).join(', ')}</b>`:''}</div>
+      <div class="prev">Serie <b>${run.set} / ${p.sets}</b> · obiettivo <b>${esc(p.reps)}</b>${P0.pyr?` <span class="muted">(piramide ${esc(P0.pyr.join('–'))})</span>`:''}${!timeEx&&last?` · volta scorsa <b>${last.sets.map(s=>setTxt(s)).join(', ')}</b>`:''}</div>
       ${progHTML(run.i, true)}
       ${timeEx ? '' : `<div class="logger">
         <div class="stepper"><label for="kgIn">Peso kg</label><div class="ctl"><button type="button" data-step="kg" data-d="-2.5" aria-label="Meno 2,5 kg">−</button><input id="kgIn" inputmode="decimal" value="${d.kg===''?'':kgf(+d.kg)}" placeholder="0"><button type="button" data-step="kg" data-d="2.5" aria-label="Più 2,5 kg">+</button></div></div>
@@ -3923,7 +3928,7 @@ function drawRun(){
     ${hr.state==='off'?hrBox():''}
     <div class="confirm" id="endWrap" style="margin-top:8px"><button class="btn ghost small" type="button" id="endRun">Termina allenamento</button></div>
   </section>`;
-  runTidy(resting, x, p);
+  runTidy(resting, x, p, d, timeEx);
   if(newSet || (resting && run.restShown!==run.restEnd)){ run.restShown = resting ? run.restEnd : 0; try{ scrollTo(0,0); }catch(e){} }
   if(resting){
     const c = document.getElementById('clock');
