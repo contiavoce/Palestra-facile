@@ -1,5 +1,6 @@
 /* Dizionario italiano → inglese per Palestra Facile. Per tradurre un testo nuovo aggiungi una riga "testo italiano": "English". {*} = parte che cambia (numeri, nomi). */
 window.PF_EN={
+"Ultima serie · dopo tocca a": "Last set · next up",
 "Serie fatta ✓ · inizia recupero": "Set done ✓ · start rest",
 "Fatto ✓ · inizia recupero": "Done ✓ · start rest",
 "Tocca lo schermo per gli altri comandi": "Tap the screen for the other controls",
