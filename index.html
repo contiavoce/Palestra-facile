@@ -605,7 +605,24 @@ nav.tabs a[aria-current="page"] svg{background:color-mix(in srgb,var(--blue) 16%
 .rpcard.ph{background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 88%,#000) 0%,color-mix(in srgb,var(--c) 55%,transparent) 48%,transparent 75%),linear-gradient(0deg,#000a 0%,transparent 55%),var(--img);background-size:cover;background-position:center right}.rpcard.ph::after{display:none}
 .rpcard.on{outline:3px solid var(--fg);outline-offset:2px}.rpcard:active{transform:scale(.98)}
 .celev3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px;background:#2a9d4b14;border-radius:12px;padding:5px 4px}.celev3 span{font-size:11px!important;text-transform:none!important;letter-spacing:0!important}.celev3 b{font-size:20px!important}
-.rppage{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);overscroll-behavior:contain}body.rpopen{overflow:hidden}
+.runmore{margin-top:4px}.runmore>summary{list-style:none;cursor:pointer;width:100%;justify-content:center}.runmore>summary::-webkit-details-marker{display:none}.runmore-b{display:grid;gap:10px;margin-top:10px}.runmore-b .undo,.runmore-b #skipWrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.player.mini{position:relative}.fullbtn{position:absolute;right:8px;top:8px;border:0;border-radius:99px;background:#111c;color:#fff;font:inherit;font-weight:700;font-size:13px;padding:6px 10px;cursor:pointer}
+.fullinfo{display:none}
+.run.full .player.mini{position:fixed;inset:0;z-index:70;border-radius:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:0;max-width:none;margin:0}
+.run.full .player.mini .runvid{width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0}
+.run.full .fullbtn{display:none}
+body.runfull{overflow:hidden}
+.run.full .fullinfo{display:block}
+.fulltop,.fullbot{position:fixed;left:0;right:0;z-index:71;padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.fulltop{top:0;padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(#fffe,#fff0);font-weight:700;font-size:15px;color:#333}
+.fullbot{bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000c 45%);color:#fff;text-align:center}
+.fullbot b{font-family:var(--display);font-size:34px;text-transform:uppercase;line-height:1}.fullbot span{font-size:19px;font-weight:600}.fullbot small{opacity:.8;font-size:14px}
+.plpage,.rppage{position:fixed;inset:0;z-index:60;overflow-y:auto;background:var(--bg);overscroll-behavior:contain}body.rpopen{overflow:hidden}
+.pcard{width:100%;text-align:left;font:inherit;cursor:pointer;color:inherit}.pcard.today{outline:2px solid var(--green);outline-offset:-2px}.pcard .otag{font-style:normal;margin-bottom:2px}.pcard .ztag{margin:0}
+.plhead{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;color:#fff;background:var(--c)}.plhead b{font-family:var(--display);font-size:32px;text-transform:uppercase;line-height:1}.plhead small{color:#d4ff8f;font-weight:700}.plhead em{align-self:flex-start;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+.plthumbs{display:flex;gap:8px;margin:4px 0 8px}.plthumbs img{width:calc(25% - 6px);aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
+.plgo{background:none;border:0;padding:0;display:grid;gap:8px}.plgo.sel{outline:none}.plth:empty{display:none}.plgo .btn{width:100%}
+.plist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.plist li{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:12px;padding:8px}.plist .plth{width:56px;height:56px;flex:none;border-radius:10px;overflow:hidden;background:#fff}.plist .plth img{width:100%;height:100%;object-fit:cover}.plist li>span:last-child{display:flex;flex-direction:column}.plist small{color:var(--muted);font-size:14px}
 .rptop{position:sticky;top:0;z-index:2;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line)}.rpback{border:0;background:var(--sunk);color:var(--fg);font:inherit;font-weight:800;font-size:17px;padding:10px 16px;border-radius:99px;cursor:pointer}
 .rpshead{position:relative;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;color:#fff;background-color:var(--c);background-image:linear-gradient(0deg,#000b 0%,transparent 65%),linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,transparent) 0%,transparent 70%),var(--img,none);background-size:cover;background-position:center right}
 .rpshead b{font-family:var(--display);font-size:32px;text-transform:uppercase;line-height:1}.rpshead small{color:#d4ff8f;font-weight:700}.rpshead em{position:absolute;left:14px;top:14px;font-style:normal;background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
@@ -3567,18 +3584,47 @@ function zonaTag(s, day){
   return `<div class="ztag" style="--zc:${zonaCol(z||'')}">${dayTxt?`<b>${dayTxt}</b>`:''}${zTxt?`<span>${esc(zTxt)}</span>`:''}</div>`;
 }
 function sessCard(s, mine, day, today){
-  const sets = s.items.reduce((a,i)=>a+(+i[1]||0),0);
-  const min = s.min || Math.round(s.items.reduce((a,i)=>a+(+i[1]||0)*(60+(+i[3]||0)),0)/60);
-  return `<article class="sess${today?' today':''}" data-sid="${s.id}">${today?'<div class="otag">▶ Oggi tocca a questa</div>':''}
-    <div class="stack" aria-hidden="true">${s.items.map(i=>`<i style="background:${GROUPS[EXMAP[i[0]].g].color}"></i>`).join('')}</div>
-    <div class="sthumbs" aria-hidden="true">${s.items.slice(0,6).map(i=>thumb(i[0],'st')).join('')}</div>
-    <div class="sess-top"><div>${zonaTag(s, mine?day:0)}<h2>${esc(s.name)}</h2>${s.for?`<div class="next">${esc(s.for)}</div>`:''}</div></div>
-    <div class="meta"><span>≈ ${min} min</span><span>${s.items.length} esercizi</span><span>${sets} serie</span></div>
-    <ol>${s.items.map(i=>`<li><b>${esc(EXMAP[i[0]].name)}</b> · ${i[1]>1?i[1]+' × ':''}${esc(i[2])}${i[4]?` <span class="muted">· ${esc(i[4])}</span>`:''}</li>`).join('')}</ol>
-    <div class="actions"><a class="btn" href="#allena-${s.id}">Inizia</a>
-      ${mine?`<a class="btn ghost" href="#scheda-${s.id}">Modifica</a>`:`<button class="btn ghost" type="button" data-copy="${s.id}">Personalizza</button>`}</div>
-  </article>`;
+  const img=planImg(s), col=s.cl?'#1f8a5b':mine?'#c9900e':'#2f6fd6';
+  return `<button type="button" class="card ccard wc pcard${today?' today':''}" data-open="${s.id}" data-mine="${mine?1:''}" data-day="${day||0}" style="border-left-color:${col}"><div>${today?'<em class="otag">▶ Oggi tocca a questa</em>':''}${zonaTag(s, mine?day:0)}<b>${esc(s.name)}</b><span>≈ ${sessMin(s)} min · ${s.items.length} esercizi</span>${s.for?`<span>${esc(s.for)}</span>`:''}<i class="cgo" style="color:${col}">Apri →</i></div>${img?`<img src="${img}" alt="" aria-hidden="true">`:''}</button>`;
 }
+/* PIANI tutti uguali: card compatta → pagina intera con freccia ← (come i programmi della corsa) */
+function planImg(s){ const T=typeof THUMB!=='undefined'?THUMB:{}; const it=s.items.find(i=>T[i[0]]&&!/riscaldamento/i.test(String(i[2]||''))&&EXMAP[i[0]].g!=='cardio')||s.items.find(i=>T[i[0]]); return it?T[it[0]]:''; }
+function planClose(fromPop){ const v=document.querySelector('.plpage'); if(!v) return; v.remove(); document.body.classList.remove('rpopen');
+  if(view==='sessions'){ mic.pick=''; markPick(); if(!micWanted()) micStop(); }
+  if(!fromPop && history.state && history.state.plPage) history.back(); }
+window.addEventListener('popstate', ()=>{ if(document.querySelector('.plpage')) planClose(true); });
+window.addEventListener('hashchange', ()=>{ const v=document.querySelector('.plpage'); if(v){ v.remove(); document.body.classList.remove('rpopen'); } });
+function planSheet(id, mob, mine, day){
+  const s = mob ? MOBRMAP[id] : getSess(id); if(!s) return;
+  let v=document.querySelector('.plpage');
+  if(!v){ v=document.createElement('div'); v.className='plpage'; v.setAttribute('role','dialog'); document.body.appendChild(v); document.body.classList.add('rpopen');
+    try{ history.pushState({plPage:1}, '', location.hash||'#sessioni'); }catch(e){} }
+  v.setAttribute('aria-label', s.name);
+  const col = mob?'#6d4bd1':s.cl?'#1f8a5b':mine?'#c9900e':'#2f6fd6', T=typeof THUMB!=='undefined'?THUMB:{};
+  const nx = mob ? null : (mine ? mieNext() : (()=>{ const L=SESS.filter(q=>s.lvl?q.lvl===s.lvl:s.cl?q.cl===s.cl:false), lw=S.workouts.find(w=>L.some(q=>q.id===w.sid)); return lw?nextOf(lw.sid):(s.lvl?L[0]:null); })());
+  const today = nx && nx.id===s.id;
+  const sets = mob ? 0 : s.items.reduce((a,i)=>a+(+i[1]||0),0);
+  const thumbs = mob ? s.items.map(([m])=>MOB[m].a&&T[MOB[m].a]).filter(Boolean) : s.items.filter(i=>EXMAP[i[0]].g!=='cardio').concat(s.items.filter(i=>EXMAP[i[0]].g==='cardio')).map(i=>T[i[0]]).filter(Boolean);
+  const rows = mob ? s.items.map(([m,sec])=>`<li><span class="plth">${MOB[m].a&&T[MOB[m].a]?`<img src="${T[MOB[m].a]}" alt="">`:''}</span><span><b>${esc(MOB[m].name)}</b><small>${sec}"${MOB[m].side?' per lato':''}</small></span></li>`).join('')
+    : s.items.map(i=>`<li><span class="plth">${T[i[0]]?`<img src="${T[i[0]]}" alt="">`:''}</span><span><b>${esc(EXMAP[i[0]].name)}</b><small>${i[1]>1?i[1]+' × ':''}${esc(i[2])}</small>${i[4]?`<small class="muted">${esc(i[4])}</small>`:''}</span></li>`).join('');
+  v.innerHTML=`<div class="rptop"><button class="rpback" type="button">← Indietro</button></div>
+    <div class="plhead" style="--c:${col}">${today?'<em>▶ Oggi tocca a questa</em>':''}
+      <div class="plthumbs" aria-hidden="true">${(mob&&!thumbs.length?[MOB_IMG]:thumbs.slice(0,4)).map(u=>`<img src="${u}" alt="">`).join('')}</div>
+      <small>${mob?`≈ ${mobMin(s)} min · ${s.items.length} movimenti`:`≈ ${sessMin(s)} min · ${s.items.length} esercizi · ${sets} serie`}</small><b>${esc(s.name)}</b></div>
+    <div class="rpsbody">
+      <div class="${mob?'':'sess plgo'}" ${mob?'':`data-sid="${s.id}"`}><a class="btn big" href="#${mob?'mob-':'allena-'}${s.id}">▶ Inizia</a></div>
+      ${s.for?`<p class="lead" style="margin:14px 0 4px">${esc(s.for)}</p>`:''}
+      <p class="rpgl" style="margin-top:14px">${mob?'I movimenti':'Gli esercizi'}</p>
+      <ol class="plist">${rows}</ol>
+      ${mob?'':mine?`<a class="btn ghost" href="#scheda-${s.id}" style="width:100%">✎ Modifica</a>`:`<button class="btn ghost" type="button" id="plCopy" style="width:100%">Personalizza</button>`}
+    </div>`;
+  v.scrollTop=0;
+  v.querySelector('.rpback').onclick=()=>planClose(false);
+  const cp=v.querySelector('#plCopy'); if(cp) cp.onclick=()=>{ edit={id:'my'+Date.now().toString(36), name:s.name+' (mia)', items:clone(s.items), isNew:true}; location.hash='scheda-'+edit.id; };
+  if(!mob) pickSess(s.id);
+}
+function planBind(root){ root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>planSheet(b.dataset.open, false, !!b.dataset.mine, +b.dataset.day||0));
+  root.querySelectorAll('[data-mobopen]').forEach(b=>b.onclick=()=>planSheet(b.dataset.mobopen, true)); }
 /* "Le mie schede": una sola card compatta come i piani, si apre con la lista */
 function mieNext(){ const lw=S.workouts.find(w=>S.routines.some(r=>r.id===w.sid)); return lw?nextOf(lw.sid):S.routines[0]; }
 function mieCard(){
@@ -3609,7 +3655,7 @@ function viewSessions(sub){
       <div class="sessions">${L.map(s=>sessCard(s,false,0,s===nx)).join('')}</div></div>`; }).join('')}
     <div class="group-title"><h2>Brevi, da aggiungere</h2></div>
     <p class="lead">Core, cardio o un muscolo in più: a fine allenamento o da sole.</p>
-    <div class="xlist">${SESS.filter(s=>!s.lvl&&!s.cl&&!SESS_DOPPIE.includes(s.id)).map(s=>`<details class="xs"><summary><span><b>${esc(s.name)}</b><small><span>${esc(s.for||'')}</span> · ≈ ${sessMin(s)} min</small></span></summary>${sessCard(s,false)}</details>`).join('')}</div>
+    <div class="sessions">${SESS.filter(s=>!s.lvl&&!s.cl&&!SESS_DOPPIE.includes(s.id)).map(s=>sessCard(s,false)).join('')}</div>
     <details class="more" id="sciGym"><summary>Da dove vengono questi piani</summary>${SCI_GYM}</details>
     <div class="group-title"><h2>Prima e dopo</h2></div>
     <div class="where">${mobCtaHTML()}</div>
@@ -3648,8 +3694,8 @@ function viewSessions(sub){
     $app.querySelectorAll('[data-cll]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cll===clSel));
     $app.querySelectorAll('[data-clbox]').forEach(d=>d.hidden=d.dataset.clbox!==clSel);
   });
-  $app.querySelectorAll('.sess[data-sid]').forEach(c=>c.addEventListener('click',e=>{ if(e.target.closest('a,button,summary,input')) return; pickSess(c.dataset.sid); }));
-  if(mic.pick && getSess(mic.pick)) markPick(); else mic.pick='';
+  planBind($app);
+  if(mic.pick && getSess(mic.pick) && document.querySelector('.plpage')) markPick(); else mic.pick='';
   if(micWanted()) micStart(); else micStop();
   $app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
     const s = SMAP[b.dataset.copy];
@@ -3762,6 +3808,36 @@ function startRun(id){
   try{ navigator.wakeLock && navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{}) }catch(e){}
   drawRun();
 }
+/* ALLENAMENTO pulito: mentre ti alleni vedi solo l'omino a schermo intero; tocchi e tornano i comandi.
+   Gli altri tasti non spariscono: stanno tutti dentro "Altro". */
+let runMoreOpen=false, runFullKey='';
+function runTidy(resting, x, p){
+  const sec=$app.querySelector('section.run'); if(!sec) return;
+  const box=document.createElement('details'); box.className='runmore'; box.open=runMoreOpen;
+  box.innerHTML='<summary class="btn ghost">⋯ Altro</summary><div class="runmore-b"></div>'; const b=box.lastChild;
+  box.addEventListener('toggle',()=>{ runMoreOpen=box.open; });
+  const sw=sec.querySelector('#skipWrap');
+  if(sw){ const d=sw.querySelector('details.altro'); if(d){ const m=d.querySelector('.minor'); d.replaceWith(...m.childNodes); } b.appendChild(sw); }
+  const pick=[':scope > .undo', ':scope > .sprog', ':scope > .qa', ':scope > .advline', ':scope > .rir', ':scope > .remind', ':scope > #hrBox', ':scope > #endWrap'];
+  pick.forEach(q=>sec.querySelectorAll(q).forEach(e=>{ if(e.id==='hrBox' && hr.state!=='off') return; b.appendChild(e); }));
+  if(!b.children.length) return;
+  const anchor = sec.querySelector(':scope > .next') || sec.querySelector('#micBar');
+  if(anchor) anchor.before(box); else sec.appendChild(box);
+  // schermo intero con l'omino all'inizio di ogni serie
+  const pl=sec.querySelector('.player.mini');
+  if(resting || !pl || !builtinVid(x.id)) { document.body.classList.remove('runfull'); return; }
+  const total=run.plan.reduce((a,q)=>a+q.sets,0), done=run.sets.length;
+  const info=document.createElement('div'); info.className='fullinfo';
+  info.innerHTML=`<div class="fulltop"><div class="progress"><i style="width:${Math.min(100,Math.round(done/total*100))}%"></i></div><span>Esercizio ${run.i+1} di ${run.plan.length}</span></div>
+    <div class="fullbot"><b>${esc(x.name)}</b><span>Serie ${run.set} di ${p.sets} · obiettivo ${esc(String(p.reps))}</span><small>Tocca lo schermo per i comandi</small></div>`;
+  sec.appendChild(info);
+  const fb=document.createElement('button'); fb.type='button'; fb.className='fullbtn'; fb.textContent='⛶ Solo omino'; pl.appendChild(fb);
+  const setFull=on=>{ sec.classList.toggle('full',on); document.body.classList.toggle('runfull',on); runFullKey = on ? '' : run.setKey; };
+  setFull(runFullKey!==run.setKey);
+  const tap=e=>{ if(sec.classList.contains('full')){ e.preventDefault(); e.stopPropagation(); setFull(false); } };
+  pl.addEventListener('click', e=>{ if(sec.classList.contains('full')) return tap(e); setFull(true); });
+  info.addEventListener('click', tap);
+}
 function defaults(p, setNo){
   if(run.pre && run.pre.ex===p.ex) return {kg:run.pre.kg??'', reps:run.pre.reps??''};
   const here = run.sets.filter(s=>s.ex===p.ex);
@@ -3847,6 +3923,7 @@ function drawRun(){
     ${hr.state==='off'?hrBox():''}
     <div class="confirm" id="endWrap" style="margin-top:8px"><button class="btn ghost small" type="button" id="endRun">Termina allenamento</button></div>
   </section>`;
+  runTidy(resting, x, p);
   if(newSet || (resting && run.restShown!==run.restEnd)){ run.restShown = resting ? run.restEnd : 0; try{ scrollTo(0,0); }catch(e){} }
   if(resting){
     const c = document.getElementById('clock');
@@ -7087,13 +7164,8 @@ const SCI_MOB = `<div class="sci">
   <p class="note">Se un movimento fa male (dolore, non solo tensione), fermati e saltalo. Dopo un intervento o con dolori che durano, chiedi prima al medico o al fisioterapista.</p>
 </div>`;
 let mob = null, mobTick = null, mobWake = null, mobRet = '';
-function mobCard(r){
-  return `<article class="sess mobc" data-mob="${r.id}">
-    <div class="sess-top"><div><h2>${esc(r.name)}</h2><div class="next">${esc(r.for)}</div></div></div>
-    <div class="meta"><span>≈ ${mobMin(r)} min</span><span>${r.items.length} movimenti</span><span>${r.when==='pre'?'Dinamico':r.when==='post'?'Allungamenti fermi':'Misto'}</span></div>
-    <ol>${r.items.map(([m,sec])=>`<li><b>${esc(MOB[m].name)}</b> · ${sec}"${MOB[m].side?' per lato':''}</li>`).join('')}</ol>
-    <div class="actions"><a class="btn" href="#mob-${r.id}">▶ Inizia</a></div>
-  </article>`;
+function mobCard(r){ const T=typeof THUMB!=='undefined'?THUMB:{}, it=r.items.find(([m])=>MOB[m].a&&T[MOB[m].a]), img=it?T[MOB[it[0]].a]:MOB_IMG;
+  return `<button type="button" class="card ccard wc pcard" data-mobopen="${r.id}" style="border-left-color:var(--violet)"><div><b>${esc(r.name)}</b><span>≈ ${mobMin(r)} min · ${r.items.length} movimenti</span>${r.for?`<span>${esc(r.for)}</span>`:''}<i class="cgo" style="color:var(--violet)">Apri →</i></div>${img?`<img src="${img}" alt="" aria-hidden="true">`:''}</button>`;
 }
 /* RISCALDAMENTO prima della scheda e DEFATICAMENTO dopo (saltabili) */
 const r25 = v => Math.max(2.5, Math.round(v/2.5)*2.5);
@@ -7160,6 +7232,7 @@ function viewMob(){
     <details class="more"><summary>Come si fanno i movimenti</summary><div class="sci">${all.map(m=>`<p><b>${esc(MOB[m].name)}</b> · <span class="minor" style="display:inline">${esc(MOB[m].mu)}${MOB[m].side?' · per lato':''}</span><br>${MOB[m].how.map(esc).join(' ')}</p>`).join('')}</div></details>
     <details class="more"><summary>Da dove vengono queste routine</summary>${SCI_MOB}</details>
   </section>`;
+  planBind($app);
 }
 function mobAnim(step){
   const M=MOB[step.m], box=document.getElementById('mobAnim'); if(!box) return;
@@ -7923,6 +7996,7 @@ function restWatch(h){ if(!run || !(run.restEnd>Date.now()) || run.pauseLeft!=nu
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && run && view==='run' && location.hash==='#allena-'+run.id) drawRun(); });
 function route(soft){
   stopPacer(); stopAnim(); dispose3D(); imgStop(); if(typeof bcStop==='function') bcStop();
+  document.body.classList.remove('runfull');
   if(explaining){ explaining=false; try{speechSynthesis.cancel()}catch(e){} }
   const h = (location.hash||'#home').slice(1);
   if(!h.startsWith('allena-')){ clearInterval(tick); if(!h.startsWith('sessioni') && h!=='corsa') micStop(); restWatch(h); }
