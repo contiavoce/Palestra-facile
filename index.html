@@ -3393,7 +3393,7 @@ const vdb = {
   async del(k){ try{ const d=await this.open(); await new Promise(res=>{ const t=d.transaction('v','readwrite'); t.objectStore('v').delete(k); t.oncomplete=res; t.onerror=res; }); }catch(e){} }
 };
 let videoURLs = [];
-const MYV_S = 30, MYV_MB = 20;
+const MYV_S = 120, MYV_MB = 25;
 const myvIds = ()=>{ try{ return JSON.parse(localStorage.getItem('pf-myvids')||'[]'); }catch(e){ return []; } };
 const myvMark = (id,on)=>{ try{ const l=myvIds().filter(k=>k!==id); if(on) l.push(id); localStorage.setItem('pf-myvids', JSON.stringify(l)); }catch(e){} };
 const hasMyVid = id => myvIds().includes(id);
@@ -3420,7 +3420,7 @@ async function prepMyVideo(file, start, onProg, alive){
     if(start>0){ v.currentTime=start; await new Promise(res=>{ const t=setTimeout(res,5000); v.onseeked=()=>{ clearTimeout(t); res(); }; }); }
     g.drawImage(v,0,0,W,H);
     const stream=c.captureStream(30);
-    const rec=new MediaRecorder(stream, Object.assign({videoBitsPerSecond:1500000}, mime?{mimeType:mime}:{}));
+    const rec=new MediaRecorder(stream, Object.assign({videoBitsPerSecond:len>60?1300000:1500000}, mime?{mimeType:mime}:{}));
     const parts=[]; rec.ondataavailable=e=>{ if(e.data&&e.data.size) parts.push(e.data); };
     const stopped=new Promise(res=>rec.onstop=res);
     await v.play().catch(()=>{ throw myvErr('read'); });
@@ -3451,11 +3451,11 @@ async function prepMyVideo(file, start, onProg, alive){
 }
 const MYV_MSG = {
   read:'Questo video non si riesce ad aprire su questo telefono. Prova con un altro video (meglio se registrato con la fotocamera).',
-  long:'Il video è troppo lungo per questo telefono. Taglialo a 30 secondi con la Galleria e riprova.',
-  nosupport:'Su questo telefono non si può alleggerire il video. Prova con un video più corto (massimo 30 secondi).',
+  long:'Il video è troppo lungo per questo telefono. Taglialo a 2 minuti con la Galleria e riprova.',
+  nosupport:'Su questo telefono non si può alleggerire il video. Prova con un video più corto.',
   stall:'Il video si è bloccato mentre lo preparavo. Riprova, oppure usa un altro video.',
   hidden:'Ti sei spostato su un\'altra app e la preparazione si è fermata. Riprova e tieni aperta questa schermata.',
-  big:'Il video è ancora troppo pesante (più di 20 MB). Prova con un video più corto.',
+  big:'Il video è ancora troppo pesante (più di 25 MB). Prova con un video più corto.',
   save:'Il video non si è salvato: il telefono è quasi pieno. Libera un po\' di spazio e riprova.'
 };
 const MUIT = {lats:'Dorsali',biceps:'Bicipiti',rhomb:'Romboidi',delt_p:'Spalle dietro',traps:'Trapezio',forearm:'Avambracci',pecs:'Pettorali',triceps:'Tricipiti',delt_a:'Spalle davanti',delt_l:'Spalle laterali',abs:'Addominali',obliq:'Obliqui',serr:'Dentato',lowback:'Lombari',glutes:'Glutei',gmed:'Gluteo medio',quads:'Quadricipiti',hams:'Femorali',adduct:'Adduttori',calves:'Polpacci',tibialis:'Tibiali'};
@@ -3500,7 +3500,7 @@ async function paintMyVideo(id){
   } else {
     if(playerCard) playerCard.hidden=false; card.querySelector('h2').textContent='Il tuo video';
     box.innerHTML = `<div class="gvang">${upl('＋ Carica un tuo video')}</div>
-      <p class="note">Puoi mettere il video del tuo istruttore, uno registrato da te o qualsiasi altro. L'app tiene 30 secondi e lo alleggerisce. Resta solo su questo telefono e si vede anche senza internet. Su iPhone può essere più lento.</p><p class="err" id="vidErr" hidden></p>`;
+      <p class="note">Puoi mettere il video del tuo istruttore, uno registrato da te o qualsiasi altro. L'app tiene fino a 2 minuti e lo alleggerisce. Resta solo su questo telefono e si vede anche senza internet. Su iPhone può essere più lento.</p><p class="err" id="vidErr" hidden></p>`;
   }
   const inp=document.getElementById('vfMain');
   if(inp) inp.onchange = e=>{ const f = e.target.files && e.target.files[0]; if(f) pickMyVideo(id, f); };
@@ -3513,7 +3513,7 @@ function pickMyVideo(id, f){
     <p class="note" id="myvInfo">Apro il video…</p>
     <div class="myvrange" id="myvRange" hidden><label for="myvStart"><b>Scegli da dove parte</b> · <span id="myvFrom">0:00</span> → <span id="myvTo">0:30</span></label><input type="range" id="myvStart" min="0" max="0" step="1" value="0"></div>
     <div class="confirm" id="myvBtns"><button class="btn small" type="button" id="myvSave" disabled>✓ Salva il video</button><button class="btn ghost small" type="button" id="myvNo">Annulla</button></div>
-    <div id="myvWork" hidden><p class="note"><b id="myvPct">Preparo il video… 0%</b><br>Tieni aperta questa schermata, ci vogliono circa 30 secondi.</p><div class="progress myvbar"><i id="myvBar" style="width:0%"></i></div></div>
+    <div id="myvWork" hidden><p class="note"><b id="myvPct">Preparo il video… 0%</b><br>Tieni aperta questa schermata: ci vuole quanto dura il video.<span id="myvLeft"></span></p><div class="progress myvbar"><i id="myvBar" style="width:0%"></i></div></div>
     <p class="err" id="vidErr" hidden></p>`;
   const pv=document.getElementById('myvPrev'), info=document.getElementById('myvInfo'), rg=document.getElementById('myvStart'), sv=document.getElementById('myvSave');
   const showErr = m=>{ const el=document.getElementById('vidErr'); if(!el) return; el.textContent=m; el.hidden=false; };
@@ -3524,7 +3524,7 @@ function pickMyVideo(id, f){
     dur = isFinite(pv.duration)?pv.duration:0; sv.disabled=false;
     const mb=(f.size/1048576).toFixed(f.size<10485760?1:0).replace('.',',');
     if(dur>MYV_S+1){
-      info.innerHTML=`Il video dura <b>${mmss(dur)}</b>. Ne teniamo <b>30 secondi</b>: sposta la barra per scegliere il pezzo.`;
+      info.innerHTML=`Il video dura <b>${mmss(dur)}</b>. Ne teniamo <b>2 minuti</b>: sposta la barra per scegliere il pezzo.`;
       document.getElementById('myvRange').hidden=false; rg.max=String(Math.floor(dur-MYV_S));
     } else info.innerHTML=`Video di <b>${dur?mmss(dur):'?'}</b> · ${mb} MB.`;
     info.innerHTML+=' Si salva solo su questo telefono, senza audio.';
@@ -3539,7 +3539,7 @@ function pickMyVideo(id, f){
     pv.pause(); document.getElementById('myvBtns').hidden=true; document.getElementById('myvRange').hidden=true; document.getElementById('myvWork').hidden=false; document.getElementById('vidErr').hidden=true;
     const bar=document.getElementById('myvBar'), pct=document.getElementById('myvPct');
     let blob;
-    try{ blob=await prepMyVideo(f, start, p=>{ const n=Math.round(p*100); bar.style.width=n+'%'; pct.textContent='Preparo il video… '+n+'%'; }, ()=>box.isConnected); }
+    try{ blob=await prepMyVideo(f, start, p=>{ const n=Math.round(p*100); bar.style.width=n+'%'; pct.textContent='Preparo il video… '+n+'%'; const L=document.getElementById('myvLeft'); if(L) L.textContent=' Mancano circa '+mmss(Math.max(0,(1-p)*Math.min(MYV_S,(dur||MYV_S)-start)))+'.'; }, ()=>box.isConnected); }
     catch(err){ if(!box.isConnected) return; document.getElementById('myvWork').hidden=true; document.getElementById('myvBtns').hidden=false; if(dur>MYV_S+1) document.getElementById('myvRange').hidden=false; showErr(MYV_MSG[err&&err.code]||MYV_MSG.read); return; }
     try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); await vdb.set(id, blob); myvMark(id,true); }
     catch(err){ if(!box.isConnected) return; document.getElementById('myvWork').hidden=true; document.getElementById('myvBtns').hidden=false; showErr(MYV_MSG.save); return; }
