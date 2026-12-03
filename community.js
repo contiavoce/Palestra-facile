@@ -486,7 +486,10 @@ function comRunBind(){
 }
 function comInjectRun(){
   if(view!=='corsa') return; const old=document.getElementById('comRun'); const h=comRunCard();
-  if(old){ old.innerHTML=h; } else { if(!h) return; const at=document.querySelector('.view .seg') || document.querySelector('.view .cdbox') || document.querySelector('.view .chead');
+  if(old){ old.innerHTML=h; } else { if(!h) return;
+    // non iscritto e prima di correre: la Community è un collegamento piccolo in fondo alla pagina
+    if(!C.me && !(typeof corsa!=='undefined' && corsa)){ const v=document.querySelector('.view.cpre'); if(v){ v.insertAdjacentHTML('beforeend', `<div id="comRun">${h}</div>`); comRunBind(); return; } }
+    const at=document.querySelector('.view .seg') || document.querySelector('.view .cdbox') || document.querySelector('.view .chead');
     if(!at) return; at.insertAdjacentHTML('afterend', `<div id="comRun">${h}</div>`); }
   comRunBind(); }
 

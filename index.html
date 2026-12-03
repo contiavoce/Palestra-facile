@@ -222,6 +222,12 @@ nav.tabs a[aria-current="page"] svg{stroke-width:2.4}
 
 /* sessioni */
 .sessions{display:grid;gap:12px}
+.sessions.hrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 8px;margin:0 -4px;scrollbar-width:none}.sessions.hrow::-webkit-scrollbar{display:none}
+.sessions.hrow>*{flex:0 0 84%;scroll-snap-align:start}.sessions.hrow>*:only-child{flex-basis:100%}
+a.card.comruncard{display:flex;align-items:center;gap:12px;padding:12px 14px}a.card.comruncard>span:first-child{font-size:24px}a.card.comruncard>span:nth-child(2){flex:1;display:flex;flex-direction:column}a.card.comruncard small{color:var(--muted)}
+.hrow-hint{margin:-4px 0 0;font-size:13px;color:var(--muted);text-align:right}
+.hgo{display:grid;gap:8px;margin-top:4px;position:relative;z-index:1}.hgo .btn{justify-content:flex-start;width:100%;max-width:230px}
+.hgo-more{display:inline-block;margin-top:10px;color:#fff;opacity:.9;font-size:14px;font-weight:600;position:relative;z-index:1}
 .lvlbox{display:grid;gap:12px}
 .clcover{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;border-radius:16px;background:var(--sunk)}
 .sess{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px}
@@ -292,6 +298,7 @@ nav.tabs a[aria-current="page"] svg{stroke-width:2.4}
 /* sincronizzazione */
 .sync{white-space:nowrap;margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px;text-align:right}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.sync:not(.ok):not(.slow){display:none}
 .sync.ok i{background:var(--green)}
 .sync.slow i{background:var(--yellow)}
 
@@ -3207,7 +3214,7 @@ function heroHTML(){
   return `<section class="hero">
     <div class="hero-txt"><div class="eyebrow">${saluto}</div>${a
       ? `<h1>Oggi tocca<br>a te</h1><p><b>${esc(a.name)}</b><br>${esc(a.sub)} · circa ${a.min} minuti</p><a class="btn" href="${a.href}">▶ Inizia</a>`
-      : `<h1>Pronto per<br>allenarti?</h1><p>Scegli dove ti alleni: l'app ti guida passo passo, anche a voce.</p><a class="btn" href="#sessioni">Scegli il tuo allenamento</a>`}</div>
+      : `<h1>Pronto per<br>allenarti?</h1><p>Dove ti alleni oggi?</p><div class="hgo"><a class="btn" href="#sessioni-palestra">🏋️ In palestra</a><a class="btn" href="#sessioni-casa">🏠 A casa</a><a class="btn" href="#corsa">🏃 Di corsa</a></div><a class="hgo-more" href="#sessioni">Stretching e le mie schede ›</a>`}</div>
     <img class="hero-body" src="${HERO_IMG}" alt="" aria-hidden="true">
   </section>
   ${b?`<a class="card ccard hnext" href="${b.href}"><div><b>Oppure: ${esc(b.name)}</b><span>${esc(b.sub)} · circa ${b.min} minuti</span></div></a>`:''}
@@ -3656,7 +3663,7 @@ function viewSessions(sub){
       <div class="sessions">${L.map(s=>sessCard(s,false,0,s===nx)).join('')}</div></div>`; }).join('')}
     <div class="group-title"><h2>Brevi, da aggiungere</h2></div>
     <p class="lead">Core, cardio o un muscolo in più: a fine allenamento o da sole.</p>
-    <div class="sessions">${SESS.filter(s=>!s.lvl&&!s.cl&&!SESS_DOPPIE.includes(s.id)).map(s=>sessCard(s,false)).join('')}</div>
+    <div class="sessions hrow">${SESS.filter(s=>!s.lvl&&!s.cl&&!SESS_DOPPIE.includes(s.id)).map(s=>sessCard(s,false)).join('')}</div><p class="hrow-hint">Scorri di lato per vederli tutti →</p>
     <details class="more" id="sciGym"><summary>Da dove vengono questi piani</summary>${SCI_GYM}</details>
     <div class="group-title"><h2>Prima e dopo</h2></div>
     <div class="where">${mobCtaHTML()}</div>
@@ -5102,7 +5109,7 @@ function corsaPaint(){
   updMap();
 }
 function viewCorsa(){
-  view='corsa'; brand(); setTab('sessioni');
+  view='corsa'; if(corsa) brand(); else backBar('Allenati','#sessioni'); setTab('sessioni');
   if(corsa && !corsa.paused){ gpsOn(); corsaLoop(); }
   const past = S.workouts.filter(w=>w.run).slice(0,5);
   const TM = !!(corsa&&corsa.plan&&corsa.plan.tm);
@@ -7245,7 +7252,7 @@ function mobRunCta(){ const k=mobKind(run.plan.map(q=>q.ex)), r=MOBRMAP['pre-'+k
 function mobCtaHTML(){ return `<a class="card ccard wc" href="#mobilita" style="border-left-color:var(--violet)"><div><b>Mobilità e stretching</b><span>Riscaldamento prima, allungamenti dopo, guidati a voce</span><i class="cgo" style="color:var(--violet)">Apri →</i></div>${typeof MOB_IMG!=='undefined'?`<img src="${MOB_IMG}" alt="" aria-hidden="true">`:''}</a>`; }
 function viewMob(){
   view='mobilita'; brand(); setTab('sessioni'); backBar('Allenati','#sessioni');
-  const grp = (w,t,lead)=>`<div class="group-title"><h2>${t}</h2><span class="count">${MOBR.filter(r=>r.when===w).length}</span></div><p class="lead">${lead}</p><div class="sessions">${MOBR.filter(r=>r.when===w).map(mobCard).join('')}</div>`;
+  const grp = (w,t,lead)=>`<div class="group-title"><h2>${t}</h2><span class="count">${MOBR.filter(r=>r.when===w).length}</span></div>${lead?`<p class="lead">${lead}</p>`:''}<div class="sessions hrow">${MOBR.filter(r=>r.when===w).map(mobCard).join('')}</div>`;
   const all = Object.keys(MOB);
   $app.innerHTML = `<section class="view">
     <div><div class="eyebrow">Sessioni</div><h1 style="font-size:40px;text-transform:uppercase">Mobilità e stretching</h1></div>

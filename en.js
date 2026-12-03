@@ -1,5 +1,8 @@
 /* Dizionario italiano → inglese per Palestra Facile. Per tradurre un testo nuovo aggiungi una riga "testo italiano": "English". {*} = parte che cambia (numeri, nomi). */
 window.PF_EN={
+"Dove ti alleni oggi?": "Where are you training today?",
+"Stretching e le mie schede ›": "Stretching and my workouts ›",
+"Scorri di lato per vederli tutti →": "Swipe sideways to see them all →",
 "🎵 La mia musica": "🎵 My music",
 "❚❚ La mia musica": "❚❚ My music",
 "Salvo le canzoni…": "Saving songs…",
