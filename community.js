@@ -467,6 +467,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 /* riquadro nella pagina Corsa: chi ti vede mentre corri (si sceglie ogni volta, di base "Solo io") */
 function comRunCard(){
   if(COM_CFG===null && !COM_EMU) return '';
+  if(!C.me && typeof corsa!=='undefined' && corsa) return ''; // durante la corsa niente collegamento: si resta sulla corsa
   if(!C.me) return `<a class="card comruncard" href="#community"><span>👥</span><span><b>Community</b><small>Chat, gruppi di corsa e chi corre vicino a te</small></span>${chev}</a>`;
   const s=C.share, G=Object.values(C.chats).filter(c=>c.type==='group');
   if(typeof corsa!=='undefined' && corsa){ const lbl = s.mode==='tutti' ? '🌍 Tutti vedono la tua zona' : s.mode==='gruppo' && C.chats[s.gid] ? '👥 Il gruppo "'+esc(C.chats[s.gid].name)+'" ti vede' : '';

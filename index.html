@@ -227,7 +227,7 @@ nav.tabs a[aria-current="page"] svg{stroke-width:2.4}
 a.card.comruncard{display:flex;align-items:center;gap:12px;padding:12px 14px}a.card.comruncard>span:first-child{font-size:24px}a.card.comruncard>span:nth-child(2){flex:1;display:flex;flex-direction:column}a.card.comruncard small{color:var(--muted)}
 .hrow-hint{margin:-4px 0 0;font-size:13px;color:var(--muted);text-align:right}
 .hgo{display:grid;gap:8px;margin-top:4px;position:relative;z-index:1}.hgo .btn{justify-content:flex-start;width:100%;max-width:230px}
-.hgo-more{display:inline-block;margin-top:10px;color:#fff;opacity:.9;font-size:14px;font-weight:600;position:relative;z-index:1}
+.hgo-more::after{content:"\00a0›"}.hgo-more{display:inline-block;max-width:62%;margin-top:10px;color:#fff;opacity:.9;font-size:14px;font-weight:600;position:relative;z-index:1}
 .lvlbox{display:grid;gap:12px}
 .clcover{display:block;width:100%;height:auto;aspect-ratio:1280/714;object-fit:cover;border-radius:16px;background:var(--sunk)}
 .sess{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px}
@@ -298,7 +298,7 @@ a.card.comruncard{display:flex;align-items:center;gap:12px;padding:12px 14px}a.c
 /* sincronizzazione */
 .sync{white-space:nowrap;margin-left:auto;font-size:12px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px;text-align:right}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
-.sync:not(.ok):not(.slow){display:none}
+.sync:not(.ok):not(.slow){display:none}.sync:not(.ok):not(.slow)+.gear{margin-left:auto}
 .sync.ok i{background:var(--green)}
 .sync.slow i{background:var(--yellow)}
 
@@ -3214,7 +3214,7 @@ function heroHTML(){
   return `<section class="hero">
     <div class="hero-txt"><div class="eyebrow">${saluto}</div>${a
       ? `<h1>Oggi tocca<br>a te</h1><p><b>${esc(a.name)}</b><br>${esc(a.sub)} · circa ${a.min} minuti</p><a class="btn" href="${a.href}">▶ Inizia</a>`
-      : `<h1>Pronto per<br>allenarti?</h1><p>Dove ti alleni oggi?</p><div class="hgo"><a class="btn" href="#sessioni-palestra">🏋️ In palestra</a><a class="btn" href="#sessioni-casa">🏠 A casa</a><a class="btn" href="#corsa">🏃 Di corsa</a></div><a class="hgo-more" href="#sessioni">Stretching e le mie schede ›</a>`}</div>
+      : `<h1>Pronto per<br>allenarti?</h1><p>Dove ti alleni oggi?</p><div class="hgo"><a class="btn" href="#sessioni-palestra">🏋️ In palestra</a><a class="btn" href="#sessioni-casa">🏠 A casa</a><a class="btn" href="#corsa">🏃 Di corsa</a></div><a class="hgo-more" href="#sessioni">Stretching e le mie schede</a>`}</div>
     <img class="hero-body" src="${HERO_IMG}" alt="" aria-hidden="true">
   </section>
   ${b?`<a class="card ccard hnext" href="${b.href}"><div><b>Oppure: ${esc(b.name)}</b><span>${esc(b.sub)} · circa ${b.min} minuti</span></div></a>`:''}
@@ -4007,7 +4007,7 @@ function drawRun(){
 }
 function ringOff(){ const tot=run.restTotal||1, left=Math.max(0,run.restEnd-Date.now()); return (565.5*(1-Math.min(1,left/tot))).toFixed(1); }
 function paintRest(){ const c=document.getElementById('clock'), a=document.getElementById('arc'); if(c) c.textContent=fmt((run.restEnd-Date.now())/1000); if(a) a.setAttribute('stroke-dashoffset',ringOff()); }
-function endRun(){ clearInterval(tick); micStop(); mic.hold=false; mic.endAsk=0; run=null; saveRun(); try{wake&&wake.release()}catch(e){} wake=null; }
+function endRun(){ document.body.classList.remove('runfull'); clearInterval(tick); micStop(); mic.hold=false; mic.endAsk=0; run=null; saveRun(); try{wake&&wake.release()}catch(e){} wake=null; }
 function finish(){
   clearInterval(tick);
   const before = {}; [...new Set(run.sets.map(s=>s.ex))].forEach(ex=>before[ex]=recordsOf(histFor(ex)));
@@ -5089,6 +5089,7 @@ function corsaFinish(save){
     if(pl && sec>=300) rcAskW = S.workouts[0];
     say(`Corsa finita. ${kmTxt(m).replace(',', ' virgola ')} chilometri in ${Math.floor(sec/60)} minuti. Circa ${kcalOf(m)} calorie.${corsa.el&&corsa.el.up>=10?` Salita totale circa ${Math.round(corsa.el.up)} metri.`:''} Bravo!`+motEnd(m,sec)+coachEndTxt()+coachGoalTip('run'), true);
   }
+  if(save && sec<30 && typeof appToast==='function') appToast('Corsa troppo breve (meno di 30 secondi): non salvata.');
   gpsOff(); micStop(); mic.endAsk=0; clearInterval(corsaTick); corsaTick=null; try{ corsaWake&&corsaWake.release(); }catch(e){} corsaWake=null;
   corsa=null; store.del('corsa'); location.hash = save ? 'diario' : 'sessioni'; if(!save) viewCorsa();
   if(rcAskW){ const w=rcAskW; rcAskW=null; setTimeout(()=>rcAsk(w), 600); }
@@ -6111,7 +6112,7 @@ async function bkBuild(){
   if(withBP){ try{ for(const p of await bodyPhotos()){ if(!p || !p.blob) continue; const u = await blobToURL(p.blob); if(u) bodyPh.push({id:p.id, at:p.at, pose:p.pose, kg:p.kg, img:u}); } }catch(e){} }
   return {app:'palestra-facile', v:2, at:Date.now(), ls, photos, bodyPhotos:bodyPh};
 }
-const bkName = () => { const d=new Date(), p=n=>String(n).padStart(2,'0'); return `PalestraFacile-backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`; };
+const bkName = () => { const d=new Date(), p=n=>String(n).padStart(2,'0'); return `FortivoRun-backup-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`; };
 async function bkSave(){
   const data = await bkBuild();
   const blob = new Blob([JSON.stringify(data)], {type:'application/json'});
