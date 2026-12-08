@@ -389,7 +389,7 @@ nav.tabs a[aria-current="page"] svg{background:var(--sunk)}
 .ring .arc.prep{stroke:var(--blue)}
 .mobtag{color:var(--muted);font-size:15px;margin-top:4px}.mobtag b{color:var(--fg)}
 .mobhow{margin:0;padding-left:20px;display:grid;gap:4px;font-size:16px}
-.mobrun .player.mini{display:flex;justify-content:center}.mobrun .ring{width:min(170px,46vw)}.mobrun .ring .clock{font-size:56px}.mobrun .rest{gap:10px;padding-top:12px;padding-bottom:12px}.mobrun .demo3 .cnt{display:none}.mobrun .demo3.mini{max-width:340px}.mobrun .demo3.mini{width:100%}
+.mobrun .player.mini{display:flex;justify-content:center}.mobrun .ring{width:min(170px,46vw)}.mobrun .ring .clock{font-size:56px}.mobrun .rest{gap:10px;padding-top:12px;padding-bottom:12px}.mobrun .demo3 .cnt{display:none}.mobrun .demo3.mini{max-width:340px;opacity:1!important}.mobrun .demo3.mini{width:100%}
 .wsteps{margin:0;padding:0 0 0 4px;list-style:none;counter-reset:w;display:flex;flex-direction:column;gap:10px;text-align:left}.wsteps li{counter-increment:w;display:flex;flex-direction:column;gap:2px;padding-left:40px;position:relative}.wsteps li::before{content:counter(w);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;display:grid;place-items:center}.wsteps b{font-size:18px}.wsteps span{color:var(--mut,#6b6b70);font-size:15px}.cool{text-align:left;display:flex;flex-direction:column;gap:12px;margin:16px 0;padding:14px;border:1px solid var(--line);border-left:6px solid var(--violet);border-radius:16px}.ccard.mobcta{border-left-color:var(--violet)}.ccard.mobcta .cgo{color:var(--violet)}.ccard.mobcta img{height:96px}
 .ring .clock{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(56px,16vw,76px)}
 .sess .stack{height:10px;border-radius:5px}
@@ -764,6 +764,32 @@ body.noscroll{overflow:hidden}
 .seg a,.seg button{border:0;background:transparent;font:inherit;font-size:16px;cursor:pointer;text-align:center;padding:10px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--fg)}
 .seg a[aria-selected="true"],.seg button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .mico{font-size:24px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;background:var(--sunk);flex:none}
+/* dolori e infortuni */
+.paincta{border-left:4px solid #d4493a}
+.paindis{margin:0;font-size:14px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.painred{margin:0;background:rgba(212,73,58,.12);border:1px solid rgba(212,73,58,.4);border-radius:12px;padding:10px 12px;font-weight:600}
+.painfig svg{touch-action:manipulation}
+.pdot{cursor:pointer}
+.pdot .pc{fill:rgba(212,73,58,.35);stroke:#d4493a;stroke-width:6}
+.pdot.on .pc{fill:#d4493a;stroke:#fff;stroke-width:8}
+.pdot.med .pc{fill:rgba(120,120,120,.25);stroke:#888;stroke-dasharray:10 8}
+.painways{display:grid;gap:10px}
+.painopts{display:grid;gap:8px}
+.painopts .chip{justify-content:flex-start;text-align:left;white-space:normal;padding:12px 14px;font-size:16px;border-radius:14px}
+.painlv .chip{flex:1;justify-content:center;font-size:16px;padding:10px}
+.paintxt{display:grid;gap:6px;font-weight:600}
+.paindx{display:grid;gap:8px;max-height:52vh;overflow:auto}
+.paindxb{display:grid;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer}
+.paindxb small{color:var(--muted)}
+.painhd{display:grid;gap:2px}.painz{font-size:22px;font-weight:800;text-transform:uppercase}.painhd small{color:var(--muted);font-size:15px}
+.painbox{border-radius:12px;padding:10px 12px;display:grid;gap:4px}.painbox p,.painbox ul{margin:0}.painbox ul{padding-left:20px}
+.painbox.no{background:rgba(212,73,58,.10)}.painbox.kg{background:rgba(240,160,48,.13)}.painbox.si{background:rgba(47,168,102,.12)}
+.painsw{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.painsw li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.painsw li .btn{margin-left:auto}
+.painli{color:#c0392b!important;font-weight:600}
+.fullbot .fpain{display:block;background:#d4493a;color:#fff;border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px;margin:4px auto 0;max-width:340px;opacity:1!important}
+.painex,.painrun{display:block;text-decoration:none;color:inherit;background:rgba(212,73,58,.12);border:1px solid rgba(212,73,58,.4);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
 .setlink{display:block;text-align:center;padding:14px;color:var(--muted);font-weight:600}
 #langSlot:empty{display:none}
 @media(max-width:420px){.top .sync{font-size:0;width:12px;overflow:hidden}}
@@ -3502,6 +3528,7 @@ function viewExercise(id){
       ${x.mu?`<p class="lead" style="margin:0">Muscoli: <b>${esc(x.mu)}</b></p>`:''}
       <h1>${esc(x.name)}</h1>
     </div>
+    ${painExHTML(id)}
     <section class="card"><h2>Il tuo video</h2><div id="myVideo"></div></section>
     <section class="card" aria-label="Video e guida al respiro">
       ${pacerHTML(x)}
@@ -3603,7 +3630,7 @@ function planClose(fromPop){ const v=document.querySelector('.plpage'); if(!v) r
 window.addEventListener('popstate', ()=>{ if(document.querySelector('.plpage')) planClose(true); });
 window.addEventListener('hashchange', ()=>{ const v=document.querySelector('.plpage'); if(v){ v.remove(); document.body.classList.remove('rpopen'); } });
 function planSheet(id, mob, mine, day){
-  const s = mob ? MOBRMAP[id] : getSess(id); if(!s) return;
+  const s = mob ? MOBRMAP[id] : painSess(getSess(id)); if(!s) return;
   let v=document.querySelector('.plpage');
   if(!v){ v=document.createElement('div'); v.className='plpage'; v.setAttribute('role','dialog'); document.body.appendChild(v); document.body.classList.add('rpopen');
     try{ history.pushState({plPage:1}, '', location.hash||'#sessioni'); }catch(e){} }
@@ -3614,13 +3641,14 @@ function planSheet(id, mob, mine, day){
   const sets = mob ? 0 : s.items.reduce((a,i)=>a+(+i[1]||0),0);
   const thumbs = mob ? s.items.map(([m])=>MOB[m].a&&T[MOB[m].a]).filter(Boolean) : s.items.filter(i=>EXMAP[i[0]].g!=='cardio').concat(s.items.filter(i=>EXMAP[i[0]].g==='cardio')).map(i=>T[i[0]]).filter(Boolean);
   const rows = mob ? s.items.map(([m,sec])=>`<li><span class="plth">${MOB[m].a&&T[MOB[m].a]?`<img src="${T[MOB[m].a]}" alt="">`:''}</span><span><b>${esc(MOB[m].name)}</b><small>${sec}"${MOB[m].side?' per lato':''}</small></span></li>`).join('')
-    : s.items.map(i=>`<li><span class="plth">${T[i[0]]?`<img src="${T[i[0]]}" alt="">`:''}</span><span><b>${esc(EXMAP[i[0]].name)}</b><small>${i[1]>1?i[1]+' × ':''}${esc(i[2])}</small>${i[4]?`<small class="muted">${esc(i[4])}</small>`:''}</span></li>`).join('');
+    : s.items.map(i=>`<li><span class="plth">${T[i[0]]?`<img src="${T[i[0]]}" alt="">`:''}</span><span><b>${esc(EXMAP[i[0]].name)}</b><small>${i[1]>1?i[1]+' × ':''}${esc(i[2])}</small>${i[4]?`<small class="muted">${esc(i[4])}</small>`:''}${i.pain?`<small class="painli">${esc(painLine(i))}</small>`:''}</span></li>`).join('');
   v.innerHTML=`<div class="rptop"><button class="rpback" type="button">← Indietro</button></div>
     <div class="plhead" style="--c:${col}">${today?'<em>▶ Oggi tocca a questa</em>':''}
       <div class="plthumbs" aria-hidden="true">${(mob&&!thumbs.length?[MOB_IMG]:thumbs.slice(0,4)).map(u=>`<img src="${u}" alt="">`).join('')}</div>
       <small>${mob?`≈ ${mobMin(s)} min · ${s.items.length} movimenti`:`≈ ${sessMin(s)} min · ${s.items.length} esercizi · ${sets} serie`}</small><b>${esc(s.name)}</b></div>
     <div class="rpsbody">
       <div class="${mob?'':'sess plgo'}" ${mob?'':`data-sid="${s.id}"`}><a class="btn big" href="#${mob?'mob-':'allena-'}${s.id}">▶ Inizia</a></div>
+      ${s.painSw&&s.painSw.length?`<a class="painex" href="#dolori">🩹 Adattata al tuo dolore: ${s.painSw.filter(w=>w.to).length?`${s.painSw.filter(w=>w.to).length} ${s.painSw.filter(w=>w.to).length===1?'esercizio cambiato':'esercizi cambiati'}`:'esercizi da fare leggeri'}. Tocca per vedere o rimettere gli originali.</a>`:''}
       ${s.for?`<p class="lead" style="margin:14px 0 4px">${esc(s.for)}</p>`:''}
       <p class="rpgl" style="margin-top:14px">${mob?'I movimenti':'Gli esercizi'}</p>
       <ol class="plist">${rows}</ol>
@@ -3798,7 +3826,7 @@ function bindPicker(){
 /* ---------------- ALLENAMENTO ---------------- */
 function startRun(id){
   view='run';
-  const s = getSess(id); if(!s){ location.hash='sessioni'; return; }
+  const s = painSess(getSess(id)); if(!s){ location.hash='sessioni'; return; }
   if(run && run.id!==id){
     backBar('Allenati','#sessioni'); setTab('sessioni');
     $app.innerHTML = `<section class="rest" style="margin-top:24px"><div class="eyebrow">Attenzione</div>
@@ -3809,7 +3837,7 @@ function startRun(id){
     return;
   }
   if(!run){
-    run = {id, name:s.name, plan:s.items.map(i=>{ const r=String(s.fedele||pyrOf(i[2]) ? i[2] : goalReps(i[0], String(i[2]), s.lvl)), heavy=tGoal()==='for' && r!==String(i[2]) && !/^8/.test(r), py=pyrOf(r); return Object.assign({ex:i[0], sets:+i[1]||1, reps:r, rest: heavy ? Math.max(+i[3]||0, 150) : (+i[3]||0)}, i[4]?{note:String(i[4])}:{}, py?{pyr:py}:{}); }), i:0, set:1, restEnd:0, start:Date.now(), sets:[]};
+    run = {id, name:s.name, plan:s.items.map(i=>{ const r=String(s.fedele||pyrOf(i[2]) ? i[2] : goalReps(i[0], String(i[2]), s.lvl)), heavy=tGoal()==='for' && r!==String(i[2]) && !/^8/.test(r), py=pyrOf(r); return Object.assign({ex:i[0], sets:+i[1]||1, reps:r, rest: heavy ? Math.max(+i[3]||0, 150) : (+i[3]||0)}, i[4]?{note:String(i[4])}:{}, py?{pyr:py}:{}, i.pain?{pain:i.pain}:{}); }), i:0, set:1, restEnd:0, start:Date.now(), sets:[]};
     if(!run.plan.some(isWarm)) run.warm='ask';
     saveRun();
   }
@@ -3837,7 +3865,7 @@ function runTidy(resting, x, p, d, timeEx){
   const total=run.plan.reduce((a,q)=>a+q.sets,0), done=run.sets.length;
   const info=document.createElement('div'); info.className='fullinfo';
   info.innerHTML=`<div class="fulltop"><div class="progress"><i style="width:${Math.min(100,Math.round(done/total*100))}%"></i></div><span>Esercizio ${run.i+1} di ${run.plan.length}</span>${(q=>q&&run.set>=p.sets?`<div class="fnext">${(typeof THUMB!=='undefined'&&THUMB[q.ex])?`<img src="${THUMB[q.ex]}" alt="">`:''}<span><small>Ultima serie · dopo tocca a</small><b>${esc(EXMAP[q.ex].name)}</b><small>${q.sets>1?q.sets+' × ':''}${esc(String(q.reps))}</small></span></div>`:'')(run.plan[run.i+1])}</div>
-    <div class="fullbot"><b>${esc(x.name)}</b>
+    <div class="fullbot"><b>${esc(x.name)}</b>${p.pain?`<small class="fpain">${esc(painLine(p))}</small>`:''}
       <div class="fstats"><span><small>Serie</small><b>${run.set} / ${p.sets}</b></span>${timeEx?'':`<span><small>Peso</small><b>${d&&d.kg!==''&&+d.kg>0?kgf(+d.kg)+' kg':'—'}</b></span>`}<span><small>Obiettivo</small><b>${esc(String(p.reps))}</b></span></div>
       <button class="btn big fulldone" type="button">${timeEx?'Fatto ✓':'Serie fatta ✓'}${p.rest>0 && !(run.set>=p.sets && run.i>=run.plan.length-1) ? ' · inizia recupero' : ''}</button>
       <small>Tocca lo schermo per gli altri comandi</small></div>`;
@@ -3914,6 +3942,7 @@ function drawRun(){
     : `
       ${builtinVid(x.id)?`<div class="player mini"><video class="runvid" src="${builtinVid(x.id)}" autoplay muted loop playsinline></video></div>`:ANIM[x.id]?`<div class="player mini"><canvas class="demo" id="demo2" role="img" aria-label="Animazione di ${esc(x.name)}"></canvas><div class="label"><b id="w2"></b></div></div>`:''}
       <div class="prev">Serie <b>${run.set} / ${p.sets}</b> · obiettivo <b>${esc(p.reps)}</b>${P0.pyr?` <span class="muted">(piramide ${esc(P0.pyr.join('–'))})</span>`:''}${!timeEx&&last?` · volta scorsa <b>${last.sets.map(s=>setTxt(s)).join(', ')}</b>`:''}</div>
+      ${p.pain?`<a class="painrun" href="#dolori">${esc(painLine(p))}</a>`:''}
       ${progHTML(run.i, true)}
       ${timeEx ? '' : `<div class="logger">
         <div class="stepper"><label for="kgIn">Peso kg</label><div class="ctl"><button type="button" data-step="kg" data-d="-2.5" aria-label="Meno 2,5 kg">−</button><input id="kgIn" inputmode="decimal" value="${d.kg===''?'':kgf(+d.kg)}" placeholder="0"><button type="button" data-step="kg" data-d="2.5" aria-label="Più 2,5 kg">+</button></div></div>
@@ -3921,7 +3950,7 @@ function drawRun(){
       </div>`}
       <p class="err" id="err" hidden></p>
       <button class="btn big" id="doneSet" type="button">${timeEx?'Fatto ✓':'Serie fatta ✓'}${p.rest>0 && !(run.set>=p.sets && run.i>=run.plan.length-1) ? ` <span style="font-weight:500;opacity:.75">· parte il recupero ${fmt(p.rest)}</span>` : ''}</button>
-      <div class="minor undo" id="skipWrap">${run.sets.length?`<button class="btn ghost small" type="button" id="undoSet">↶ Annulla l'ultima serie</button>`:''}<details class="altro"><summary class="btn ghost small">Altro ▾</summary><div class="minor">${setsOfPi(run.i).length?`<button class="btn ghost small" type="button" id="restartEx">⟲ Ricomincia esercizio</button>`:''}<button class="btn ghost small" type="button" id="addSet">+ Serie</button><a class="btn ghost small" href="#ex-${x.id}">Come si fa</a><button class="btn ghost small" type="button" id="skipEx">Salta esercizio ›</button></div></details></div>
+      <div class="minor undo" id="skipWrap">${run.sets.length?`<button class="btn ghost small" type="button" id="undoSet">↶ Annulla l'ultima serie</button>`:''}<details class="altro"><summary class="btn ghost small">Altro ▾</summary><div class="minor">${setsOfPi(run.i).length?`<button class="btn ghost small" type="button" id="restartEx">⟲ Ricomincia esercizio</button>`:''}<button class="btn ghost small" type="button" id="addSet">+ Serie</button><button class="btn ghost small" type="button" onclick="painNew={};location.hash='dolori'">🩹 Mi sono fatto male</button><a class="btn ghost small" href="#ex-${x.id}">Come si fa</a><button class="btn ghost small" type="button" id="skipEx">Salta esercizio ›</button></div></details></div>
       ${p.note?`<div class="remind"><span><b>📝 Nota della scheda:</b> ${esc(p.note)}</span></div>`:''}
       ${isWarm(p)&&run.set===1?mobRunCta():''}
       ${run.warm==='done'&&run.i===0&&run.set===1&&!run.sets.length?`<div class="remind warmr"><span><b>🔥 Avvicinamento:</b> ${esc(rampTxt(p,x,d))}</span></div>`:''}
@@ -4688,6 +4717,437 @@ function bodyMap(c, empty){
     <figcaption><span>Davanti</span><span>Dietro</span></figcaption></figure>`;
 }
 const pill = (k)=> k==='s' ? '<i class="pill s">Dimostrato</i>' : k==='m' ? '<i class="pill m">Prove medie</i>' : '<i class="pill w">Stima</i>';
+/* ---------------- DOLORI E FASTIDI ----------------
+   Tocchi l'omino dove fa male (o scrivi la diagnosi del medico), rispondi a 2 domande:
+   l'app dice cosa evitare (movimenti e carichi) e adatta le schede, cambiando gli esercizi a rischio
+   con uno sicuro per lo stesso muscolo (🩹). Tutto resta sul telefono (store 'pain').
+   Fonti: NICE NG59 (2016, agg. 2020) mal di schiena e sciatica · McGill, Low Back Disorders (3ª ed. 2015) ·
+   Willy e coll., JOSPT 2019 (dolore femoro-rotuleo) · Logerstedt e coll., JOSPT 2018 (menisco e legamenti) ·
+   Lewis, Br J Sports Med 2016 + Pieters e coll., JOSPT 2020 (spalla) · Coombes e coll., Br J Sports Med 2015 (gomito) ·
+   Grimaldi e coll., Sports Med 2015 (anca laterale) · Silbernagel e coll., Am J Sports Med 2007 (dolore accettabile) ·
+   Martin e coll., JOSPT 2018 (tendine d'Achille) · Finucane e coll., JOSPT 2020 (segnali d'allarme). */
+const PAIN_SQ = ['squat','front-squat','hack-squat','mezzo-squat'];
+const PAINZ = {
+ lombare:{n:'Schiena bassa', ico:'🔻', t:{
+  flex:{l:'Quando mi piego in avanti o sto seduto a lungo',
+   no:['Piegarti in avanti con un peso in mano (stacchi, rematore col bilanciere)','Bilanciere sulle spalle (squat) o sopra la testa','Crunch e sollevamento delle gambe: arrotolano la schiena','Restare seduto a lungo: alzati ogni 30 minuti'],
+   kg:'Niente pesi pesanti che schiacciano la schiena. Meglio macchine con lo schienale, pesi leggeri e movimenti lenti.',
+   si:'Camminare, nuotare, i tre esercizi di McGill (curl-up, plank laterale, bird dog), macchine da seduto con la schiena appoggiata.',
+   x2:[...PAIN_SQ,'stacco-terra','stacco-rumeno','rematore-bilanciere','crunch','crunch-cavo','crunch-macchina','sollevamento-gambe','leg-raise-sbarra','knee-raise-sedia','ruota-addominale','lento-bilanciere'],
+   x1:['leg-press','goblet-squat','iperestensioni','vogatore','polpacci','lento-manubri','mountain-climber','jumping-jack','woodchop-cavi','pike-push-up','squat-libero']},
+  ext:{l:'Quando inarco la schiena o sto in piedi a lungo',
+   no:['Inarcare la schiena all\'indietro (hyperextension, alzate a pancia in giù)','Spinte sopra la testa da in piedi','Bilanciere sulle spalle (squat) e stacchi da terra','Sollevare le gambe tese da sdraiato: la schiena si inarca'],
+   kg:'Niente pesi sopra la testa e niente bilanciere sulla schiena. Pancia leggermente contratta: la schiena non deve inarcarsi.',
+   si:'Cyclette, camminare, macchine da seduto, curl-up e bird dog, esercizi a gambe piegate.',
+   x2:['iperestensioni','lento-bilanciere','squat','stacco-terra','ruota-addominale','sollevamento-gambe','leg-raise-sbarra','alzate-yt'],
+   x1:['lento-manubri','hip-thrust','ponte-glutei','plank','mountain-climber','piegamenti-piedi-rialzati','stacco-rumeno','rematore-bilanciere','mezzo-squat','front-squat','hack-squat','polpacci','pullover-cavo','pullover-manubrio','jumping-jack','curl-bilanciere','tapis-roulant']},
+  sci:{l:'Il dolore scende nel gluteo o nella gamba (sciatica)',
+   no:['Piegarti in avanti con un peso (stacchi, rematore col bilanciere)','Bilanciere sulle spalle (squat) o sopra la testa','Crunch e sollevamento delle gambe','Allungare forte i muscoli dietro la coscia','Salti e corsa finché il dolore scende nella gamba'],
+   kg:'Pesi leggeri, solo macchine con la schiena appoggiata. Se il dolore scende più giù nella gamba durante un esercizio, fermati.',
+   si:'Camminare (anche poco e spesso), cyclette, curl-up, bird dog, esercizi per le braccia da seduto.',
+   x2:[...PAIN_SQ,'stacco-terra','stacco-rumeno','rematore-bilanciere','crunch','crunch-cavo','crunch-macchina','sollevamento-gambe','leg-raise-sbarra','knee-raise-sedia','ruota-addominale','lento-bilanciere','jumping-jack'],
+   x1:['leg-press','goblet-squat','iperestensioni','vogatore','polpacci','lento-manubri','mountain-climber','woodchop-cavi','pike-push-up','nordic-curl','leg-curl-asciugamano','tapis-roulant','squat-libero']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Piegarti in avanti con un peso (stacchi, rematore col bilanciere)','Bilanciere sulle spalle (squat) o sopra la testa','Crunch, sollevamento gambe e hyperextension'],
+   kg:'Pesi leggeri, movimenti lenti, macchine con la schiena appoggiata.',
+   si:'Camminare, cyclette, curl-up, plank laterale, bird dog. Restare in movimento aiuta più del riposo a letto.',
+   x2:[...PAIN_SQ,'stacco-terra','stacco-rumeno','rematore-bilanciere','crunch','crunch-cavo','crunch-macchina','sollevamento-gambe','leg-raise-sbarra','knee-raise-sedia','ruota-addominale','lento-bilanciere','iperestensioni','alzate-yt'],
+   x1:['leg-press','goblet-squat','vogatore','polpacci','lento-manubri','mountain-climber','jumping-jack','woodchop-cavi','pike-push-up','hip-thrust','squat-libero']}}},
+ 'schiena-alta':{n:'Schiena alta', ico:'🔷', t:{
+  gen:{l:'Tra le scapole o sotto il collo',
+   no:['Rematore col bilanciere a busto piegato','Stacchi da terra pesanti','Pullover con il peso dietro la testa'],
+   kg:'Pesi medi o leggeri, schiena appoggiata quando puoi (rematore al petto, macchine).',
+   si:'Tirate al viso, reverse fly, lat machine leggera, mobilità per la schiena alta.',
+   x2:['rematore-bilanciere','stacco-terra'], x1:['pullover-manubrio','pullover-cavo','squat','lento-bilanciere','iperestensioni','alzate-yt','trazioni']}}},
+ collo:{n:'Collo', ico:'🔺', t:{
+  gen:{l:'Al collo, girando o piegando la testa',
+   no:['Bilanciere appoggiato dietro il collo (squat)','Tirate al mento e spalle verso le orecchie','Crunch tirando la testa con le mani','Pesi sopra la testa'],
+   kg:'Pesi leggeri per spalle e trapezio. Testa sempre in linea con il corpo, sguardo avanti.',
+   si:'Macchine con lo schienale, tirate al viso leggere, camminare, mobilità del collo dolce.',
+   x2:['squat','tirate-mento','lento-bilanciere'], x1:['shoulder-press','lento-manubri','crunch','crunch-cavo','pike-push-up','alzate-yt','suitcase-carry','stacco-terra','rematore-bilanciere','front-squat','hack-squat','polpacci','mezzo-squat']},
+  arm:{l:'Il dolore o il formicolio scende nel braccio',
+   no:['Bilanciere dietro il collo','Pesi sopra la testa','Tirate al mento','Esercizi che aumentano il formicolio'],
+   kg:'Solo pesi leggeri finché non ti ha visto un medico. Fermati se il formicolio aumenta.',
+   si:'Camminare, cyclette, esercizi per le gambe da seduto senza peso sulle spalle.',
+   x2:['squat','tirate-mento','lento-bilanciere','shoulder-press','lento-manubri','pike-push-up','mezzo-squat','front-squat','hack-squat','stacco-terra'], x1:['crunch','crunch-cavo','alzate-yt','suitcase-carry','rematore-bilanciere','polpacci','alzate-laterali','trazioni','dip-parallele']}}},
+ spalla:{n:'Spalla', ico:'🔶', t:{
+  up:{l:'Alzando il braccio sopra la testa o di lato',
+   no:['Spinte sopra la testa (lento, shoulder press, piegamenti a V)','Tirate al mento','Dip alle parallele','Pullover e pesi dietro la testa','Alzate laterali sopra l\'altezza delle spalle'],
+   kg:'Il braccio lavora sotto l\'altezza della spalla. Pesi leggeri, tante ripetizioni lente: il dolore non deve superare 3 su 10.',
+   si:'Rotazioni con l\'elastico, alzate laterali fino a metà, rematori, tirate al viso, panca con manubri a presa neutra.',
+   x2:['lento-bilanciere','lento-manubri','shoulder-press','tirate-mento','pike-push-up','dip-parallele','pullover-cavo','pullover-manubrio','estensioni-sopra-testa'],
+   x1:['alzate-laterali','alzate-frontali','lat-machine','trazioni','trazioni-assistite','lat-presa-inversa','alzate-yt','french-press-manubri','dip-macchina','leg-raise-sbarra','panca-inclinata']},
+  front:{l:'Davanti, in panca, nei piegamenti o nei dip',
+   no:['Dip alle parallele e alla sedia','Croci con manubri molto aperte','Panca con il bilanciere che scende fino al petto','Pullover'],
+   kg:'Accorcia il movimento: in panca fermati quando i gomiti sono all\'altezza del busto. Manubri o macchina invece del bilanciere.',
+   si:'Chest press con poco peso, piegamenti con mani rialzate, rematori, tirate al viso.',
+   x2:['dip-parallele','dip-sedia','dip-macchina','croci-manubri','croci-inclinata-manubri','pullover-manubrio','pullover-cavo','panca-piana','panca-inclinata','piegamenti-piedi-rialzati'],
+   x1:['panca-manubri','panca-inclinata-manubri','panca-stretta','chest-press','piegamenti','piegamenti-stretti','pectoral-machine','croci-cavi','croci-cavi-alto','croci-cavi-piegato','lento-manubri','shoulder-press','lento-bilanciere']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Spinte sopra la testa','Dip','Tirate al mento','Pullover e croci molto aperte'],
+   kg:'Braccio sotto l\'altezza della spalla, pesi leggeri e lenti.',
+   si:'Rematori, tirate al viso, alzate laterali fino a metà, chest press leggera.',
+   x2:['lento-bilanciere','lento-manubri','shoulder-press','tirate-mento','pike-push-up','dip-parallele','dip-sedia','dip-macchina','pullover-cavo','pullover-manubrio','estensioni-sopra-testa','croci-manubri','croci-inclinata-manubri'],
+   x1:['alzate-laterali','alzate-frontali','lat-machine','trazioni','panca-piana','panca-inclinata','panca-manubri','piegamenti','alzate-yt','french-press-manubri']}}},
+ gomito:{n:'Gomito', ico:'🟠', t:{
+  out:{l:'Fuori, stringendo o sollevando col palmo in giù (gomito del tennista)',
+   no:['Stringere forte e a lungo (stacchi pesanti, camminata col manubrio)','Sollevare con il palmo in giù (tirate al mento, alzate frontali)','Rematori pesanti con presa stretta'],
+   kg:'Pesi leggeri e presa morbida. Il dolore durante l\'esercizio non deve superare 3 su 10 e deve passare entro il giorno dopo.',
+   si:'Macchine con maniglie larghe, esercizi per le gambe, esercizi lenti per il polso con poco peso.',
+   x2:['tirate-mento','suitcase-carry','stacco-terra'], x1:['rematore-bilanciere','rematore-manubrio','trazioni','curl-martello','alzate-frontali','alzate-laterali','face-pull','lat-machine','pulley','rematore-tavolo']},
+  in:{l:'Dentro, piegando il braccio o con i curl (gomito del golfista)',
+   no:['Curl con il bilanciere dritto','Curl alla panca Scott','Trazioni con i palmi verso di te'],
+   kg:'Curl leggeri con manubri o cavi, senza strappi.',
+   si:'Curl a martello leggeri, esercizi per spalle e gambe.',
+   x2:['curl-bilanciere','curl-scott','lat-presa-inversa'], x1:['curl-manubri','curl-cavo','trazioni','trazioni-assistite','stacco-terra','suitcase-carry']},
+  back:{l:'Dietro, distendendo il braccio (tricipite)',
+   no:['French press e estensioni sopra la testa','Dip','Panca presa stretta'],
+   kg:'Estensioni ai cavi leggere, senza bloccare il gomito in fondo.',
+   si:'Estensioni ai cavi leggere, esercizi per schiena e gambe.',
+   x2:['french-press','french-press-manubri','estensioni-sopra-testa','dip-parallele','panca-stretta','dip-sedia'], x1:['pushdown','dip-macchina','kickback','piegamenti-stretti','panca-piana']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Stringere forte e a lungo','Curl con il bilanciere dritto','French press e dip'],
+   kg:'Pesi leggeri, presa morbida, niente strappi.',
+   si:'Esercizi per le gambe, macchine con maniglie comode.',
+   x2:['tirate-mento','curl-bilanciere','curl-scott','french-press','french-press-manubri','dip-parallele','stacco-terra'], x1:['suitcase-carry','rematore-bilanciere','curl-manubri','curl-martello','estensioni-sopra-testa','trazioni']}}},
+ polso:{n:'Polso e mano', ico:'🟡', t:{
+  ext:{l:'Appoggiandomi sulle mani (piegamenti, plank)',
+   no:['Piegamenti con le mani aperte a terra','Mountain climber e appoggi sulle mani','Front squat con il bilanciere sulle dita','Curl con il bilanciere dritto'],
+   kg:'Piegamenti sui pugni chiusi o sui manubri (polso dritto). Plank sugli avambracci.',
+   si:'Macchine con maniglie, plank sugli avambracci, esercizi per le gambe.',
+   x2:['piegamenti','piegamenti-rialzati','piegamenti-stretti','piegamenti-piedi-rialzati','pike-push-up','mountain-climber','dip-sedia','front-squat','curl-bilanciere','ruota-addominale'],
+   x1:['panca-piana','panca-stretta','dip-parallele','bird-dog','jumping-jack','panca-inclinata']},
+  grip:{l:'Stringendo o usando il pollice',
+   no:['Stringere forte e a lungo (stacchi, camminata col manubrio)','Curl a martello','Trazioni alla sbarra'],
+   kg:'Pesi leggeri, presa morbida. Le macchine sono meglio dei pesi liberi.',
+   si:'Macchine con maniglie larghe, esercizi per le gambe e il core.',
+   x2:['suitcase-carry','stacco-terra','curl-martello'], x1:['trazioni','rematore-bilanciere','rematore-manubrio','curl-bilanciere','curl-manubri','leg-raise-sbarra','rematore-tavolo']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Appoggiarti sulle mani aperte','Stringere forte e a lungo'],
+   kg:'Polso dritto, pesi leggeri, macchine invece dei pesi liberi.',
+   si:'Plank sugli avambracci, macchine, esercizi per le gambe.',
+   x2:['piegamenti','piegamenti-rialzati','piegamenti-stretti','piegamenti-piedi-rialzati','pike-push-up','mountain-climber','dip-sedia','front-squat','curl-bilanciere','suitcase-carry'], x1:['panca-piana','stacco-terra','curl-martello','trazioni','bird-dog']}}},
+ anca:{n:'Anca', ico:'🟣', t:{
+  front:{l:'Davanti, nella piega dell\'anca, accovacciandomi o alzando la gamba',
+   no:['Squat profondi (scendere sotto i 90°)','Portare le ginocchia al petto (sollevamento gambe, mountain climber)','Allungamenti forti dell\'inguine'],
+   kg:'Scendi solo fino a 90°. Pesi medi o leggeri finché non passa.',
+   si:'Ponte per glutei, hip thrust, leg curl, abductor, mezzo squat, cyclette con la sella alta.',
+   x2:['squat','front-squat','knee-raise-sedia','leg-raise-sbarra','sollevamento-gambe','mountain-climber'],
+   x1:['leg-press','hack-squat','goblet-squat','squat-libero','adductor','affondi','squat-bulgaro','vogatore','stepper','crunch-macchina','dead-bug']},
+  side:{l:'Di lato, salendo le scale o sdraiato su quel fianco',
+   no:['Stare su una gamba sola con il bacino che cade (affondi, squat bulgaro)','Plank laterale appoggiato sul lato che fa male','Accavallare le gambe e allungare il fianco'],
+   kg:'Esercizi a due gambe. Abductor con peso medio e movimento corto.',
+   si:'Ponte per glutei, leg press, mezzo squat, cyclette, camminare in piano.',
+   x2:['squat-bulgaro','plank-laterale'], x1:['affondi','abductor','adductor','suitcase-carry','jumping-jack','stepper','polpacci-gradino']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Squat profondi','Ginocchia al petto','Affondi e squat bulgaro'],
+   kg:'Movimenti corti, peso medio o leggero.',
+   si:'Ponte per glutei, leg curl, cyclette, camminare.',
+   x2:['squat','front-squat','knee-raise-sedia','leg-raise-sbarra','sollevamento-gambe','mountain-climber','squat-bulgaro'], x1:['leg-press','hack-squat','goblet-squat','affondi','adductor','abductor','stepper']}}},
+ inguine:{n:'Inguine', ico:'🟣', t:{
+  pub:{l:'All\'inguine o al pube, calciando, correndo o con gli addominali (pubalgia)',
+   no:['Adductor machine pesante','Calciare, scatti e cambi di direzione','Crunch e sollevamento delle gambe'],
+   kg:'Adduttori solo con esercizi leggeri e senza dolore (per esempio stringere un pallone tra le ginocchia). Il dolore non deve superare 3 su 10.',
+   si:'Ponte per glutei, plank, leg press fino a 90°, cyclette, esercizi per la parte alta.',
+   x2:['adductor','sollevamento-gambe','leg-raise-sbarra','jumping-jack','mountain-climber','knee-raise-sedia'], x1:['squat-bulgaro','affondi','crunch','crunch-macchina','squat','goblet-squat','stepper','tapis-roulant']},
+  str:{l:'Strappo o tirata all\'interno della coscia', mu:['adduct'],
+   no:['Adductor machine','Affondi larghi e squat a gambe larghe','Allungare l\'interno coscia','Scatti e cambi di direzione'],
+   kg:'Primi giorni: niente esercizi per quel muscolo. Poi peso leggero e senza dolore, aumentando poco alla volta.',
+   si:'Esercizi per la parte alta, cyclette leggera se non fa male, camminare.',
+   x2:['adductor','affondi','squat-bulgaro','jumping-jack'], x1:['squat','goblet-squat','leg-press','stepper']}}},
+ coscia:{n:'Coscia e polpaccio', ico:'🟤', t:{
+  hams:{l:'Strappo dietro la coscia (femorale)', mu:['hams'],
+   no:['Stacchi e stacco rumeno','Leg curl e nordic curl','Allungare la coscia','Scatti e corsa veloce'],
+   kg:'Primi giorni: niente esercizi per quel muscolo. Poi peso leggero e senza dolore, aumentando poco alla volta.',
+   si:'Esercizi per la parte alta, camminare, cyclette leggera se non fa male.',
+   x2:['stacco-rumeno','stacco-terra','nordic-curl','leg-curl','leg-curl-asciugamano','jumping-jack'], x1:['hip-thrust','ponte-glutei','squat','affondi','squat-bulgaro','tapis-roulant','iperestensioni']},
+  quad:{l:'Strappo davanti alla coscia (quadricipite)', mu:['quads'],
+   no:['Squat, affondi e leg extension','Calciare e scatti','Allungare la coscia davanti'],
+   kg:'Primi giorni: niente esercizi per quel muscolo. Poi peso leggero e senza dolore, aumentando poco alla volta.',
+   si:'Esercizi per la parte alta, leg curl leggero, camminare.',
+   x2:['leg-extension','squat','front-squat','hack-squat','affondi','squat-bulgaro','jumping-jack'], x1:['leg-press','goblet-squat','mezzo-squat','squat-libero','stepper','tapis-roulant']},
+  calf:{l:'Strappo al polpaccio',  mu:['calves'],
+   no:['Sollevamenti sulle punte','Saltare e correre','Salire le scale veloce'],
+   kg:'Primi giorni: niente esercizi per quel muscolo. Poi peso leggero e senza dolore, aumentando poco alla volta.',
+   si:'Esercizi per la parte alta, esercizi da seduto o sdraiato.',
+   x2:['polpacci','polpacci-gradino','jumping-jack','tapis-roulant'], x1:['stepper','affondi','squat-bulgaro','mountain-climber']}}},
+ ginocchio:{n:'Ginocchio', ico:'🟢', t:{
+  front:{l:'Davanti, scendendo le scale o accovacciandomi',
+   no:['Squat profondi e affondi con il ginocchio molto piegato','Saltare','Leg extension fino a gamba tutta tesa'],
+   kg:'Piega il ginocchio solo fino a 90°. Leg extension solo nell\'ultima parte bassa del movimento (da 90° a 45°). Il dolore non deve superare 3 su 10.',
+   si:'Leg press fino a 90°, ponte per glutei, hip thrust, leg curl, abductor, cyclette con la sella alta.',
+   x2:['squat','front-squat','hack-squat','squat-bulgaro','affondi','jumping-jack'],
+   x1:['leg-press','goblet-squat','mezzo-squat','squat-libero','leg-extension','stepper','tapis-roulant','mountain-climber','polpacci-gradino']},
+  twist:{l:'Di lato o dentro, girandomi, o il ginocchio si blocca (menisco)',
+   no:['Squat e affondi profondi','Girarti con il piede fermo a terra','Saltare e cambiare direzione di colpo'],
+   kg:'Movimenti dritti e controllati, ginocchio fino a 90°.',
+   si:'Leg press fino a 90°, ponte per glutei, leg curl leggero, cyclette, nuotare a stile libero.',
+   x2:['squat','front-squat','hack-squat','affondi','squat-bulgaro','jumping-jack'],
+   x1:['leg-press','goblet-squat','mezzo-squat','squat-libero','leg-curl','leg-curl-asciugamano','nordic-curl','adductor','abductor','stepper','tapis-roulant','mountain-climber']},
+  run:{l:'Fuori, dopo la corsa',
+   no:['Saltare','Corse lunghe o in discesa finché fa male','Affondi profondi'],
+   kg:'Esercizi di forza normali, ma senza saltare. Rinforza i glutei.',
+   si:'Ponte per glutei, abductor, hip thrust, cyclette, leg press.',
+   x2:['jumping-jack'], x1:['affondi','squat-bulgaro','stepper','tapis-roulant']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Squat e affondi profondi','Saltare','Girarti con il piede fermo'],
+   kg:'Ginocchio fino a 90°, pesi medi o leggeri.',
+   si:'Leg press fino a 90°, ponte per glutei, leg curl, cyclette.',
+   x2:['squat','front-squat','hack-squat','squat-bulgaro','affondi','jumping-jack'],
+   x1:['leg-press','goblet-squat','mezzo-squat','squat-libero','leg-extension','stepper','tapis-roulant','mountain-climber']}}},
+ caviglia:{n:'Caviglia e piede', ico:'🔵', t:{
+  ach:{l:'Dietro, al tallone o sotto il piede',
+   no:['Saltare','Correre in salita o a lungo finché fa male','Scendere con il tallone sotto il gradino se fa male'],
+   kg:'Polpacci lenti e controllati: aiutano, se il dolore resta sotto 3 su 10 e passa entro il giorno dopo.',
+   si:'Cyclette, vogatore, ellittica, esercizi da seduto e sdraiato.',
+   x2:['jumping-jack'], x1:['polpacci-gradino','polpacci','tapis-roulant','stepper','mountain-climber']},
+  sprain:{l:'Di lato, dopo una storta o se è instabile',
+   no:['Saltare e cambiare direzione','Esercizi su una gamba sola finché è instabile','Terreni sconnessi'],
+   kg:'Esercizi da seduto o sdraiato. In piedi su due piedi, con calma.',
+   si:'Leg press, leg curl, cyclette, esercizi per busto e braccia.',
+   x2:['jumping-jack','squat-bulgaro'], x1:['affondi','tapis-roulant','stepper','polpacci-gradino','mountain-climber','suitcase-carry']},
+  gen:{l:'Non so, mi fa male e basta',
+   no:['Saltare','Correre finché fa male'],
+   kg:'Esercizi da seduto o sdraiato, pesi normali.',
+   si:'Cyclette, vogatore, esercizi per busto e braccia.',
+   x2:['jumping-jack','squat-bulgaro'], x1:['affondi','tapis-roulant','stepper','polpacci-gradino','polpacci','mountain-climber']}}}
+};
+/* diagnosi già fatte dal medico → zona + tipo (+ una riga in più) */
+const PAINDX = [
+ ['Ernia o protrusione del disco lombare (L4-L5, L5-S1)','lombare','flex','Con l\'ernia il dolore che scende nella gamba deve diminuire, non aumentare: se scende più giù, fermati.'],
+ ['Sciatica o lombosciatalgia','lombare','sci',''],
+ ['Lombalgia (mal di schiena comune)','lombare','gen',''],
+ ['Spondilolistesi o spondilolisi','lombare','ext',''],
+ ['Stenosi del canale lombare','lombare','ext','Camminare piegato in avanti (per esempio spingendo un carrello) di solito dà sollievo.'],
+ ['Artrosi della schiena','lombare','ext',''],
+ ['Dorsalgia (schiena alta)','schiena-alta','gen',''],
+ ['Cervicalgia o artrosi cervicale','collo','gen',''],
+ ['Ernia cervicale o cervicobrachialgia','collo','arm',''],
+ ['Tendinite o lesione della cuffia dei rotatori','spalla','up',''],
+ ['Conflitto (impingement) della spalla o borsite','spalla','up',''],
+ ['Spalla lussata o instabile','spalla','front','Evita il braccio aperto e ruotato indietro (come nel lancio).'],
+ ['Tendinite del bicipite alla spalla','spalla','front',''],
+ ['Artrosi o lesione acromion-claveare','spalla','front',''],
+ ['Epicondilite (gomito del tennista)','gomito','out',''],
+ ['Epitrocleite (gomito del golfista)','gomito','in',''],
+ ['Tendinite del tricipite','gomito','back',''],
+ ['Sindrome del tunnel carpale','polso','ext','Tieni il polso dritto: evita di tenerlo piegato a lungo.'],
+ ['Tendinite di De Quervain (pollice)','polso','grip',''],
+ ['Conflitto femoro-acetabolare (anca)','anca','front',''],
+ ['Pubalgia','inguine','pub',''],
+ ['Strappo agli adduttori (interno coscia)','inguine','str',''],
+ ['Strappo al femorale (dietro la coscia)','coscia','hams',''],
+ ['Strappo al quadricipite','coscia','quad',''],
+ ['Strappo al polpaccio','coscia','calf',''],
+ ['Artrosi dell\'anca','anca','front','Il movimento fa bene all\'artrosi: cyclette e forza leggera aiutano.'],
+ ['Borsite trocanterica o tendinite del gluteo','anca','side',''],
+ ['Condropatia o dolore della rotula','ginocchio','front',''],
+ ['Tendinite rotulea (ginocchio del saltatore)','ginocchio','front','Il tendine migliora con esercizi lenti e pesanti fatti senza dolore forte: chiedi al fisioterapista quanto caricare.'],
+ ['Lesione del menisco','ginocchio','twist',''],
+ ['Lesione o operazione al crociato (LCA)','ginocchio','twist','Dopo un\'operazione segui il programma del fisioterapista: le settimane contano.'],
+ ['Artrosi del ginocchio','ginocchio','gen','Il movimento fa bene all\'artrosi: cyclette e forza leggera riducono il dolore.'],
+ ['Sindrome della bandelletta ileotibiale','ginocchio','run',''],
+ ['Tendinite d\'Achille','caviglia','ach',''],
+ ['Fascite plantare','caviglia','ach',''],
+ ['Distorsione della caviglia','caviglia','sprain','']
+];
+/* parole scritte a mano → zona e tipo */
+const PAINKW = [[/sciatic|scende.*gamb|nervo/,'lombare','sci'],[/erni.*(cervic|collo)|cervicobrach|formicol.*bracc/,'collo','arm'],[/erni|protrusion|disco/,'lombare','flex'],[/lombalg|lombar|schiena bassa|reni\b/,'lombare','gen'],
+ [/spondil|stenos|inarc/,'lombare','ext'],[/cervic|collo/,'collo','gen'],[/dorsal|scapol/,'schiena-alta','gen'],[/cuffia|impingement|conflitto.*spall|sovraspin|sopra la testa/,'spalla','up'],[/lussa|instabil.*spall|bicipite.*spall/,'spalla','front'],[/spall/,'spalla','gen'],
+ [/epicondil|tennista/,'gomito','out'],[/epitrocl|golfista/,'gomito','in'],[/tricipit/,'gomito','back'],[/gomit/,'gomito','gen'],[/tunnel|carpal/,'polso','ext'],[/quervain|pollice/,'polso','grip'],[/polso|mano/,'polso','gen'],
+ [/pubalg|inguin|pube/,'inguine','pub'],[/adduttor|interno coscia/,'inguine','str'],[/femoral|dietro.*coscia|bicipite femor/,'coscia','hams'],[/quadricip|davanti.*coscia/,'coscia','quad'],[/polpacc/,'coscia','calf'],[/strapp|stiram|contrattur/,'coscia','hams'],[/femoro.?acet/,'anca','front'],[/trocant|borsit.*anca|fianco/,'anca','side'],[/anca/,'anca','gen'],
+ [/menisc|crociat|legament|si blocca/,'ginocchio','twist'],[/rotul|condropat|scale/,'ginocchio','front'],[/bandellett|ileotib/,'ginocchio','run'],[/ginocch/,'ginocchio','gen'],
+ [/achille|tallone|fascit|plantar/,'caviglia','ach'],[/distors|storta|caviglia/,'caviglia','sprain'],[/piede/,'caviglia','gen']];
+/* punti dell'omino: [zona, x, y] nel disegno 1978×1950 (a sinistra davanti, a destra dietro) */
+const PAINPT = [['collo',490,330],['spalla',240,430],['spalla',740,430],['gomito',185,720],['gomito',775,720],['polso',125,930],['polso',845,930],
+ ['petto',490,520],['pancia',490,770],['anca',330,950],['anca',650,950],['inguine',490,1010],['coscia',390,1170],['coscia',590,1170],['ginocchio',380,1390],['ginocchio',600,1390],['caviglia',360,1770],['caviglia',612,1770],
+ ['collo',1490,270],['spalla',1250,430],['spalla',1740,430],['schiena-alta',1490,520],['lombare',1490,790],['gomito',1205,720],['gomito',1785,720],
+ ['anca',1400,950],['anca',1590,950],['coscia',1405,1180],['coscia',1590,1180],['ginocchio',1405,1410],['ginocchio',1590,1410],['coscia',1410,1570],['coscia',1585,1570],['caviglia',1410,1760],['caviglia',1585,1760]];
+/* petto, pancia e testa: niente consigli, solo il medico */
+const PAINMED = {petto:'Petto', pancia:'Pancia'};
+const PAINFLAG = [['num','Formicolio o parte addormentata'],['weak','Perdo forza'],['trauma','Dopo una caduta, un colpo o un incidente'],['swell','Gonfio, caldo o rosso'],['night','Febbre, o dolore forte anche di notte e a riposo']];
+const PAINLV = [[1,'Poco'],[2,'Medio'],[3,'Forte']];
+let PAIN = Object.assign({list:[], keep:[]}, store.get('pain',{}));
+const painSave = () => store.set('pain', PAIN);
+const painOn = () => PAIN.list.length>0;
+/* rischio di un esercizio: 2 = da cambiare, 1 = leggero e con attenzione (2 se il dolore è forte o c'è un segnale d'allarme) */
+function painRisk(id){
+  if(PAIN.keep.includes(id)) return null;
+  let best=null;
+  PAIN.list.forEach(p=>{ const z=PAINZ[p.z], T=z&&z.t[p.t]; if(!T) return;
+    const hard = p.lv>=3 || (p.flags||[]).length;
+    const m = T.mu && (typeof MUW!=='undefined') && MUW[id];
+    const r = T.x2.includes(id) || (m && m[0].some(k=>T.mu.includes(k))) ? 2 : T.x1.includes(id) || (m && m[1].some(k=>T.mu.includes(k))) ? (hard?2:1) : 0;
+    if(r && (!best || r>best.r)) best={r, p, z:p.z}; });
+  return best;
+}
+function painAlt(id, used){
+  const x=EXMAP[id]; if(!x) return null;
+  const m=(typeof MUW!=='undefined'&&MUW[id])||[[],[]], vars=variantsOf(id);
+  let best=null, bs=-1;
+  EX.forEach(y=>{ if(y.id===id || used.has(y.id) || painRisk(y.id)) return;
+    if((x.g==='cardio')!==(y.g==='cardio')) return;
+    if(x.e==='corpo' && y.e!=='corpo') return; // senza palestra resta senza attrezzi
+    const n=(typeof MUW!=='undefined'&&MUW[y.id])||[[],[]];
+    const p1=m[0].filter(k=>n[0].includes(k)).length, p2=m[0].filter(k=>n[1].includes(k)).length;
+    if(x.g!=='cardio' && !(n[0].includes(m[0][0]) || p1>=2)) return; // deve allenare lo stesso muscolo principale
+    let s = p1*3 + p2 + (vars.includes(y.id)?3:0) + (y.g===x.g?1:0) + (y.e===x.e?1:0) - (y.lv==='Avanzato'?3:0);
+    if(s>bs){ bs=s; best=y.id; } });
+  return best;
+}
+/* scheda adattata: gli esercizi a rischio sono cambiati, quelli delicati restano con un avviso */
+function painSess(s){
+  if(!s || !painOn() || !s.items || s.items.some(i=>!EXMAP[i[0]])) return s;
+  const used=new Set(s.items.map(i=>i[0])), sw=[];
+  const items=s.items.map((i,k)=>{ const r=painRisk(i[0]); if(!r) return i;
+    const zn=PAINZ[r.z].n.toLowerCase();
+    if(r.r===2){ const a=painAlt(i[0], used);
+      if(a){ used.add(a); const ox=EXMAP[i[0]], ax=EXMAP[a], reps = isTime(ox)!==isTime(ax) ? ax.dose[1] : i[2];
+        sw.push({k, from:i[0], to:a, z:r.z}); const o=[a, i[1], reps, i[3]]; o.pain={from:i[0], z:r.z}; return o; }
+      sw.push({k, from:i[0], to:null, z:r.z}); const o=i.slice(); o.pain={care:2, z:r.z}; return o; }
+    const o=i.slice(); o.pain={care:1, z:r.z}; return o; });
+  if(!sw.length && !items.some(i=>i.pain)) return s;
+  return Object.assign({}, s, {items, painSw:sw});
+}
+const painLine = (i) => { const p=i.pain; if(!p) return ''; const zn=PAINZ[p.z].n.toLowerCase();
+  return p.from ? `🩹 Al posto di ${EXMAP[p.from].name}, per ${zn}` : p.care===2 ? `🩹 Meglio saltarlo per ora, per ${zn}` : `🩹 Per ${zn}: peso leggero, movimento lento, senza dolore`; };
+function painSummary(p){ const z=PAINZ[p.z], T=z.t[p.t]; return (p.dx||T.l); }
+function painHTML(){
+  const n=PAIN.list.length;
+  return `<a class="card ccard wc paincta" href="#dolori" style="border-left-color:#d4493a"><div><b>🩹 Dolori e infortuni</b><span>${n?PAIN.list.map(p=>PAINZ[p.z].n).join(', ')+': schede adattate':'Tocca dove ti fa male: l\'app ti dice cosa evitare e adatta le schede'}</span><i class="cgo" style="color:#d4493a">Apri →</i></div></a>`;
+}
+let painNew = null; // dolore che stai aggiungendo: {z, t, lv, flags, dx, txt, pt}
+function painFig(sel){
+  const zs = new Set(PAIN.list.map(p=>p.z));
+  const dots = PAINPT.map(([z,x,y],k)=>{ const on = sel ? (sel.z===z && (sel.pt===k || sel.pt==null)) : zs.has(z);
+    return `<g class="pdot${on?' on':''}${PAINMED[z]?' med':''}" data-pz="${z}" data-pk="${k}" role="button" tabindex="0" aria-label="${PAINMED[z]||PAINZ[z].n}"><circle cx="${x}" cy="${y}" r="80" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?44:30}" class="pc"/></g>`; }).join('');
+  return `<figure class="bfig painfig"><svg viewBox="0 0 1978 1950" role="img" aria-label="Omino: tocca dove ti fa male"><rect width="1978" height="1950" fill="none"/>${Object.keys(BZ).map(k=>`<path d="${BZ[k]}" fill="#C9CED3"/>`).join('')}<image href="omino-mappa.webp" width="1978" height="1950" style="pointer-events:none"/>${dots}</svg>
+    <figcaption><span>Davanti</span><span>Dietro</span></figcaption></figure>`;
+}
+function painCard(p, i){
+  const z=PAINZ[p.z], T=z.t[p.t], dx=PAINDX.find(d=>d[0]===p.dx), flags=(p.flags||[]);
+  const hard = p.lv>=3 || flags.length;
+  return `<section class="card paincard">
+    <div class="painhd"><span class="painz">${esc(z.n)}</span><small>${esc(painSummary(p))} · ${esc(PAINLV.find(l=>l[0]===p.lv)[1])}</small></div>
+    ${hard?`<p class="painred">⛔ ${flags.length?'Con questi segnali fatti vedere da un medico prima di allenare questa zona.':'Con un dolore forte non allenare questa zona: fatti vedere da un medico o da un fisioterapista.'}</p>`:''}
+    <div class="painbox no"><b>❌ Movimenti da evitare</b><ul>${T.no.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div class="painbox kg"><b>⚖️ Carichi</b><p>${esc(T.kg)}</p></div>
+    <div class="painbox si"><b>✅ Cosa puoi fare</b><p>${esc(T.si)}</p></div>
+    ${dx&&dx[3]?`<p class="note">💡 ${esc(dx[3])}</p>`:''}
+    ${p.txt?`<p class="note">📝 ${esc(p.txt)}</p>`:''}
+    <div class="links"><button class="btn small" type="button" data-pheal="${i}">✓ Mi è passato</button><button class="btn ghost small" type="button" data-pedit="${i}">Modifica</button></div>
+  </section>`;
+}
+function painSwapList(){
+  const all = SESS.concat(S.routines), seen = new Map();
+  all.forEach(s=>{ const a=painSess(s); (a.painSw||[]).forEach(w=>{ if(!seen.has(w.from)) seen.set(w.from, w); }); });
+  return [...seen.values()];
+}
+function viewPain(){
+  view='pain'; brand();
+  if(run){ setTab('sessioni'); backBar('Torna all\'allenamento','#allena-'+run.id); } else { setTab('progressi'); backBar('Corpo','#corpo'); }
+  const f = painNew;
+  const step = !f ? '' : f.med ? 'med' : !f.z ? 'zona' : !f.t ? 'tipo' : 'quanto';
+  const sw = f ? [] : painSwapList();
+  $app.innerHTML = `<section class="view">
+    <div><div class="eyebrow">Il tuo corpo</div><h1 style="font-size:40px;text-transform:uppercase">Dolori e infortuni</h1></div>
+    ${run&&f?'<p class="painred">Se hai sentito una fitta forte o uno strappo, per oggi non allenare quella zona. Tocca dove ti sei fatto male: cambio gli esercizi che restano.</p>':''}
+    <p class="paindis">⚕️ Questi consigli non sostituiscono il medico o il fisioterapista. Se il dolore è forte, è nuovo o peggiora, fatti vedere.</p>
+    ${!f ? `
+      ${PAIN.list.map(painCard).join('')}
+      ${PAIN.list.length?`<section class="card"><h2>Le tue schede</h2>
+        ${sw.length?`<p class="note">In tutte le schede ${sw.length===1?'1 esercizio viene cambiato da solo':sw.length+' esercizi vengono cambiati da soli'} con uno più sicuro. Li riconosci dal segno 🩹.</p><details class="more"><summary>Vedi quali e rimetti quelli che per te vanno bene</summary><ul class="painsw">${sw.map(w=>`<li><span>${esc(EXMAP[w.from].name)}</span><b>→</b><span>${w.to?esc(EXMAP[w.to].name):'meglio saltarlo per ora'}</span><button class="btn ghost small" type="button" data-pkeep="${w.from}">Per me va bene</button></li>`).join('')}</ul></details>`:'<p class="note">Nessun esercizio delle schede è da cambiare.</p>'}
+        <p class="note">Gli esercizi delicati restano, con l'avviso 🩹: peso leggero e lento. Il dolore durante l'esercizio non deve superare 3 su 10 e deve passare entro il giorno dopo.</p>
+        ${PAIN.keep.length?`<p class="note">Rimessi da te: ${PAIN.keep.map(id=>`<button class="chip" type="button" data-punkeep="${id}">${esc(EXMAP[id]?EXMAP[id].name:id)} ✕</button>`).join(' ')}</p>`:''}
+      </section>`:''}
+      <section class="card"><h2>${PAIN.list.length?'Hai un altro dolore?':'Dove ti fa male?'}</h2>
+        <div class="painways"><button class="btn" type="button" id="pGoFig">👆 Tocca l'omino</button><button class="btn ghost" type="button" id="pGoDx">📋 Ho già una diagnosi</button></div>
+        <p class="note">Oppure scrivi con parole tue, per esempio «sciatica» o «menisco».</p>
+      </section>
+    ` : step==='zona' && f.mode==='dx' ? `
+      <section class="card"><h2>Cosa ti ha detto il medico?</h2>
+        <input id="pDxQ" type="search" placeholder="Scrivi, per esempio: ernia, menisco, cuffia" autocomplete="off" aria-label="Cerca la diagnosi" value="${esc(f.q||'')}">
+        <div class="paindx" id="pDxL"></div>
+        <div class="links"><button class="btn ghost small" type="button" id="pBack">← Indietro</button></div>
+      </section>
+    ` : step==='zona' ? `
+      <section class="card"><h2>Tocca dove ti fa male</h2>${painFig(null)}
+        <label class="paintxt">Oppure scrivilo con parole tue<input id="pTxt" type="text" maxlength="120" placeholder="Es. sciatica, mi fa male il ginocchio sulle scale"></label>
+        <p class="err" id="pErr" hidden></p>
+        <div class="links"><button class="btn small" type="button" id="pTxtGo">Avanti</button><button class="btn ghost small" type="button" id="pBack">← Indietro</button></div>
+      </section>
+    ` : step==='med' ? `
+      <section class="card"><h2>${esc(PAINMED[f.med])}</h2>
+        <p class="painred">⛔ Per un dolore al petto, alla pancia o alla testa l'app non dà consigli: fatti vedere da un medico.</p>
+        <p class="painred">🚑 Se senti dolore o peso al petto durante lo sforzo, fiato corto strano, giramenti di testa o dolore che va al braccio o alla mascella: fermati subito e chiama il 112.</p>
+        <div class="links"><button class="btn ghost small" type="button" id="pBack">← Indietro</button></div>
+      </section>
+    ` : step==='tipo' ? `
+      <section class="card"><h2>${esc(PAINZ[f.z].n)}: quando ti fa male?</h2>${painFig(f)}
+        <div class="painopts">${Object.entries(PAINZ[f.z].t).map(([k,T])=>`<button class="chip" type="button" data-pt="${k}">${esc(T.l)}</button>`).join('')}</div>
+        <div class="links"><button class="btn ghost small" type="button" id="pBack">← Cambia punto</button></div>
+      </section>
+    ` : `
+      <section class="card"><h2>${esc(PAINZ[f.z].n)}</h2><p class="note">${esc(painSummary(f))}</p>
+        <p class="rpgl">Quanto fa male?</p>
+        <div class="chips painlv">${PAINLV.map(([v,l])=>`<button class="chip" type="button" data-plv="${v}" aria-pressed="${f.lv===v}">${l}</button>`).join('')}</div>
+        <p class="rpgl">Hai anche uno di questi? (se no, lascia vuoto)</p>
+        <div class="painopts">${PAINFLAG.map(([k,l])=>`<button class="chip" type="button" data-pfl="${k}" aria-pressed="${(f.flags||[]).includes(k)}">${l}</button>`).join('')}</div>
+        <p class="err" id="pErr" hidden></p>
+        <div class="links"><button class="btn" type="button" id="pSave">Salva e adatta le schede</button><button class="btn ghost small" type="button" id="pBack">← Indietro</button></div>
+      </section>`}
+    <details class="more"><summary>Da dove vengono questi consigli</summary><div class="sci">
+      <p>${pill('s')}<b>Muoversi aiuta.</b> Per il mal di schiena, la sciatica e l'artrosi le linee guida consigliano esercizio e movimento, non il riposo a letto.<cite>NICE NG59 (2016, aggiornata 2020) · NICE NG226 artrosi (2022)</cite></p>
+      <p>${pill('s')}<b>Un po' di dolore va bene.</b> Allenarsi con un dolore fino a 3 su 10 (qualcuno dice 5), che passa entro il giorno dopo, non peggiora i tendini e la schiena.<cite>Silbernagel e coll., Am J Sports Med 2007 · Smith e coll., Br J Sports Med 2017</cite></p>
+      <p>${pill('m')}<b>Cosa evitare per ogni zona</b> viene dalle linee guida dei fisioterapisti americani (JOSPT) per ginocchio, spalla, anca, gomito e tendine d'Achille, e dagli studi di McGill sulla schiena.<cite>Willy e coll. 2019 · Logerstedt e coll. 2018 · Pieters e coll. 2020 · Grimaldi e coll. 2015 · Coombes e coll. 2015 · Martin e coll. 2018 · McGill, Low Back Disorders 2015</cite></p>
+      <p>${pill('s')}<b>Segnali d'allarme.</b> Formicolio, perdita di forza, febbre, dolore forte di notte o dopo un trauma vanno visti da un medico prima di allenarsi.<cite>Finucane e coll., JOSPT 2020</cite></p>
+      <p>${pill('w')}<b>Ognuno è diverso.</b> L'app usa regole prudenti uguali per tutti. Il tuo fisioterapista conosce il tuo caso: se ti dice altro, segui lui.</p></div></details>
+  </section>`;
+  const $ = s=>document.getElementById(s), rd = ()=>keepScroll(viewPain);
+  const go = (z,t,extra)=>{ painNew=Object.assign(painNew||{}, {z, t:t||null, lv:painNew&&painNew.lv||2, flags:painNew&&painNew.flags||[]}, extra||{}); rd(); };
+  if(!f){
+    $('pGoFig').onclick=()=>{ painNew={}; rd(); };
+    $('pGoDx').onclick=()=>{ painNew={mode:'dx'}; rd(); };
+    $app.querySelectorAll('[data-pheal]').forEach(b=>b.onclick=()=>{ PAIN.list.splice(+b.dataset.pheal,1); painSave(); rd(); });
+    $app.querySelectorAll('[data-pedit]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.pedit; painNew=Object.assign({edit:i}, clone(PAIN.list[i])); rd(); });
+    $app.querySelectorAll('[data-pkeep]').forEach(b=>b.onclick=()=>{ PAIN.keep.push(b.dataset.pkeep); painSave(); rd(); });
+    $app.querySelectorAll('[data-punkeep]').forEach(b=>b.onclick=()=>{ PAIN.keep=PAIN.keep.filter(x=>x!==b.dataset.punkeep); painSave(); rd(); });
+    return;
+  }
+  const back=$('pBack'); if(back) back.onclick=()=>{ if(step==='med') f.med=null; else if(step==='quanto' && !f.dx) { f.t=null; } else if(step==='quanto' || step==='tipo') { f.z=null; f.t=null; f.pt=null; f.dx=null; } else painNew=null; rd(); };
+  $app.querySelectorAll('.pdot').forEach(g=>{ const h=()=>{ if(PAINMED[g.dataset.pz]){ f.med=g.dataset.pz; return rd(); } go(g.dataset.pz, null, {pt:+g.dataset.pk}); }; g.onclick=h; g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' ') h(); }; });
+  $app.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ f.t=b.dataset.pt; rd(); });
+  $app.querySelectorAll('[data-plv]').forEach(b=>b.onclick=()=>{ f.lv=+b.dataset.plv; $app.querySelectorAll('[data-plv]').forEach(c=>c.setAttribute('aria-pressed', String(c===b))); });
+  $app.querySelectorAll('[data-pfl]').forEach(b=>b.onclick=()=>{ const k=b.dataset.pfl; f.flags=f.flags||[]; f.flags = f.flags.includes(k) ? f.flags.filter(x=>x!==k) : f.flags.concat(k); b.setAttribute('aria-pressed', String(f.flags.includes(k))); });
+  const txtGo=$('pTxtGo'); if(txtGo) txtGo.onclick=()=>{ const v=$('pTxt').value.trim(), n=normT(v), dx=PAINDX.find(d=>normT(d[0]).includes(n) && n.length>3), kw=PAINKW.find(k=>k[0].test(n));
+    if(dx) return go(dx[1], dx[2], {dx:dx[0], txt:v});
+    if(kw) return go(kw[1], kw[2], {txt:v});
+    const e=$('pErr'); e.textContent='Non ho capito la zona: tocca il punto sull\'omino.'; e.hidden=false; };
+  const q=$('pDxQ'); if(q){ const paint=()=>{ const n=normT(q.value); f.q=q.value;
+      const L=PAINDX.filter(d=>!n || normT(d[0]).includes(n) || normT(PAINZ[d[1]].n).includes(n));
+      $('pDxL').innerHTML = (L.length?L:PAINDX).map(d=>`<button type="button" class="paindxb" data-pdx="${esc(d[0])}"><b>${esc(d[0])}</b><small>${esc(PAINZ[d[1]].n)}</small></button>`).join('');
+      $('pDxL').querySelectorAll('[data-pdx]').forEach(b=>b.onclick=()=>{ const d=PAINDX.find(x=>x[0]===b.dataset.pdx); go(d[1], d[2], {dx:d[0]}); }); };
+    q.oninput=paint; paint(); }
+  const sv=$('pSave'); if(sv) sv.onclick=()=>{ const o={z:f.z, t:f.t, lv:f.lv||2, flags:f.flags||[], at:Date.now()}; if(f.dx) o.dx=f.dx; if(f.txt) o.txt=f.txt;
+    if(f.edit!=null && PAIN.list[f.edit]) PAIN.list[f.edit]=o; else PAIN.list.push(o);
+    painSave(); painNew=null;
+    if(run){ const n=painRunAdapt(); try{ appToast(n?(n===1?'Ho adattato 1 esercizio che resta 🩹':'Ho adattato '+n+' esercizi che restano 🩹'):'Gli esercizi che restano vanno bene 🩹'); }catch(e){} location.hash='allena-'+run.id; return; }
+    rd(); window.scrollTo(0,0); };
+}
+/* pagina esercizio: avviso se l'esercizio carica la zona che fa male */
+function painExHTML(id){ const r=painRisk(id); if(!r) return '';
+  const zn=PAINZ[r.z].n.toLowerCase(), a = r.r===2 ? painAlt(id, new Set()) : null;
+  return `<a class="painex" href="#dolori">🩹 ${r.r===2?`Con il tuo dolore (${esc(zn)}) questo esercizio è da evitare per ora.${a?` Al suo posto: <b>${esc(EXMAP[a].name)}</b>.`:''}`:`Attenzione per ${esc(zn)}: peso leggero, movimento lento, senza dolore.`}</a>`; }
+/* allenamento in corso: dopo "Mi sono fatto male" cambia gli esercizi che restano */
+function painRunAdapt(){
+  if(!run) return 0; const used=new Set(run.plan.map(q=>q.ex)); let n=0;
+  run.plan.forEach((q,k)=>{ if(k<run.i || (k===run.i && run.set>1)) return; const orig=q.pain&&q.pain.from||q.ex;
+    if(PAIN.keep.includes(orig)) return; const r=painRisk(orig); if(!r){ return; }
+    if(r.r===2){ const a=painAlt(orig, used); if(a){ if(q.ex!==a){ used.add(a); q.ex=a; n++; } q.pain={from:orig, z:r.z}; if(isTime(EXMAP[orig])!==isTime(EXMAP[a])) q.reps=EXMAP[a].dose[1]; delete q.pyr; } else { q.pain={care:2, z:r.z}; n++; } }
+    else if(!q.pain) q.pain={care:1, z:r.z}; });
+  saveRun(); return n;
+}
+
 const SCI_MAP = `<div class="sci">
   <p>${pill('s')}<b>Più serie, più muscolo, fino a un certo punto.</b> Ogni serie in più a settimana per muscolo aggiunge crescita, ma oltre le 20 il guadagno in più è piccolo. Le linee guida dell'American College of Sports Medicine consigliano almeno 10 serie a settimana per muscolo.<cite>Pelland e coll., Sports Medicine 2025 (67 studi, 2.058 persone) · Schoenfeld e coll., J Sports Sci 2017 · ACSM 2026</cite></p>
   <p>${pill('s')}<b>Contare 1 e ½.</b> Negli studi, contare 1 serie per il muscolo principale e mezza per quelli che aiutano prevede la crescita meglio degli altri modi di contare.<cite>Pelland e coll., Sports Medicine 2025</cite></p>
@@ -5819,6 +6279,7 @@ function viewBody(){
       </form>
       <p class="note" id="pMsg">L'altezza serve per calcolare l'IMC (indice di massa corporea) e la massa grassa. Il sesso serve per la formula della massa grassa.</p>
     </details>
+    ${painHTML()}
     ${goal && lw ? `<p class="lead">Obiettivo ${kgf(goal)} kg: ${Math.abs(lw.weight-goal)<0.05?'<b>raggiunto!</b>':`mancano <b>${kgf(Math.abs(lw.weight-goal))} kg</b>`}.</p>` : ''}
     <section class="card"><h2>Nuova misurazione</h2>
       <form id="bForm" class="mgrid">
@@ -7431,6 +7892,7 @@ function viewHome(){
     ${runBanner()}
     ${bkReminder()}
     ${heroHTML()}
+    ${painOn() ? painHTML() : ''}
     ${coachOn() ? coachCardHTML() : ''}
     ${weekHTML()}
     ${pillHTML()}
@@ -8049,6 +8511,7 @@ function route(soft){
     if(h==='sessioni-mie') return viewSessions('mie');
     if(h==='diario') return viewDiary();
     if(h==='corpo') return viewBody();
+    if(h==='dolori') return viewPain();
     if(h==='coach') return viewCoach();
     if(h==='mobilita') return viewMob();
     if(h.startsWith('mob-')) return startMob(h.slice(4));
@@ -8088,15 +8551,17 @@ function introPaint(){
   const P=[
     `<img class="ilogo" src="icon-512-v3.png" alt=""><h1>Benvenuto in Fortivo Run</h1><p>Palestra, casa e corsa in una sola app. È gratis e funziona anche senza internet.</p>`,
     `<h1>Come si usa</h1>${st('🏋️','Allenati','Scegli palestra, casa, corsa o stretching.')}${st('🎧','Segui video e voce','Ti dice cosa fare, quante ripetizioni e quando riposare.')}${st('📈','Progressi','Vedi pesi, corse e quali muscoli hai allenato.')}`,
+    `<h1>Hai dolori o infortuni?</h1><p>Per esempio mal di schiena, sciatica, ginocchio, spalla, o una diagnosi del medico. L'app ti dice cosa evitare e adatta le schede.</p><p>Puoi aggiungerli o toglierli quando vuoi, anche durante un allenamento.</p>`,
     `<h1>Da dove vuoi iniziare?</h1><p>Puoi cambiare quando vuoi.</p>`];
   const last=introI===P.length-1;
   o.innerHTML=`${last?'':'<button class="iskip" type="button" id="introSkip">Salta</button>'}<div class="ibody">${P[introI]}</div>
     <div class="idots" aria-hidden="true">${P.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join('')}</div>
     <div class="ibtns">${last?`<button class="btn big" type="button" data-igo="sessioni-palestra">🏋️ In palestra</button><button class="btn big" type="button" data-igo="sessioni-casa">🏠 A casa</button><button class="btn big" type="button" data-igo="corsa">🏃 Di corsa</button><button class="btn ghost" type="button" data-igo="home">Guardo prima in giro</button>`
+      :introI===P.length-2?`<button class="btn big" type="button" data-igo="dolori" data-ipain="1">🩹 Sì, ho un dolore</button><button class="btn big ghost" type="button" id="introNext">No, sto bene</button>`
       :`<button class="btn big" type="button" id="introNext">Avanti</button>`}</div>`;
   const sk=document.getElementById('introSkip'); if(sk) sk.onclick=()=>introClose();
   const nx=document.getElementById('introNext'); if(nx) nx.onclick=()=>{ introI++; introPaint(); };
-  o.querySelectorAll('[data-igo]').forEach(b=>b.onclick=()=>introClose(b.dataset.igo));
+  o.querySelectorAll('[data-igo]').forEach(b=>b.onclick=()=>{ if(b.dataset.ipain) painNew={}; introClose(b.dataset.igo); });
 }
 /* testo condiviso da un'altra app (Google Lens → Condividi → Fortivo Run) */
 try{ const q=new URLSearchParams(location.search), st=[q.get('title'),q.get('text')].filter(Boolean).join('\n');
