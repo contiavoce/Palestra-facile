@@ -1,0 +1,7 @@
+{
+  "name": "fortivo-run",
+  "private": true,
+  "description": "Fortivo Run: il sito pubblicato è costruito da proteggi/build.mjs (app e video cifrati).",
+  "scripts": { "build": "node proteggi/build.mjs" },
+  "devDependencies": { "javascript-obfuscator": "4.2.2" }
+}

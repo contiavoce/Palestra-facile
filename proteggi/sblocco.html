@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EEF0EE">
+<meta name="robots" content="noindex">
+<title>Fortivo Run</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon-v3.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(Barlow-400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(Barlow-600.woff2) format('woff2')}
+@font-face{font-family:BC;font-weight:800;font-display:swap;src:url(BarlowCondensed-800.woff2) format('woff2')}
+*{box-sizing:border-box}
+html,body{margin:0;background:#EEF0EE;color:#17191C;font-family:Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{min-height:100vh;min-height:100dvh;max-width:460px;margin:0 auto;display:flex;flex-direction:column;padding:calc(28px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.logo{width:96px;height:96px;border-radius:24px;align-self:center;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+h1{font:800 34px BC,'Arial Narrow',sans-serif;text-transform:uppercase;margin:16px 0 6px;line-height:1.02;text-align:center}
+.sub{color:#5B6168;font-size:16.5px;text-align:center;line-height:1.4;margin:0 0 18px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(23,25,28,.06),0 6px 20px rgba(23,25,28,.07);margin-bottom:12px}
+.lbl{font-weight:600;font-size:15px;margin-bottom:8px}
+input.code{width:100%;height:58px;border:2px solid #C9CDD2;border-radius:14px;font:800 26px BC,monospace;letter-spacing:3px;text-align:center;text-transform:uppercase;background:#F7F8F7;color:#17191C;outline:0}
+input.code:focus{border-color:#17191C;background:#fff}
+.hint{color:#5B6168;font-size:14px;margin-top:10px;line-height:1.4}
+button.btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:16px;font:800 21px BC,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.5px;margin-top:12px;border:0;cursor:pointer}
+.dark{background:#17191C;color:#fff}.light{background:#fff;color:#17191C;border:2px solid #17191C!important}
+button.btn:disabled{opacity:.5}
+.link{background:none;border:0;color:#17191C;text-decoration:underline;font:600 15.5px Barlow,sans-serif;padding:12px;margin-top:6px;cursor:pointer}
+.small{font-size:13.5px;color:#5B6168;text-align:center;margin-top:auto;padding-top:18px;line-height:1.45}
+.err{background:#FDECEA;color:#9B2C22;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4;margin-top:12px}
+.ok{width:96px;height:96px;border-radius:50%;background:#5CC07A;display:flex;align-items:center;justify-content:center;margin:20px auto 0}
+.bar{height:12px;border-radius:8px;background:#E3E6E3;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:#17191C;transition:width .3s}
+.li{display:flex;gap:12px;align-items:center;padding:10px 0;font-size:15.5px;line-height:1.35}
+.ic{width:34px;height:34px;border-radius:10px;background:#EEF0EE;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.g{width:22px;height:22px}
+[hidden]{display:none!important}
+textarea{width:100%;height:160px;border-radius:12px;border:1px solid #C9CDD2;font:15px monospace;padding:10px}
+.adm input[type=number],.adm input[type=text]{width:100%;height:48px;border-radius:12px;border:1px solid #C9CDD2;font:16px Barlow,sans-serif;padding:0 12px;margin-bottom:8px}
+.row{display:flex;gap:8px}.row button{flex:1}
+</style>
+</head><body>
+<main id="m">
+  <img class="logo" src="logo.webp" alt="">
+  <div id="v"></div>
+</main>
+<noscript>Fortivo Run ha bisogno di JavaScript.</noscript>
+<script src="fr.js"></script>
+<script>
+(function(){
+const EN = (localStorage.getItem('pf-lang')||((navigator.language||'it').slice(0,2)==='it'?'it':'en'))==='en';
+const T = (it,en) => EN ? en : it;
+const $v = document.getElementById('v');
+const G = '<svg class="g" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.3 5.6c4.3-4 7-9.8 7-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.3-5.6c-2.2 1.5-5 2.4-8.6 2.4-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtData = t => new Date(t).toLocaleDateString(EN?'en-GB':'it-IT',{day:'numeric',month:'long'});
+let swReady = null;
+if ('serviceWorker' in navigator) swReady = navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready);
+function vai(){ location.replace(new URL('./', location.href).href); }
+function errore(m){ const e = document.getElementById('e'); if (e) { e.hidden = false; e.innerHTML = m; } }
+const ERR = {
+  formato: T('Il codice non è giusto: controlla di averlo scritto tutto (12 caratteri).','The code is not right: check you typed all 12 characters.'),
+  nonvalido: T('Questo codice non esiste o è stato bloccato.','This code does not exist or has been blocked.'),
+  altro: T('Questo codice è già usato da un\'altra persona. Ogni libro vale per una sola persona.','This code is already used by another person. Each book is for one person only.'),
+  troppi: T('Questo codice è già stato spostato troppe volte. Scrivi all\'assistenza indicata nel libro.','This code has been moved too many times. Contact the support shown in the book.'),
+  negato: T('Non è stato possibile attivare il codice. Riprova tra poco.','The code could not be activated. Try again shortly.'),
+  rete: T('Serve internet per attivare. Controlla la connessione e riprova.','You need internet to activate. Check your connection and try again.'),
+  accesso: T('Accesso con Google non riuscito. Riprova.','Google sign-in failed. Try again.')
+};
+const MOT = {
+  finita: T('La prova gratuita di 30 giorni è finita.','Your 30-day free trial has ended.'),
+  spostato: T('Il codice è stato spostato su un altro telefono.','Your code was moved to another phone.'),
+  bloccato: T('Il codice di questo account non è più valido.','The code on this account is no longer valid.'),
+  offline: T('L\'app non si collega a internet da 2 mesi: collegati e tocca Continua.','The app has been offline for 2 months: connect and tap Continue.'),
+  accesso: T('Accedi di nuovo per continuare.','Sign in again to continue.')
+};
+
+// ---------- schermate ----------
+function benvenuto(){
+  $v.innerHTML = `<h1>Fortivo Run</h1>
+  <p class="sub">${T('Allenamenti, corsa e video di ogni esercizio.<br><b>Gratis per 30 giorni</b>, poi si sblocca con il codice del libro.','Workouts, running and a video for every exercise.<br><b>Free for 30 days</b>, then unlock it with the code in the book.')}</p>
+  <button class="btn dark" id="prova">${G.replace('class="g"','class="g" style="background:#fff;border-radius:50%;padding:2px"')}${T('Prova gratis 30 giorni','Try free for 30 days')}</button>
+  <button class="btn light" id="hocodice">${T('Ho il codice del libro','I have the book code')}</button>
+  <div class="err" id="e" hidden></div>
+  <div class="small">${T('Scegli il tuo account Google: serve solo per riconoscerti e per riavere l\'app se cambi telefono. I tuoi allenamenti restano sul tuo telefono.','Pick your Google account: it is only used to recognise you and to get the app back if you change phone. Your workouts stay on your phone.')}</div>`;
+  document.getElementById('prova').onclick = () => entra(false);
+  document.getElementById('hocodice').onclick = () => codice('');
+}
+function codice(motivo, extra){
+  $v.innerHTML = `<h1>${motivo==='finita'?T('Sblocca Fortivo Run','Unlock Fortivo Run'):T('Attiva Fortivo Run','Activate Fortivo Run')}</h1>
+  <p class="sub">${motivo && MOT[motivo] ? MOT[motivo]+'<br>' : ''}${motivo==='finita'?T('<b>I tuoi allenamenti sono salvati.</b> ',' <b>Your workouts are saved.</b> '):''}${T('Scrivi il codice che trovi nel libro, sotto la parte da grattare.','Type the code from the book, under the scratch-off panel.')}</p>
+  ${extra||''}
+  <div class="card"><div class="lbl">${T('Codice del libro','Book code')}</div>
+  <input class="code" id="c" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX">
+  <div class="hint" id="who"></div></div>
+  <button class="btn dark" id="att">${T('Attiva','Activate')}</button>
+  <div class="err" id="e" hidden></div>
+  ${motivo ? `<button class="link" id="altro">${T('Usa un altro account Google','Use another Google account')}</button>` : `<button class="link" id="ind">← ${T('Indietro','Back')}</button>`}
+  <div class="small">${T('Serve internet solo per attivare. Poi l\'app funziona anche senza rete, in palestra.<br>1 codice = 1 persona, su 1 telefono.','Internet is only needed to activate. Then the app works offline, even at the gym.<br>1 code = 1 person, on 1 phone.')}</div>`;
+  const c = document.getElementById('c');
+  c.oninput = () => { const p = FR.pulisci(c.value).slice(0,12); const b = p.length>8 ? FR.bello(p) : p.length>4 ? p.slice(0,4)+'-'+p.slice(4) : p; if (c.value !== b) c.value = b; };
+  document.getElementById('att').onclick = () => attiva(c.value);
+  const ind = document.getElementById('ind'); if (ind) ind.onclick = benvenuto;
+  const alt = document.getElementById('altro'); if (alt) alt.onclick = async () => { await FR.esci().catch(()=>{}); benvenuto(); };
+  FR.utente().then(u => { if (u && u.email) document.getElementById('who').textContent = T('Account: ','Account: ') + u.email; }).catch(()=>{});
+}
+function attendi(msg){ $v.innerHTML = `<h1>${T('Un momento…','One moment…')}</h1><p class="sub">${msg||''}</p><div class="bar"><i id="b" style="width:8%"></i></div>`; }
+async function scarica(titolo, info){
+  $v.innerHTML = `<div class="ok"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>${titolo}</h1><p class="sub">${info}</p>
+  <div class="card"><div class="lbl" id="pl">${T('Preparo l\'app per usarla anche senza internet…','Getting the app ready to work offline…')}</div><div class="bar"><i id="b"></i></div>
+  <div class="li"><div class="ic">📶</div><div>${T('Funziona <b>anche offline</b>','Works <b>offline</b> too')}</div></div>
+  <div class="li"><div class="ic">💾</div><div>${T('I tuoi allenamenti restano <b>sul tuo telefono</b>','Your workouts stay <b>on your phone</b>')}</div></div></div>
+  <button class="btn dark" id="go" disabled>${T('Inizia','Start')}</button><div class="err" id="e" hidden></div>`;
+  const b = document.getElementById('b'), go = document.getElementById('go');
+  go.onclick = vai;
+  try {
+    await swReady;
+    const r = await FR.prendiChiave(p => { b.style.width = Math.max(3, Math.round(100*p.done/p.tot)) + '%'; });
+    b.style.width = '100%'; document.getElementById('pl').textContent = r && r.t === 'fatto' ? T('Pronta! Funziona anche senza internet.','Ready! Works offline too.') : T('Pronta.','Ready.');
+    go.disabled = false;
+  } catch (e) {
+    if (e.message === 'negato') return codice('finita');
+    go.disabled = false; go.textContent = T('Riprova','Try again'); go.onclick = () => location.reload();
+    errore(e.message === 'chiave-vecchia' ? T('Il sito si sta aggiornando: riprova tra qualche minuto.','The site is updating: try again in a few minutes.') : ERR.rete);
+  }
+}
+// ---------- azioni ----------
+async function entra(conCodice, cod){
+  try {
+    attendi(T('Accesso con Google…','Signing in with Google…'));
+    if (conCodice) sessionStorage.setItem('fr-cod', cod); else sessionStorage.setItem('fr-prova', '1');
+    const u = await FR.accedi(); if (!u) return; // va su Google e torna qui
+    await dopoAccesso();
+  } catch (e) { benvenuto(); errore(ERR.accesso); }
+}
+async function dopoAccesso(){
+  const cod = sessionStorage.getItem('fr-cod'); sessionStorage.removeItem('fr-cod'); sessionStorage.removeItem('fr-prova');
+  let u; try { u = await FR.preparaUtente(); } catch (e) { benvenuto(); return errore(ERR.rete); }
+  if (cod) return attiva(cod);
+  if (u.h) return scarica(T('Bentornato!','Welcome back!'), T('Il tuo codice è attivo.','Your code is active.'));
+  if (u.fine > Date.now()) return scarica(T('Prova gratuita attiva','Free trial started'), T('Hai Fortivo Run completo fino al ','You have the full app until ') + '<b>' + fmtData(u.fine) + '</b>.');
+  codice('finita', u.fine ? '' : `<div class="err">${T('Su questo telefono la prova gratuita è già stata usata.','The free trial has already been used on this phone.')}</div>`);
+}
+async function attiva(cod, sposta){
+  if (!FR.valido(cod)) { if (!document.getElementById('c')) codice(''); return errore(ERR.formato); }
+  const u = await FR.utente().catch(() => null);
+  if (!u) return entra(true, cod);
+  attendi(T('Controllo il codice…','Checking the code…'));
+  try { await FR.preparaUtente(); } catch (e) {}
+  const r = await FR.attiva(cod, sposta);
+  if (r.ok) return scarica(T('App attivata!','App activated!'), T('Benvenuto in Fortivo Run.','Welcome to Fortivo Run.'));
+  if (r.chiedi === 'sposta') {
+    $v.innerHTML = `<h1>${T('Spostare l\'app su questo telefono?','Move the app to this phone?')}</h1>
+    <p class="sub">${T('Il tuo codice è attivo su un altro telefono. Se lo sposti qui, <b>l\'altro telefono si bloccherà</b>.','Your code is active on another phone. If you move it here, <b>the other phone will be locked</b>.')}</p>
+    <div class="card"><div class="li"><div class="ic">🔁</div><div>${T('Puoi spostarlo una volta ogni 30 giorni. Spostamenti rimasti: ','You can move it once every 30 days. Moves left: ')}<b>${5 - r.n}</b></div></div>
+    <div class="li"><div class="ic">💾</div><div>${T('Per portare gli allenamenti: sul vecchio telefono usa <b>Backup</b> in Impostazioni.','To bring your workouts: use <b>Backup</b> in Settings on the old phone.')}</div></div></div>
+    <button class="btn dark" id="si">${T('Sposta qui','Move here')}</button><button class="link" id="no">${T('Annulla','Cancel')}</button>`;
+    document.getElementById('si').onclick = () => attiva(cod, true);
+    document.getElementById('no').onclick = () => codice('');
+    return;
+  }
+  codice(''); document.getElementById('c').value = FR.bello(cod);
+  if (r.err === 'presto') return errore(T('Hai già spostato il codice da poco. Potrai spostarlo di nuovo dal ','You moved this code recently. You can move it again from ') + fmtData(r.quando) + '.');
+  errore(ERR[r.err] || ERR.negato);
+}
+// ---------- amministratore (pagina nascosta: attiva.html#admin) ----------
+async function admin(){
+  $v.innerHTML = `<h1>Amministratore</h1><p class="sub">Solo per chi gestisce Fortivo Run.</p><button class="btn dark" id="acc">${G} Entra con Google</button><div class="err" id="e" hidden></div>`;
+  document.getElementById('acc').onclick = async () => { sessionStorage.setItem('fr-adm', location.hash); try { const u = await FR.accedi(); if (u) pannello(); } catch (e) { errore('Accesso non riuscito: ' + esc(e.code || e.message)); } };
+  if (await FR.utente().catch(() => null)) pannello();
+}
+async function pannello(){
+  const st = await FR.admin.stato().catch(e => 'err:' + (e.code||e.message));
+  const u = await FR.utente();
+  if (st === 'libero') { $v.innerHTML = `<h1>Amministratore</h1><p class="sub">Nessun amministratore ancora. Account: <b>${esc(u.email||'')}</b></p><button class="btn dark" id="div">Diventa amministratore</button><div class="err" id="e" hidden></div>`;
+    document.getElementById('div').onclick = async () => { try { await FR.admin.diventa(); pannello(); } catch (e) { errore(esc(e.code||e.message)); } }; return; }
+  if (st !== 'io') { $v.innerHTML = `<h1>Amministratore</h1><p class="sub">L'account <b>${esc(u.email||'')}</b> non è l'amministratore.</p><button class="btn light" id="out">Esci</button>`; document.getElementById('out').onclick = async () => { await FR.esci(); admin(); }; return; }
+  const hk = new URLSearchParams(location.hash.replace(/^#admin&?/, '')).get('k');
+  const kid = await FR.admin.chiave().catch(() => null);
+  $v.innerHTML = `<div class="adm">
+  <h1>Pannello</h1><p class="sub">${esc(u.email||'')}</p>
+  <div class="card"><div class="lbl">🔑 Chiave dell'app</div>
+   <div class="hint">${kid === FR.KID ? '✅ Chiave giusta salvata.' : kid ? '⚠️ La chiave salvata non è quella del sito (' + esc(kid) + ' / ' + FR.KID + ').' : '⚠️ Nessuna chiave salvata: nessuno può aprire l\'app.'}</div>
+   ${hk ? '<button class="btn dark" id="sk">Salva la chiave del link</button>' : ''}</div>
+  <div class="card"><div class="lbl">🎟️ Crea codici per i libri</div>
+   <input type="number" id="qn" min="1" max="5000" value="100" placeholder="Quanti codici"><input type="text" id="ql" placeholder="Nome del lotto (es. Stampa 1)">
+   <button class="btn dark" id="cr">Crea codici</button><div class="hint" id="cp"></div><textarea id="out" hidden readonly></textarea>
+   <button class="btn light" id="dl" hidden>Scarica elenco (CSV)</button></div>
+  <div class="card"><div class="lbl">🔎 Controlla un codice</div>
+   <input class="code" id="c" maxlength="14" placeholder="XXXX-XXXX-XXXX" autocomplete="off"><button class="btn light" id="ck">Controlla</button><div class="hint" id="ci"></div>
+   <div class="row" id="ca" hidden><button class="btn light" id="bl">Blocca</button><button class="btn light" id="ps">Permetti spostamento</button></div>
+   <button class="btn light" id="lb" hidden>Libera il codice (nuova attivazione)</button></div>
+  <div class="card"><div class="lbl">📈 Prove gratuite iniziate</div><div class="hint" id="pv">…</div></div>
+  <div class="card"><div class="lbl">🕵️ Firma trovata in una copia</div><input type="text" id="fw" placeholder="12 caratteri"><button class="btn light" id="fb">Trova il codice</button><div class="hint" id="fi"></div></div>
+  <button class="link" id="out2">Esci</button><div class="err" id="e" hidden></div></div>`;
+  const $ = id => document.getElementById(id);
+  if (hk) $('sk').onclick = async () => { try { const k = await FR.admin.salvaChiave(hk); history.replaceState(null, '', '#admin'); alertOk('Chiave salvata (' + k + ').'); pannello(); } catch (e) { errore(esc(e.message)); } };
+  $('cr').onclick = async () => {
+    const n = Math.max(1, Math.min(5000, +$('qn').value || 0)), l = $('ql').value.trim();
+    $('cr').disabled = true;
+    try { const list = await FR.admin.crea(n, l, (a, b) => $('cp').textContent = 'Creati ' + a + ' di ' + b + '…');
+      $('cp').textContent = '✅ Creati ' + list.length + ' codici. Salva l\'elenco ORA: non si potrà rivedere (sul server c\'è solo l\'impronta).';
+      $('out').hidden = false; $('out').value = list.join('\n'); $('dl').hidden = false;
+      $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['codice,lotto\n' + list.map(c => c + ',' + l.replace(/,/g, ' ')).join('\n')], { type: 'text/csv' })); a.download = 'codici-fortivo-' + (l || 'lotto').replace(/\W+/g, '-') + '.csv'; a.click(); };
+    } catch (e) { errore(esc(e.code || e.message)); }
+    $('cr').disabled = false;
+  };
+  Promise.all([FR.admin.prove(1), FR.admin.prove(7), FR.admin.prove(30)]).then(([a, b, c]) => $('pv').innerHTML = 'Oggi: <b>' + a + '</b> · 7 giorni: <b>' + b + '</b> · 30 giorni: <b>' + c + '</b>').catch(e => $('pv').textContent = e.code || e.message);
+  $('fb').onclick = async () => { const r = await FR.admin.daFirma($('fw').value.trim().toLowerCase()).catch(e => ({ err: e.code || e.message })); $('fi').innerHTML = !r ? 'Nessun account trovato.' : r.err ? esc(r.err) : 'Account trovato. ' + (r.h ? 'Ha un codice attivo: <button class="link" id="fbl">blocca quel codice</button>' : 'È in prova (nessun codice).'); const x = $('fbl'); if (x) x.onclick = async () => { await FR.admin.blocca(r.h, true); $('fi').textContent = 'Codice bloccato.'; }; };
+  let cur = null;
+  $('ck').onclick = async () => {
+    if (!FR.valido($('c').value)) return ($('ci').textContent = 'Codice scritto male.');
+    const i = await FR.admin.info($('c').value).catch(e => ({ err: e.code || e.message }));
+    if (!i) { $('ci').textContent = 'Codice inesistente.'; $('ca').hidden = $('lb').hidden = true; return; }
+    if (i.err) return ($('ci').textContent = i.err);
+    cur = i; $('ca').hidden = false; $('lb').hidden = !i.usato; $('bl').textContent = i.stato === 'ok' ? 'Blocca' : 'Sblocca';
+    $('ci').innerHTML = 'Stato: <b>' + (i.stato === 'ok' ? 'valido' : 'BLOCCATO') + '</b> · Lotto: ' + esc(i.lotto || '-') + '<br>' + (i.usato ? 'Attivato. Spostamenti: ' + i.n + ' di 5' + (i.t ? ' · ultimo: ' + fmtData(i.t) : '') : 'Non ancora usato.');
+  };
+  $('bl').onclick = async () => { await FR.admin.blocca(cur.h, cur.stato === 'ok'); $('ck').onclick(); };
+  $('ps').onclick = async () => { if (!cur.usato) return; await FR.admin.permettiSposta(cur.h); $('ck').onclick(); };
+  $('lb').onclick = async () => { await FR.admin.libera(cur.h); $('ck').onclick(); };
+  $('out2').onclick = async () => { await FR.esci(); admin(); };
+}
+function alertOk(m){ const e = document.getElementById('e'); if (e) { e.hidden = false; e.style.background = '#E6F6EA'; e.style.color = '#1E6B34'; e.textContent = m; } }
+
+// ---------- avvio ----------
+(async function(){
+  const h = location.hash.slice(1);
+  if (h.startsWith('admin') || sessionStorage.getItem('fr-adm')) { if (!h.startsWith('admin')) history.replaceState(null, '', sessionStorage.getItem('fr-adm')); sessionStorage.removeItem('fr-adm'); return admin(); }
+  if (await FR.haChiave() && !h) { await swReady; return vai(); } // già attiva: apri l'app
+  if (sessionStorage.getItem('fr-cod') || sessionStorage.getItem('fr-prova')) { attendi(T('Accesso con Google…','Signing in with Google…')); const u = await FR.ritorno() || await FR.utente(); if (u) return dopoAccesso(); sessionStorage.clear(); return benvenuto(); }
+  if (h === 'codice') return codice('');
+  if (MOT[h]) {
+    if (h === 'offline' || h === 'accesso') { const u = await FR.utente().catch(() => null); if (!u) return benvenuto(); }
+    return codice(h);
+  }
+  const u = await FR.utente().catch(() => null);
+  if (u) return dopoAccesso();
+  benvenuto();
+})();
+})();
+</script>
+</body></html>
