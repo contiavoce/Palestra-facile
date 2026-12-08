@@ -4958,11 +4958,8 @@ const PAINKW = [[/sciatic|scende.*gamb|nervo/,'lombare','sci'],[/erni.*(cervic|c
  [/pubalg|inguin|pube/,'inguine','pub'],[/adduttor|interno coscia/,'inguine','str'],[/femoral|dietro.*coscia|bicipite femor/,'coscia','hams'],[/quadricip|davanti.*coscia/,'coscia','quad'],[/polpacc/,'coscia','calf'],[/strapp|stiram|contrattur/,'coscia','hams'],[/femoro.?acet/,'anca','front'],[/trocant|borsit.*anca|fianco/,'anca','side'],[/anca/,'anca','gen'],
  [/menisc|crociat|legament|si blocca/,'ginocchio','twist'],[/rotul|condropat|scale/,'ginocchio','front'],[/bandellett|ileotib/,'ginocchio','run'],[/ginocch/,'ginocchio','gen'],
  [/achille|tallone|fascit|plantar/,'caviglia','ach'],[/distors|storta|caviglia/,'caviglia','sprain'],[/piede/,'caviglia','gen']];
-/* punti dell'omino: [zona, x, y] nel disegno 1978×1950 (a sinistra davanti, a destra dietro) */
-const PAINPT = [['collo',490,330],['spalla',240,430],['spalla',740,430],['gomito',185,720],['gomito',775,720],['polso',125,930],['polso',845,930],
- ['petto',490,520],['pancia',490,770],['anca',330,950],['anca',650,950],['inguine',490,1010],['coscia',390,1170],['coscia',590,1170],['ginocchio',380,1390],['ginocchio',600,1390],['caviglia',360,1770],['caviglia',612,1770],
- ['collo',1490,270],['spalla',1250,430],['spalla',1740,430],['schiena-alta',1490,520],['lombare',1490,790],['gomito',1205,720],['gomito',1785,720],
- ['anca',1400,950],['anca',1590,950],['coscia',1405,1180],['coscia',1590,1180],['ginocchio',1405,1410],['ginocchio',1590,1410],['coscia',1410,1570],['coscia',1585,1570],['caviglia',1410,1760],['caviglia',1585,1760]];
+/* punti dell'omino: [zona, x, y] nel disegno omino-dolori.webp (2048×1640, a sinistra davanti, a destra dietro) */
+const PAINPT = [['collo',572,284],['spalla',387,390],['spalla',763,390],['petto',572,475],['gomito',339,650],['gomito',816,650],['polso',270,904],['polso',885,904],['pancia',572,634],['anca',440,766],['anca',705,766],['inguine',572,814],['coscia',472,984],['coscia',668,984],['ginocchio',466,1174],['ginocchio',662,1174],['caviglia',445,1519],['caviglia',689,1519],['collo',1479,258],['spalla',1288,416],['spalla',1675,416],['schiena-alta',1479,464],['lombare',1479,708],['gomito',1235,671],['gomito',1722,671],['anca',1404,851],['anca',1553,851],['coscia',1389,1047],['coscia',1569,1047],['ginocchio',1378,1201],['ginocchio',1579,1201],['coscia',1367,1344],['coscia',1590,1344],['caviglia',1348,1519],['caviglia',1606,1519]];
 /* petto, pancia e testa: niente consigli, solo il medico */
 const PAINMED = {petto:'Petto', pancia:'Pancia'};
 const PAINFLAG = [['num','Formicolio o parte addormentata'],['weak','Perdo forza'],['trauma','Dopo una caduta, un colpo o un incidente'],['swell','Gonfio, caldo o rosso'],['night','Febbre, o dolore forte anche di notte e a riposo']];
@@ -5020,8 +5017,8 @@ let painNew = null; // dolore che stai aggiungendo: {z, t, lv, flags, dx, txt, p
 function painFig(sel){
   const zs = new Set(PAIN.list.map(p=>p.z));
   const dots = PAINPT.map(([z,x,y],k)=>{ const on = sel ? (sel.z===z && (sel.pt===k || sel.pt==null)) : zs.has(z);
-    return `<g class="pdot${on?' on':''}${PAINMED[z]?' med':''}" data-pz="${z}" data-pk="${k}" role="button" tabindex="0" aria-label="${PAINMED[z]||PAINZ[z].n}"><circle cx="${x}" cy="${y}" r="80" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?44:30}" class="pc"/></g>`; }).join('');
-  return `<figure class="bfig painfig"><svg viewBox="0 0 1978 1950" role="img" aria-label="Omino: tocca dove ti fa male"><rect width="1978" height="1950" fill="none"/>${Object.keys(BZ).map(k=>`<path d="${BZ[k]}" fill="#C9CED3"/>`).join('')}<image href="omino-mappa.webp" width="1978" height="1950" style="pointer-events:none"/>${dots}</svg>
+    return `<g class="pdot${on?' on':''}${PAINMED[z]?' med':''}" data-pz="${z}" data-pk="${k}" role="button" tabindex="0" aria-label="${PAINMED[z]||PAINZ[z].n}"><circle cx="${x}" cy="${y}" r="70" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?40:26}" class="pc"/></g>`; }).join('');
+  return `<figure class="bfig painfig"><svg viewBox="0 0 2048 1640" role="img" aria-label="Omino: tocca dove ti fa male"><image href="omino-dolori.webp" width="2048" height="1640" style="pointer-events:none"/>${dots}</svg>
     <figcaption><span>Davanti</span><span>Dietro</span></figcaption></figure>`;
 }
 function painCard(p, i){
