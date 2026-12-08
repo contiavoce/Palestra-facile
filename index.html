@@ -1951,6 +1951,7 @@ const GVIDS=["abductor", "adductor", "affondi", "alzate-frontali", "alzate-later
 </script>
 <!--3D-END-->
 <script>
+const ISEN = !!(window.I18N && I18N.lang==='en');
 const GROUPS = {
   petto:  {label:'Petto',   color:'var(--red)'},
   schiena:{label:'Schiena', color:'var(--blue)'},
@@ -3273,7 +3274,7 @@ function nextUp(){
 }
 function weekDays(){
   const now=new Date(), dow=(now.getDay()+6)%7, mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow).getTime();
-  return ['L','M','M','G','V','S','D'].map((l,k)=>{ const d0=new Date(mon); d0.setDate(d0.getDate()+k); const t0=d0.getTime(), d1=new Date(t0); d1.setDate(d1.getDate()+1);
+  return (ISEN?['M','T','W','T','F','S','S']:['L','M','M','G','V','S','D']).map((l,k)=>{ const d0=new Date(mon); d0.setDate(d0.getDate()+k); const t0=d0.getTime(), d1=new Date(t0); d1.setDate(d1.getDate()+1);
     const ws=S.workouts.filter(e=>e.at>=t0&&e.at<d1.getTime()); return {l, n:ws.length, run:ws.some(w=>w.run||w.sid==='corsa'), today:k===dow}; });
 }
 function heroHTML(){
@@ -3661,6 +3662,7 @@ function zonaTag(s, day){
   return `<div class="ztag" style="--zc:${zonaCol(z||'')}">${dayTxt?`<b>${dayTxt}</b>`:''}${zTxt?`<span>${esc(zTxt)}</span>`:''}</div>`;
 }
 function sessCard(s, mine, day, today){
+  s = painSess(s) || s;
   const img=planImg(s), col=s.cl?'#1f8a5b':mine?'#c9900e':'#2f6fd6';
   return `<button type="button" class="card ccard wc pcard${today?' today':''}" data-open="${s.id}" data-mine="${mine?1:''}" data-day="${day||0}" style="border-left-color:${col}"><div>${today?'<em class="otag">▶ Oggi tocca a questa</em>':''}${zonaTag(s, mine?day:0)}<b>${esc(s.name)}</b><span>≈ ${sessMin(s)} min · ${s.items.length} esercizi</span>${s.for?`<span>${esc(s.for)}</span>`:''}<i class="cgo" style="color:${col}">Apri →</i></div>${img?`<img src="${img}" alt="" aria-hidden="true">`:''}</button>`;
 }
@@ -3690,7 +3692,7 @@ function planSheet(id, mob, mine, day){
       <small>${mob?`≈ ${mobMin(s)} min · ${s.items.length} movimenti`:`≈ ${sessMin(s)} min · ${s.items.length} esercizi · ${sets} serie`}</small><b>${esc(s.name)}</b></div>
     <div class="rpsbody">
       <div class="${mob?'':'sess plgo'}" ${mob?'':`data-sid="${s.id}"`}><a class="btn big" href="#${mob?'mob-':'allena-'}${s.id}">▶ Inizia</a></div>
-      ${s.painSw&&s.painSw.length?`<div class="painex">🩹 ${s.painSw.length===1?'1 esercizio sconsigliato':s.painSw.length+' esercizi sconsigliati'} per il tuo dolore. Sotto trovi il consiglio: scegli tu se cambiarlo, toglierlo o tenerlo.<small>${PAINRESP}</small></div>`:''}
+      ${s.painSw&&s.painSw.length?(()=>{ const u=s.painSw.filter(w=>!w.d).length; return u?`<div class="painex">🩹 ${u===1?'1 esercizio sconsigliato':u+' esercizi sconsigliati'} per il tuo dolore. Sotto trovi il consiglio: scegli tu se cambiarlo, toglierlo o tenerlo.<small>${PAINRESP}</small></div>`:`<div class="painex">🩹 Scheda adattata al tuo dolore con le tue scelte.<small>${PAINRESP}</small></div>`; })():''}
       ${s.for?`<p class="lead" style="margin:14px 0 4px">${esc(s.for)}</p>`:''}
       <p class="rpgl" style="margin-top:14px">${mob?'I movimenti':'Gli esercizi'}</p>
       <ol class="plist">${rows}</ol>
@@ -3879,7 +3881,7 @@ function startRun(id){
     return;
   }
   if(!run){
-    run = {id, name:s.name, plan:s.items.map(i=>{ const r=String(s.fedele||pyrOf(i[2]) ? i[2] : goalReps(i[0], String(i[2]), s.lvl)), heavy=tGoal()==='for' && r!==String(i[2]) && !/^8/.test(r), py=pyrOf(r); return Object.assign({ex:i[0], sets:+i[1]||1, reps:r, rest: heavy ? Math.max(+i[3]||0, 150) : (+i[3]||0)}, i[4]?{note:String(i[4])}:{}, py?{pyr:py}:{}, i.pain?{pain:i.pain}:{}); }), i:0, set:1, restEnd:0, start:Date.now(), sets:[]};
+    run = {id, name:s.name, plan:s.items.map(i=>{ const r=String(s.fedele||pyrOf(i[2]) ? i[2] : goalReps(i[0], String(i[2]), s.lvl)), heavy=tGoal()==='for' && r!==String(i[2]) && !/^8/.test(r), py=pyrOf(r); return Object.assign({ex:i[0], sets:+i[1]||1, reps:r, rest: heavy ? Math.max(+i[3]||0, 150) : (+i[3]||0)}, i[4]?{note:String(i[4])}:{}, py?{pyr:py}:{}, i.pain?{pain:i.pain}:{}, s.kg&&+s.kg[i[0]]>0?{kg0:+s.kg[i[0]]}:{}); }), i:0, set:1, restEnd:0, start:Date.now(), sets:[]};
     if(!run.plan.some(isWarm)) run.warm='ask';
     saveRun();
   }
@@ -3928,7 +3930,7 @@ function defaults(p, setNo){
   if(a && !a.first && a.kg!=null) return {kg:a.kg, reps: a.goal ? (a.goal[setNo-1] ?? a.goal[a.goal.length-1]) : a.reps};
   const h = histFor(p.ex); const last = h[h.length-1];
   if(last){ const s = last.sets[setNo-1] || last.sets[last.sets.length-1]; return {kg:s.kg, reps:s.reps}; }
-  return {kg:'', reps:parseInt(p.reps,10)||''};
+  return {kg:p.kg0||'', reps:parseInt(p.reps,10)||''};
 }
 /* serie dell'esercizio: fatte (kg × ripetizioni) e da fare */
 function setsOfPi(pi){ const q=run.plan[pi]; return run.sets.filter(s=>s.pi!=null ? s.pi===pi : q && s.ex===q.ex); }
@@ -4110,6 +4112,7 @@ function finish(){
     <p class="next">Salvata nel diario. Bevi un po' d'acqua.</p>
     ${coolHTML(mk)}
     <div class="links"><a class="btn ghost" href="#diario">Vai al diario</a><a class="btn ghost" href="#sessioni">Altre sessioni</a></div></section>`;
+  window.scrollTo(0,0);
 }
 
 /* ---------------- AUDIO: suoni, voce, musica ---------------- */
@@ -4135,7 +4138,7 @@ function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); itVoice = vs.fi
 if(canSpeak){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged', pickVoice); }catch(e){} }
 function say(text, force){
   if(!canSpeak || !(AU.voice || force) || !String(text||'').trim()) return;
-  mic.said = String(text); mic.saidAt = Date.now();
+  mic.said = mic.saidRaw = String(text); mic.saidAt = Date.now();
   try{ speechSynthesis.cancel(); duck(true); micMute(String(text));
     const parts = String(text).split(/(?<=[.;!?])\s+/).filter(Boolean), tok = mic.muteTok;
     parts.forEach((t,k)=>{ const u=new SpeechSynthesisUtterance(t); u.lang='it-IT'; if(itVoice) u.voice=itVoice; u.rate=1.02; u.volume = AU.vvol!=null ? AU.vvol : 1;
@@ -4541,7 +4544,7 @@ function micStart(){
     r.onresult = e=>{ for(let k=Math.max(e.resultIndex, seen);k<e.results.length;k++){ const res=e.results[k]; if(!res.isFinal) continue; seen = k+1;
       const alts=[]; for(let j=0;j<res.length;j++) alts.push(res[j].transcript); if(mic.ptt){ try{ r.stop(); }catch(e){} } onHeard(alts); } };
     r.onerror = e=>{ mic.err = e.error;
-      if(e.error==='not-allowed' || e.error==='service-not-allowed'){ AU.mic=false; saveAU(); mic.msg='Il microfono è bloccato. Tocca il lucchetto vicino all\'indirizzo (o Impostazioni sito di Chrome) e consenti il microfono.'; }
+      if(e.error==='not-allowed' || e.error==='service-not-allowed'){ AU.mic=false; saveAU(); mic.msg= IOS ? 'Il microfono è bloccato. Su iPhone: Impostazioni → Safari → Microfono → Consenti, poi ricarica la pagina.' : 'Il microfono è bloccato. Tocca il lucchetto vicino all\'indirizzo (o Impostazioni sito di Chrome) e consenti il microfono.'; }
       else if(e.error==='network') mic.msg='I comandi a voce hanno bisogno di internet. Appena torna la linea riparto da solo.';
       else if(e.error==='audio-capture') mic.msg='Non trovo il microfono del telefono.';
       paintMic(); };
@@ -5003,14 +5006,27 @@ const PAINDX = [
 /* frasi urgenti: prima di tutto il resto → pagina del medico o del 112 */
 const PAINURG = [[/pettoral.*(strapp|rott)|(strapp|rott).*pettoral/,'pett'],[/erni.*(inguin|ombelic|iatal|addom)|pallina.*inguin|gonfi.*inguin/,'ernia'],
  [/pipi|urin|feci|cacca|sedere addormentat|non sento .*(sedere|genital)|(entrambe|tutte e due) le gambe/,'cauda'],
- [/\bpetto\b|torac|cuore|stern|costol|mascell|braccio sinistr|fiato|palpitaz|sven|giramen|vertigin/,'petto'],[/mal di testa|male (alla |la )?testa|dolore (alla )?testa|emicran|cefale/,'testa'],[/pancia|stomac|testicol|\baddome\b/,'pancia']];
+ [/\bpetto\b|torac|cuore|stern|costol|mascell|braccio sinistr|fiato|palpitaz|sven|giramen|vertigin/,'petto'],[/mal di testa|male (alla |la )?testa|dolore (alla )?testa|emicran|cefale/,'testa'],[/pancia|stomac|testicol|\baddome\b/,'pancia'],
+ [/(torn|tear|rupture).*(pec|chest muscle)|(pec|pectoral).*(torn|tear|rupture)/,'pett'],[/(inguinal|umbilical|hiatal|abdominal) hernia|bulge.*groin|groin.*bulge/,'ernia'],
+ [/bladder|bowel|pee|urinat|saddle|both legs/,'cauda'],[/chest|heart|\bribs?\b|sternum|\bjaw\b|left arm|breath|palpitat|faint|dizz/,'petto'],[/headache|migraine|head hurts|head pain/,'testa'],[/stomach|belly|abdom|testic/,'pancia']];
 /* parole scritte a mano → zona e tipo (+ segnali d'allarme già segnati) */
 const PAINKW = [[/sciatic|scende.*gamb|nervo sciatic/,'lombare','sci'],[/erni.*(cervic|collo)|cervicobrach|formicol.*bracc/,'collo','arm'],[/erni.*(disc|lomb|\b[ls][1-5]\b)|protrusion|disco|\bl[345]\b/,'lombare','sci'],[/(strapp|contrattur|stiram).*schien|schien.*(strapp|contrattur|stiram)/,'lombare','gen'],[/lombalg|lombar|schiena bassa|mal di schiena|reni\b/,'lombare','gen'],
  [/spondil|stenos|inarc/,'lombare','ext'],[/cervic|collo/,'collo','gen'],[/dorsal|scapol|schiena alta/,'schiena-alta','gen'],[/rotul.*(tendin|saltat)|tendin.*rotul|saltatore/,'ginocchio','tend'],[/rotul|condropat|scale/,'ginocchio','front'],[/cuffia|impingement|conflitto.*spall|sovraspin|sopra la testa/,'spalla','up'],[/lussa.*spall|spall.*lussa|instabil.*spall|bicipite.*spall/,'spalla','front'],[/spall/,'spalla','gen'],[/pettoral/,'spalla','front'],
  [/epicondil|tennista/,'gomito','out'],[/epitrocl|golfista/,'gomito','in'],[/tricipit/,'gomito','back'],[/gomit/,'gomito','gen'],[/tunnel|carpal/,'polso','ext'],[/quervain|pollice/,'polso','grip'],[/pols|\bman[oi]\b|dita\b/,'polso','gen'],
  [/pubalg|inguin|pube/,'inguine','pub'],[/adduttor|interno coscia/,'inguine','str'],[/femoral|dietro.*coscia|bicipite femor/,'coscia','hams'],[/quadricip|davanti.*coscia/,'coscia','quad'],[/achille|tallone|fascit|plantar/,'caviglia','ach'],[/polpacc/,'coscia','calf'],[/femoro.?acet/,'anca','front'],[/trocant|borsit.*anca|fianco/,'anca','side'],[/\banc(a|he)\b/,'anca','gen'],
- [/legament.*cavigl|cavigl.*legament|distors|storta|cavigl/,'caviglia','sprain'],[/menisc|crociat|legament|si blocca/,'ginocchio','twist'],[/bandellett|ileotib/,'ginocchio','run'],[/ginocch/,'ginocchio','gen'],[/piede/,'caviglia','gen']];
-const PAINKWFL = [[/crac|crack|schiocc|rott|frattur|lussa|colpo|caduto|caduta|incidente/,'trauma'],[/formicol|addormentat|intorpid/,'num'],[/gonfi.*polpacc|polpacc.*gonfi/,'dvt'],[/achille.*(rott|colpo|schiocc)|(rott|colpo|schiocc).*achille/,'pop']];
+ [/legament.*cavigl|cavigl.*legament|distors|storta|cavigl/,'caviglia','sprain'],[/menisc|crociat|legament|si blocca/,'ginocchio','twist'],[/bandellett|ileotib/,'ginocchio','run'],[/ginocch/,'ginocchio','gen'],[/piede/,'caviglia','gen'],
+ // in inglese (per chi usa l'app in English)
+ [/sciatica|down (my |the )?leg/,'lombare','sci'],[/(herniat|slipped|bulging).*(neck|cervical)|(neck|cervical).*(herniat|disc)|tingl.*arm/,'collo','arm'],[/herniat|slipped disc|bulging disc/,'lombare','sci'],
+ [/hamstring|back of (my |the )?thigh/,'coscia','hams'],[/quad|front of (my |the )?thigh/,'coscia','quad'],[/upper back|shoulder blade/,'schiena-alta','gen'],
+ [/lower back|low back|lumbar|backache|back pain|my back|back hurts|pulled back/,'lombare','gen'],[/neck/,'collo','gen'],
+ [/patellar tend|jumper/,'ginocchio','tend'],[/kneecap|patell|runner s knee|stairs|steps/,'ginocchio','front'],[/it band|iliotibial/,'ginocchio','run'],[/menisc|\bacl\b|ligament|knee locks/,'ginocchio','twist'],[/knee/,'ginocchio','gen'],
+ [/rotator cuff|impingement|overhead/,'spalla','up'],[/dislocat.*shoulder|shoulder.*(dislocat|unstable)/,'spalla','front'],[/shoulder/,'spalla','gen'],
+ [/tennis elbow|lateral epicond/,'gomito','out'],[/golfer|medial epicond/,'gomito','in'],[/elbow/,'gomito','gen'],
+ [/carpal/,'polso','ext'],[/thumb/,'polso','grip'],[/wrist|hand|finger/,'polso','gen'],
+ [/groin|pubic/,'inguine','pub'],[/adductor|inner thigh/,'inguine','str'],[/achilles|heel|plantar/,'caviglia','ach'],[/calf|shin/,'coscia','calf'],
+ [/\bhips?\b/,'anca','gen'],[/sprain|ankle/,'caviglia','sprain'],[/\bfoot\b|\bfeet\b/,'caviglia','gen']];
+const PAINKWFL = [[/crac|crack|schiocc|rott|frattur|lussa|colpo|caduto|caduta|incidente/,'trauma'],[/formicol|addormentat|intorpid/,'num'],[/gonfi.*polpacc|polpacc.*gonfi/,'dvt'],[/achille.*(rott|colpo|schiocc)|(rott|colpo|schiocc).*achille/,'pop'],
+ [/crack|snap|broke|fractur|fell|fall|accident/,'trauma'],[/numb|tingl|pins and needles/,'num'],[/swollen calf|calf.*swollen/,'dvt']];
 /* punti dell'omino: [zona, x, y] nel disegno omino-dolori.webp (2048×1640, a sinistra davanti, a destra dietro) */
 const PAINPT = [['testa',572,115],['testa',1479,110],['collo',572,284],['spalla',387,390],['spalla',763,390],['petto',572,475],['gomito',339,650],['gomito',816,650],['polso',270,904],['polso',885,904],['pancia',572,634],['anca',440,766],['anca',705,766],['inguine',572,814],['coscia',472,984],['coscia',668,984],['ginocchio',466,1174],['ginocchio',662,1174],['caviglia',445,1519],['caviglia',689,1519],['collo',1479,258],['spalla',1288,416],['spalla',1675,416],['schiena-alta',1479,464],['lombare',1479,708],['gomito',1235,671],['gomito',1722,671],['anca',1404,851],['anca',1553,851],['coscia',1389,1047],['coscia',1569,1047],['ginocchio',1378,1201],['ginocchio',1579,1201],['coscia',1367,1344],['coscia',1590,1344],['caviglia',1348,1519],['caviglia',1606,1519]];
 /* petto, pancia e testa (e le frasi urgenti): niente consigli, solo il medico */
@@ -5095,9 +5111,9 @@ const PAINALT = {
   PA(['tapis-roulant','stepper'],['cyclette','ellittica']), {'jumping-jack':['marcia-sul-posto'],'mountain-climber':['plank','dead-bug']}),
  caviglia:Object.assign(PA(['tapis-roulant','stepper'],['cyclette','vogatore']), {'jumping-jack':['marcia-sul-posto'],'squat-bulgaro':['squat-libero','wall-sit'],'affondi':['leg-press','wall-sit'],'polpacci-gradino':['polpacci']})
 };
-function painAlt(id, used, z){
+function painAlt(id, used, z, home){
   const x=EXMAP[id]; if(!x) return null;
-  const ok = y => y && y.id!==id && !used.has(y.id) && !((painRisk(y.id)||{}).r>=2) && ((x.g==='cardio')===(y.g==='cardio')) && !(x.e==='corpo' && y.e!=='corpo') && !(y.lv==='Avanzato' && x.lv!=='Avanzato');
+  const ok = y => y && y.id!==id && !used.has(y.id) && !(home && y.e!=='corpo') && !((painRisk(y.id)||{}).r>=2) && ((x.g==='cardio')===(y.g==='cardio')) && !(x.e==='corpo' && y.e!=='corpo') && !(y.lv==='Avanzato' && x.lv!=='Avanzato');
   const pref = ((PAINALT[z]||{})[id]||[]).map(k=>EXMAP[k]).find(ok); if(pref) return pref.id;
   const m=(typeof MUW!=='undefined'&&MUW[id])||[[],[]], vars=variantsOf(id);
   let best=null, bs=-1;
@@ -5115,7 +5131,7 @@ function painSess(s){
   if(!s || !painOn() || !s.items || s.items.some(i=>!EXMAP[i[0]])) return s;
   const used=new Set(s.items.map(i=>i[0])), sw=[], items=[];
   s.items.forEach((i,k)=>{ const r=painRisk(i[0]); if(!r) return items.push(i);
-    if(r.r===2){ const a=painAlt(i[0], used, r.z), d=PAIN.dec[i[0]];
+    if(r.r===2){ const a=painAlt(i[0], used, r.z, !!s.cl), d=PAIN.dec[i[0]];
       sw.push({k, from:i[0], to:a, z:r.z, d});
       if(d==='drop') return;
       if(d==='swap' && a){ used.add(a); const ox=EXMAP[i[0]], ax=EXMAP[a], reps = isTime(ox)!==isTime(ax) ? ax.dose[1] : i[2];
@@ -5170,7 +5186,8 @@ function painSwapList(){
   const all = SESS.concat(S.routines), seen = new Map();
   all.forEach(s=>{ const a=painSess(s); (a.painSw||[]).forEach(w=>{ if(!seen.has(w.from)) seen.set(w.from, w); }); });
   Object.keys(PAIN.dec).forEach(id=>{ if(PAIN.dec[id]==='keep' && !seen.has(id) && EXMAP[id]){ const r=painRisk(id,true); if(r && r.r===2) seen.set(id,{from:id, to:painAlt(id,new Set(),r.z), z:r.z, d:'keep'}); } });
-  return [...seen.values()];
+  const pos=new Map(); all.forEach(s=>(s.items||[]).forEach(i=>{ if(!pos.has(i[0])) pos.set(i[0],pos.size); }));
+  return [...seen.values()].sort((a,b)=>(pos.has(a.from)?pos.get(a.from):1e9)-(pos.has(b.from)?pos.get(b.from):1e9));
 }
 function viewPain(){
   view='pain'; brand();
@@ -5264,6 +5281,7 @@ function viewPain(){
   const sv=$('pSave'); if(sv) sv.onclick=()=>{ const o={z:f.z, t:f.t, lv:f.lv||2, flags:f.flags||[], at:Date.now()}; if(f.dx) o.dx=f.dx; if(f.txt) o.txt=f.txt;
     if(f.edit!=null && PAIN.list[f.edit]) PAIN.list[f.edit]=o; else PAIN.list.push(o);
     painSave(); painNew=null;
+    if(run && (o.lv>=3 || o.flags.length)){ painRunApply(); try{ appToast('Dolore forte: meglio fermarti per oggi. Leggi qui sotto cosa fare.'); }catch(e){} rd(); window.scrollTo(0,0); return; }
     if(run){ const n=painRunApply(); try{ appToast(n?(n===1?'1 esercizio che resta è sconsigliato: lo vedi con 🩹':n+' esercizi che restano sono sconsigliati: li vedi con 🩹'):'Gli esercizi che restano vanno bene 🩹'); }catch(e){} location.hash='allena-'+run.id; return; }
     rd(); window.scrollTo(0,0); };
 }
@@ -5279,7 +5297,7 @@ function painRunApply(){
     if(!r){ if(q.pain && !q.pain.from) delete q.pain; continue; }
     if(r.r===2){
       if(d==='drop' && run.plan.length>1){ run.plan.splice(k,1); if(k===run.i){ run.set=1; if(run.i>=run.plan.length) run.i=run.plan.length-1; } continue; }
-      const a = q.pain&&q.pain.from ? q.ex : painAlt(orig, used, r.z);
+      const a = q.pain&&q.pain.from ? q.ex : painAlt(orig, used, r.z, !!(getSess(run.id)||{}).cl);
       if(d==='swap' && a){ if(q.ex!==a){ used.add(a); q.ex=a; if(isTime(EXMAP[orig])!==isTime(EXMAP[a])) q.reps=EXMAP[a].dose[1]; delete q.pyr; } q.pain={from:orig, z:r.z}; continue; }
       q.pain={sug:2, alt:a, z:r.z}; n++; }
     else q.pain={care:1, z:r.z}; }
@@ -5638,7 +5656,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 function onFix(pos){
   if(!corsa || corsa.paused) return;
   const c=pos.coords, p=[+c.latitude.toFixed(6), +c.longitude.toFixed(6)];
-  corsa.acc_m = Math.round(c.accuracy); corsaMsg='';
+  corsa.acc_m = Math.round(c.accuracy); corsaMsg=''; gpsDenied=false;
   if(c.accuracy > 35 || corsa.cd){ corsaPaint(); return; }
   corsa.win=(corsa.win||[]).filter(x=>x.t<pos.timestamp&&pos.timestamp-x.t<=10000).concat([{p,t:pos.timestamp,a:c.accuracy,v:(c.speed!=null&&c.speed>=0)?c.speed:null}]);
   corsa.spd=liveSpeed(corsa.win); if(corsa.spd>(corsa.vmax||0) && corsa.spd<25) corsa.vmax=corsa.spd;
@@ -5656,7 +5674,9 @@ function onFix(pos){
   motDist();
   corsaSave(); corsaPaint();
 }
-function onGpsErr(e){ corsaMsg = e && e.code===1 ? 'Il telefono non dà il permesso alla posizione. Attivalo per questo sito nelle impostazioni di Chrome (Impostazioni sito → Posizione).' : 'Sto cercando il segnale GPS… meglio all\'aperto, lontano da palazzi alti.'; corsaPaint(); }
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+let gpsDenied = false;
+function onGpsErr(e){ gpsDenied = !!(e && e.code===1); corsaMsg = e && e.code===1 ? (IOS ? 'Il telefono non dà il permesso alla posizione. Su iPhone: Impostazioni → Privacy → Localizzazione → Safari → "Mentre usi l\'app", poi ricarica la pagina.' : 'Il telefono non dà il permesso alla posizione. Attivalo per questo sito nelle impostazioni di Chrome (Impostazioni sito → Posizione).') : 'Sto cercando il segnale GPS… meglio all\'aperto, lontano da palazzi alti.'; corsaPaint(); }
 function gpsOn(){ if(gpsWatch!=null || (corsa&&corsa.plan&&corsa.plan.tm) || !('geolocation' in navigator)) return; gpsWatch = navigator.geolocation.watchPosition(onFix, onGpsErr, {enableHighAccuracy:true, maximumAge:1000, timeout:20000}); }
 function gpsOff(){ if(gpsWatch!=null){ try{ navigator.geolocation.clearWatch(gpsWatch); }catch(e){} gpsWatch=null; } }
 // partenza: 15 secondi di conto alla rovescia (il coach parla in questo tempo), poi il via
@@ -5701,7 +5721,7 @@ function corsaPaint(){
   set('cV', live.toLocaleString('it-IT',{minimumFractionDigits:1,maximumFractionDigits:1})); set('cVavg', sec>5? (m/sec*3.6).toLocaleString('it-IT',{maximumFractionDigits:1}) : '0'); set('cVmax', ((corsa&&corsa.vmax)||0).toLocaleString('it-IT',{maximumFractionDigits:1}));
   const g=document.getElementById('cGauge'); if(g) g.innerHTML=gaugeSVG(live);
   const cl=document.getElementById('cLaps'), L=corsa?(corsa.laps||[]):[]; if(cl){ cl.hidden=!L.length; cl.innerHTML=`<b>Tempi per chilometro</b>${lapRows(L, corsa&&corsa.kms)}`; }
-  set('cGps', !corsa ? '' : corsa.plan&&corsa.plan.tm ? 'Tapis roulant: il tempo lo conta l\'app, i km scrivili nel riquadro in alto.' : corsa.paused ? 'In pausa' : corsa.acc_m ? (corsa.acc_m<=35?`GPS ok (±${corsa.acc_m} m)`:`GPS debole (±${corsa.acc_m} m)`) : 'Cerco il GPS…');
+  set('cGps', !corsa ? '' : corsa.plan&&corsa.plan.tm ? 'Tapis roulant: il tempo lo conta l\'app, i km scrivili nel riquadro in alto.' : corsa.paused ? 'In pausa' : corsa.acc_m ? (corsa.acc_m<=35?`GPS ok (±${corsa.acc_m} m)`:`GPS debole (±${corsa.acc_m} m)`) : gpsDenied && !corsa.acc_m ? '⚠️ Manca il permesso alla posizione: leggi sotto' : 'Cerco il GPS…');
   set('cMsg', corsaMsg); rpPaint();
   const mp=document.getElementById('cMap'); if(mp && !cmapReady) mp.innerHTML = pathSVG(corsa?corsa.pts:[],340,230,corsa?corsa.kms:[]);
   updMap();
@@ -6169,10 +6189,11 @@ function rpPaint(){ const p=corsa&&corsa.plan, el=document.getElementById('rpG')
     set('rpZ', (T.z ? 'Zona: '+rpZoneTxt(T.z) : sg[2] ? 'Il tuo ritmo migliore, regolare: mancano questi km' : '20 secondi veloce e sciolto') + (p.tm && tmSpeed(sg[0],p.vf) ? ' · Tapis: '+tmSpeed(sg[0],p.vf)+' km/h, pendenza 1%' : ''));
     const ok=document.getElementById('rpOk'); if(ok) ok.hidden = !(p.tm && sg[2]);
     const rest = p.segs.slice(q.i+1).reduce((x,y)=>x+segSec(y),0) + (sg[2] ? q.mLeft*0.36 : q.left);
-    set('rpX', p.segs.length===1 ? `mancano ${sg[2]?'circa ':''}${fmtDur(Math.max(0,rest))}` : `Parte ${q.i+1} di ${p.segs.length}`+(nx?` · poi ${RSEG[nx[0]].n.toLowerCase()} ${nx[2]?kmSay(nx[2])+' km':fmtDur(nx[1])}`:' · ultima parte')+` · mancano ${sg[2]||p.segs.slice(q.i+1).some(x=>x[2])?'circa ':''}${fmtDur(Math.max(0,rest))}`); }
+    set('rpX', ISEN ? (p.segs.length===1 ? `${sg[2]?'about ':''}${fmtDur(Math.max(0,rest))} to go` : `Part ${q.i+1} of ${p.segs.length}`+(nx?` · then ${String(I18N.t(RSEG[nx[0]].n)).toLowerCase()} ${nx[2]?kmSay(nx[2])+' km':fmtDur(nx[1])}`:' · last part')+` · ${sg[2]||p.segs.slice(q.i+1).some(x=>x[2])?'about ':''}${fmtDur(Math.max(0,rest))} to go`)
+      : p.segs.length===1 ? `mancano ${sg[2]?'circa ':''}${fmtDur(Math.max(0,rest))}` : `Parte ${q.i+1} di ${p.segs.length}`+(nx?` · poi ${RSEG[nx[0]].n.toLowerCase()} ${nx[2]?kmSay(nx[2])+' km':fmtDur(nx[1])}`:' · ultima parte')+` · mancano ${sg[2]||p.segs.slice(q.i+1).some(x=>x[2])?'circa ':''}${fmtDur(Math.max(0,rest))}`); }
   const before = p.segs.slice(0,q.end?p.segs.length:q.i).reduce((x,y)=>x+segSec(y),0) + (q.end?0:segSec(p.segs[q.i])*q.fr);
   const c=document.getElementById('rpC'); if(c) c.style.left=Math.min(100,before/tot*100)+'%';
-  set('rpS', mic.said && Date.now()-(mic.saidAt||0)<20000 && !/^Si parte tra/.test(mic.said) ? '🔊 '+mic.said : '');
+  set('rpS', mic.said && Date.now()-(mic.saidAt||0)<20000 && !/^(Si parte tra|Starting in)/.test(mic.said) ? '🔊 '+mic.said : '');
 }
 function rpPlansHTML(){
   const lv=rplan.lv, P=RUNPLANS[lv], nx=rpNext(lv), ns = nx && rpGet(lv,nx[0],nx[1]);
@@ -6225,7 +6246,7 @@ function rpSheet(k){ const P=RUNPLANS[k]; if(!P) return;
   v.querySelector('.rpback').onclick=()=>rpPageClose(false);
   const pk=v.querySelector('#rpPick'); if(pk) pk.onclick=()=>{ rplan.lv=k; rpSave(); re(); };
   const r2=v.querySelector('#rpReset2'); if(r2) r2.onclick=()=>{ Object.keys(rplan.done).forEach(x=>{ if(x.startsWith(k+'|')) delete rplan.done[x]; }); rpSave(); re(); };
-  v.querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{ const [w,d]=b.dataset.sgo.split('|').map(Number); rplan.lv=k; rpSave(); v.remove(); document.body.classList.remove('rpopen'); rpPg=null; if(history.state&&history.state.rpPage) history.back(); rpStart(k,w,d); });
+  v.querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{ const [w,d]=b.dataset.sgo.split('|').map(Number); rplan.lv=k; rpSave(); v.remove(); document.body.classList.remove('rpopen'); rpPg=null; if(history.state&&history.state.rpPage){ addEventListener('popstate',()=>setTimeout(()=>window.scrollTo(0,0),0),{once:true}); history.back(); } rpStart(k,w,d); setTimeout(()=>window.scrollTo(0,0),350); });
   v.querySelectorAll('[data-sok]').forEach(b=>b.onclick=()=>{ const x=b.dataset.sok; if(rplan.done[x]) delete rplan.done[x]; else rplan.done[x]=Date.now(); rpSave(); re(); });
   v.querySelectorAll('[data-rptm]').forEach(b=>b.onclick=()=>{ rplan.tm = b.dataset.rptm==='1'; rpSave(); re(); });
   const mb=v.querySelector('#rpMot'); if(mb) mb.onclick=()=>{ rplan.mot=!motOn(); rpSave(); re(); };
@@ -6273,7 +6294,7 @@ function viewDiary(){
   view='diary'; brand(); setTab('progressi');
   const log = S.workouts;
   const now = new Date(); const dow = (now.getDay()+6)%7; const monday = new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow).getTime();
-  const days = ['L','M','M','G','V','S','D'].map((l,k)=>{
+  const days = (ISEN?['M','T','W','T','F','S','S']:['L','M','M','G','V','S','D']).map((l,k)=>{
     const d0 = new Date(monday); d0.setDate(d0.getDate()+k); const t0=d0.getTime(); const d1=new Date(t0); d1.setDate(d1.getDate()+1);
     return {l, on: log.some(e=>e.at>=t0&&e.at<d1.getTime()), today:k===dow};
   });
@@ -6417,7 +6438,7 @@ function viewBody(){
       <p class="note" id="pMsg">L'altezza serve per calcolare l'IMC (indice di massa corporea) e la massa grassa. Il sesso serve per la formula della massa grassa.</p>
     </details>
     ${painHTML()}
-    ${goal && lw ? `<p class="lead">Obiettivo ${kgf(goal)} kg: ${Math.abs(lw.weight-goal)<0.05?'<b>raggiunto!</b>':`mancano <b>${kgf(Math.abs(lw.weight-goal))} kg</b>`}.</p>` : ''}
+    ${goal && lw ? (ISEN ? `<p class="lead">Target ${kgf(goal)} kg: ${Math.abs(lw.weight-goal)<0.05?'<b>reached!</b>':`<b>${kgf(Math.abs(lw.weight-goal))} kg</b> to go`}.</p>` : `<p class="lead">Obiettivo ${kgf(goal)} kg: ${Math.abs(lw.weight-goal)<0.05?'<b>raggiunto!</b>':`mancano <b>${kgf(Math.abs(lw.weight-goal))} kg</b>`}.</p>`) : ''}
     <section class="card"><h2>Nuova misurazione</h2>
       <form id="bForm" class="mgrid">
         <label class="wide">Data<input id="bDate" type="date" value="${isoDay(Date.now())}"></label>
@@ -6535,9 +6556,9 @@ async function bpPaint(){
     ${list.length>=2 ? `<div class="eyebrow" style="margin-top:14px">Confronto</div>
       <div class="bpcmp">
         <figure><label class="note">Prima<select id="bpSelA">${opt(bpA)}</select></label>${A?`<button type="button" data-bpv="${A.id}"><img src="${bpURL(A.blob)}" alt="Foto prima"></button><figcaption>${cap(A)}</figcaption>`:''}</figure>
-        <figure><label class="note">Ora<select id="bpSelB">${opt(bpB)}</select></label>${B?`<button type="button" data-bpv="${B.id}"><img src="${bpURL(B.blob)}" alt="Foto ora"></button><figcaption>${cap(B)}</figcaption>`:''}</figure>
+        <figure><label class="note">${ISEN?'Now':'Ora'}<select id="bpSelB">${opt(bpB)}</select></label>${B?`<button type="button" data-bpv="${B.id}"><img src="${bpURL(B.blob)}" alt="Foto ora"></button><figcaption>${cap(B)}</figcaption>`:''}</figure>
       </div>
-      ${sum?`<p class="lead" style="text-align:center">${sum}</p>`:''}` : list.length===1 ? '<p class="note" style="margin-top:12px">Quando aggiungi la seconda foto, qui compare il confronto <b>prima / ora</b> affiancato.</p>' : ''}
+      ${sum?`<p class="lead" style="text-align:center">${sum}</p>`:''}` : list.length===1 ? (ISEN?'<p class="note" style="margin-top:12px">When you add a second photo, the <b>before / now</b> side-by-side comparison appears here.</p>':'<p class="note" style="margin-top:12px">Quando aggiungi la seconda foto, qui compare il confronto <b>prima / ora</b> affiancato.</p>') : ''}
     ${list.length ? `<div class="eyebrow" style="margin-top:14px">Tutte le foto (${list.length})</div>
       <div class="photos bpall">${list.slice().reverse().map(p=>`<button type="button" data-bpv="${p.id}" aria-label="Apri foto del ${df.format(new Date(p.at))}"><img src="${bpURL(p.blob)}" alt=""><span>${df.format(new Date(p.at))}${p.kg?'<br>'+kgf(p.kg)+' kg':''}</span></button>`).join('')}</div>`
       : '<p class="note" style="margin-top:12px">Nessuna foto. È del tutto facoltativo: aggiungile solo se ti va, servono solo a te per vedere i progressi.</p>'}
@@ -6852,7 +6873,7 @@ document.addEventListener('click', async e=>{
 /* ---------------- NAVIGAZIONE ---------------- */
 let explaining=false;
 /* ---------------- IMPORTA SCHEDA (foto o testo) ---------------- */
-const ALIAS = [
+const ALIAS = [['romanian deadlift','stacco-rumeno'],['romanian deadlifts','stacco-rumeno'],['stiff leg deadlift','stacco-rumeno'],['dumbbell shoulder press','lento-manubri'],['dumbbell overhead press','lento-manubri'],['bicep curl','curl-manubri'],['bicep curls','curl-manubri'],['biceps curl','curl-manubri'],['biceps curls','curl-manubri'],['dumbbell curl','curl-manubri'],['dumbbell curls','curl-manubri'],['barbell curl','curl-bilanciere'],['hammer curl','curl-martello'],['hammer curls','curl-martello'],['dumbbell bench press','panca-manubri'],['incline bench press','panca-inclinata'],['incline dumbbell press','panca-inclinata-manubri'],['dumbbell row','rematore-manubrio'],['tricep pushdown','pushdown'],['triceps pushdown','pushdown'],['pull ups','trazioni'],['pullups','trazioni'],['push ups','piegamenti'],['pushups','piegamenti'],['squats','squat'],['back squat','squat'],['lunge','affondi'],['calf raise','polpacci'],['calf raises','polpacci'],['lateral raise','alzate-laterali'],['lateral raises','alzate-laterali'],['front raise','alzate-frontali'],['front raises','alzate-frontali'],['face pulls','face-pull'],['crunches','crunch'],['dips','dip-parallele'],['hip thrusts','hip-thrust'],['bulgarian split squat','squat-bulgaro'],['goblet squats','goblet-squat'],['skull crusher','french-press'],['skull crushers','french-press'],['chest fly','croci-manubri'],['dumbbell fly','croci-manubri'],['cable fly','croci-cavi'],['cable crossover','croci-cavi'],
  ['chest press','chest-press'],['distensioni macchina','chest-press'],['spinte macchina','chest-press'],
  ['panca piana manubri','panca-manubri'],['spinte manubri','panca-manubri'],['distensioni manubri','panca-manubri'],['panca manubri','panca-manubri'],
  ['panca inclinata manubri','panca-inclinata-manubri'],['panca inclinata bilanciere','panca-inclinata'],['panca inclinata','panca-inclinata'],['inclinata','panca-inclinata'],
@@ -7144,12 +7165,13 @@ function drawImportReview(){
   const nOk = imp.days.reduce((a,d)=>a+d.items.filter(i=>i.id).length,0), nAll = imp.days.reduce((a,d)=>a+d.items.length,0);
   $app.innerHTML = `<section class="view">
     <div><div class="eyebrow">Controlla la scheda</div><h1 style="font-size:32px;text-transform:uppercase">Ho trovato ${nAll} esercizi</h1></div>
-    <p class="lead">${nOk===nAll?'Li ho riconosciuti tutti.':`Ne ho riconosciuti ${nOk}. Quelli in giallo scegli tu a quale esercizio corrispondono, oppure lasciali su "salta".`} Controlla serie, ripetizioni e recupero, poi premi Salva. ${imp.days.length>1?`Verranno create ${imp.days.length} schede, una per giorno.`:''}</p>
+    <p class="lead">${ISEN ? (nOk===nAll?'I recognised them all.':`I recognised ${nOk}. For the ones in yellow, choose which exercise they match, or leave them on "skip".`)+' Check sets, reps and rest, then tap Save.'+(imp.days.length>1?` ${imp.days.length} workouts will be created, one per day.`:'')
+      : `${nOk===nAll?'Li ho riconosciuti tutti.':`Ne ho riconosciuti ${nOk}. Quelli in giallo scegli tu a quale esercizio corrispondono, oppure lasciali su "salta".`} Controlla serie, ripetizioni e recupero, poi premi Salva. ${imp.days.length>1?`Verranno create ${imp.days.length} schede, una per giorno.`:''}`}</p>
     ${imp.days.map((d,di)=>`<div class="card" style="padding:14px;display:grid;gap:10px">
       <div class="field"><label for="dn-${di}">Nome della scheda</label><input id="dn-${di}" type="text" maxlength="40" value="${esc(d.name)}" data-dn="${di}"></div>
       ${zonaSel('dz-'+di, d.zona||'', d.items.filter(i=>EXMAP[i.id]).map(i=>[i.id,i.sets]))}
       ${d.items.map((it,k)=>{ const x=EXMAP[it.id]; return `<div class="item" style="border-left-color:${x?GROUPS[x.g].color:'#e6b800'};${x?'':'background:rgba(230,184,0,.12)'}">
-        <div class="item-top"><div class="muted" style="font-size:13px;flex:1">Scritto: «${esc(it.original)}»${it.kg?` · ${it.kg} kg`:''}</div><button class="icon" type="button" data-irm="${di}.${k}" aria-label="Togli">✕</button></div>
+        <div class="item-top"><div class="muted" style="font-size:13px;flex:1">${ISEN?'Written':'Scritto'}: «${esc(it.original)}»${it.kg?` · ${it.kg} kg`:''}</div><button class="icon" type="button" data-irm="${di}.${k}" aria-label="Togli">✕</button></div>
         ${it.nodose?'<div class="muted" style="font-size:13px;color:#b38f00">⚠️ Qui non ho trovato serie e ripetizioni (forse era cancellato): controlla o togli.</div>':''}
         <select data-ex="${di}.${k}" aria-label="Esercizio" style="width:100%;font-size:16px;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);margin:6px 0">${exOpts(it.id)}</select>
         <div class="dosein">
@@ -7175,7 +7197,7 @@ function drawImportReview(){
   document.getElementById('impBack').onclick=()=>{ imp=null; viewImport(); };
   document.getElementById('impSave').onclick=()=>{
     const out = imp.days.map((d,di)=>({id:'my'+Date.now().toString(36)+di, name:(d.name||'Scheda').trim().slice(0,40),
-      items:d.items.filter(i=>EXMAP[i.id]).map(i=>{ const a=[i.id, i.sets, normReps(i.reps)||'10', i.rest], n=String(i.note||'').trim(); if(n) a.push(n.slice(0,80)); return a; }), fedele:true, ...(d.zona?{zona:d.zona}:{})})).filter(r=>r.items.length);
+      items:d.items.filter(i=>EXMAP[i.id]).map(i=>{ const a=[i.id, i.sets, normReps(i.reps)||'10', i.rest], n=String(i.note||'').trim(); if(n) a.push(n.slice(0,80)); return a; }), fedele:true, ...(d.zona?{zona:d.zona}:{}), ...(d.items.some(i=>EXMAP[i.id]&&+i.kg>0)?{kg:Object.fromEntries(d.items.filter(i=>EXMAP[i.id]&&+i.kg>0).map(i=>[i.id,+i.kg]))}:{})})).filter(r=>r.items.length);
     if(!out.length){ const e=document.getElementById('impErr'); e.textContent='Scegli almeno un esercizio prima di salvare.'; e.hidden=false; return; }
     S.routines.push(...out); saveRoutines(); imp=null; location.hash='sessioni';
   };

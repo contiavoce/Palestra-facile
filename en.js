@@ -1,5 +1,13 @@
 /* Dizionario italiano → inglese per Palestra Facile. Per tradurre un testo nuovo aggiungi una riga "testo italiano": "English". {*} = parte che cambia (numeri, nomi). */
 window.PF_EN={
+"🩹 Scheda adattata al tuo dolore con le tue scelte.": "🩹 Workout adapted to your pain with your choices.",
+"Dolore forte: meglio fermarti per oggi. Leggi qui sotto cosa fare.": "Strong pain: better to stop for today. Read below what to do.",
+"Il telefono non dà il permesso alla posizione. Su iPhone: Impostazioni → Privacy → Localizzazione → Safari → \"Mentre usi l'app\", poi ricarica la pagina.": "Your phone isn't allowing location. On iPhone: Settings → Privacy → Location Services → Safari → \"While Using the App\", then reload the page.",
+"⚠️ Manca il permesso alla posizione: leggi sotto": "⚠️ Location permission missing: see below",
+"Il microfono è bloccato. Su iPhone: Impostazioni → Safari → Microfono → Consenti, poi ricarica la pagina.": "The microphone is blocked. On iPhone: Settings → Safari → Microphone → Allow, then reload the page.",
+"Quando aggiungi un integratore, qui vedi a che ora prenderlo nei giorni di allenamento e di riposo.": "When you add a supplement, here you'll see what time to take it on training and rest days.",
+"{*} minuti riscaldamento": "{*} minutes of warm-up",
+"{*} minuti riscaldamento.": "{*} minutes of warm-up.",
 "Solo dopo il via del medico:": "Only after your doctor's OK:",
 "Piegarti in avanti con un peso pesante in mano (stacchi, rematore col bilanciere) finché fa male": "Bending forward with a heavy weight in your hands (deadlifts, barbell rows) while it hurts",
 "Crunch e sollevamento delle gambe, se ti aumentano il dolore": "Crunches and leg raises, if they make the pain worse",
