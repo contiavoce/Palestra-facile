@@ -165,5 +165,75 @@ service cloud.firestore {
         && request.resource.data.by == me() && request.resource.data.t == request.time
         && request.resource.data.x is string && request.resource.data.x.size() <= 400;
     }
+
+    // ===== Licenza: prova gratis 30 giorni + codice del libro (1 persona, 1 telefono) =====
+    function isAdmin() {
+      return signed() && exists(/databases/$(database)/documents/config/admin)
+        && get(/databases/$(database)/documents/config/admin).data.uid == me();
+    }
+    function codeOk(h) {
+      return exists(/databases/$(database)/documents/codici/$(h))
+        && get(/databases/$(database)/documents/codici/$(h)).data.stato == 'ok';
+    }
+    function utente() { return get(/databases/$(database)/documents/utenti/$(me())).data; }
+    function inProva() {
+      return signed() && exists(/databases/$(database)/documents/utenti/$(me()))
+        && request.time < utente().prova + duration.value(30, 'd');
+    }
+    function conCodice() {
+      return signed() && exists(/databases/$(database)/documents/utenti/$(me()))
+        && 'h' in utente() && codeOk(utente().h)
+        && get(/databases/$(database)/documents/attivazioni/$(utente().h)).data.uid == me();
+    }
+    // chi gestisce l'app: il primo che lo chiede con un account Google (lo fa Ale una volta sola)
+    match /config/admin {
+      allow get: if signed();
+      allow create: if signed() && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && keysOnly(['uid']) && request.resource.data.uid == me();
+    }
+    // chiave che apre l'app cifrata: solo prova attiva o codice valido
+    match /config/chiave {
+      allow get: if isAdmin() || inProva() || conCodice();
+      allow write: if isAdmin();
+    }
+    // codici del libro: salvati solo come impronta (mai il codice vero). Li vede e li crea solo l'amministratore.
+    match /codici/{h} {
+      allow read, write: if isAdmin();
+    }
+    // un telefono = una sola prova gratis
+    match /dispositivi/{d} {
+      allow get: if signed();
+      allow create: if signed() && keysOnly(['uid', 't']) && request.resource.data.uid == me()
+        && request.resource.data.t == request.time && d.size() >= 16 && d.size() <= 64;
+      allow read, write: if isAdmin();
+    }
+    match /utenti/{uid} {
+      allow get: if signed() && (me() == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signed() && me() == uid && keysOnly(['prova', 'dev'])
+        && request.resource.data.dev is string && request.resource.data.dev.size() <= 64
+        && ((request.resource.data.prova == request.time
+             && getAfter(/databases/$(database)/documents/dispositivi/$(request.resource.data.dev)).data.uid == uid)
+            || request.resource.data.prova == timestamp.value(0));
+      allow update: if signed() && me() == uid && changed().hasOnly(['h'])
+        && codeOk(request.resource.data.h)
+        && getAfter(/databases/$(database)/documents/attivazioni/$(request.resource.data.h)).data.uid == uid;
+      allow update, delete: if isAdmin();
+    }
+    // codice attivato: a quale persona e su quale telefono
+    match /attivazioni/{h} {
+      allow get: if signed() && (codeOk(h) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signed() && codeOk(h) && keysOnly(['uid', 'dev', 't', 'n'])
+        && request.resource.data.uid == me() && request.resource.data.dev is string
+        && request.resource.data.t == request.time && request.resource.data.n == 0;
+      // spostare su un telefono nuovo: stessa persona, una volta ogni 30 giorni, massimo 5 volte
+      allow update: if signed() && codeOk(h) && resource.data.uid == me()
+        && changed().hasOnly(['dev', 't', 'n']) && request.resource.data.dev is string
+        && request.resource.data.t == request.time
+        && request.time > resource.data.t + duration.value(30, 'd')
+        && request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 5;
+      allow update, delete: if isAdmin();
+    }
   }
 }
