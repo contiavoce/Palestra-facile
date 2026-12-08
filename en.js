@@ -1,5 +1,11 @@
 /* Dizionario italiano → inglese per Palestra Facile. Per tradurre un testo nuovo aggiungi una riga "testo italiano": "English". {*} = parte che cambia (numeri, nomi). */
 window.PF_EN={
+"In piedi, prendi l'altra punta con le due mani, davanti al petto.": "Standing, hold the other end with both hands in front of your chest.",
+"Spingi il bilanciere in avanti e in alto, fino a braccia tese.": "Push the bar forward and up until your arms are straight.",
+"Torna giù piano al petto.": "Lower it slowly back to your chest.",
+"Mentre torni al petto.": "As you return to your chest.",
+"Le braccia salgono in diagonale e non dritte sopra la testa: di solito dà meno fastidio alla spalla.": "Your arms rise diagonally, not straight overhead: it's usually easier on the shoulder.",
+"Spingere col corpo invece che con le braccia": "Pushing with your body instead of your arms",
 "Rematore su panca inclinata": "Chest-supported incline row",
 "Panca inclinata a circa 30°: sdraiati a pancia in giù, petto appoggiato allo schienale.": "Incline bench at about 30°: lie face down, chest on the backrest.",
 "Piedi a terra, un manubrio per mano, braccia tese verso il pavimento.": "Feet on the floor, a dumbbell in each hand, arms straight toward the floor.",
