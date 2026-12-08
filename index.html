@@ -785,8 +785,10 @@ body.noscroll{overflow:hidden}
 .painbox{border-radius:12px;padding:10px 12px;display:grid;gap:4px}.painbox p,.painbox ul{margin:0}.painbox ul{padding-left:20px}
 .painbox.no{background:rgba(212,73,58,.10)}.painbox.kg{background:rgba(240,160,48,.13)}.painbox.si{background:rgba(47,168,102,.12)}
 .painsw{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.painsw li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;border-bottom:1px solid var(--line);padding-bottom:8px}
-.painsw li .btn{margin-left:auto}
+.painsw li{border-bottom:1px solid var(--line);padding-bottom:8px}
+.painsw li{display:grid;gap:6px}.pswd{color:var(--muted);font-size:14px}.painsw li>.btn{justify-self:start}
+.painbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.painbtns .btn{font-size:13px;padding:6px 10px}
+.painex small{display:block;font-weight:500;color:var(--muted);margin-top:4px;font-size:13px}
 .painli{color:#c0392b!important;font-weight:600}
 .fullbot .fpain{display:block;background:#d4493a;color:#fff;border-radius:10px;padding:6px 10px;font-weight:600;font-size:14px;margin:4px auto 0;max-width:340px;opacity:1!important}
 .painex,.painrun{display:block;text-decoration:none;color:inherit;background:rgba(212,73,58,.12);border:1px solid rgba(212,73,58,.4);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
@@ -2385,7 +2387,38 @@ const EX = [
   steps:['In piedi, piedi uniti e braccia lungo i fianchi.','Con un piccolo salto apri le gambe e porta le braccia sopra la testa.','Con un altro salto torna a piedi uniti e braccia giù.','Continua a ritmo costante, atterrando morbido sulle punte.'],
   br:{in:'Dal naso, per 2 saltelli.',out:'Dalla bocca, per 2 saltelli.'},tempo:[1,1],
   note:'Per non saltare (vicini di casa o ginocchia): fai un passo di lato invece del salto.',
-  err:['Atterrare sui talloni → atterra morbido sulle punte','Trattenere il fiato'],dose:['1','3\'','—']}
+  err:['Atterrare sui talloni → atterra morbido sulle punte','Trattenere il fiato'],dose:['1','3\'','—']},
+ /* alternative sicure per chi ha dolori (Dolori e infortuni) */
+ {id:'rematore-panca-inclinata',name:'Rematore su panca inclinata',g:'schiena',e:'manubri',lv:'Principiante',mu:'Dorsali e centro schiena',hl:['lats','rhomb'],
+  steps:['Panca inclinata a circa 30°: sdraiati a pancia in giù, petto appoggiato allo schienale.','Piedi a terra, un manubrio per mano, braccia tese verso il pavimento.','Tira i manubri verso i fianchi stringendo le scapole, gomiti vicini al corpo.','Scendi piano fino a braccia tese.'],
+  br:{in:'Mentre scendi.',out:'Mentre tiri.'},tempo:[2,2],
+  note:'Il petto appoggiato toglie il peso dalla schiena bassa: va bene anche con il mal di schiena.',
+  err:['Staccare il petto dalla panca → resta appoggiato','Tirare con le spalle verso le orecchie → spalle basse'],dose:['3','10–12','75"']},
+ {id:'floor-press',name:'Distensioni a terra con manubri',g:'petto',e:'manubri',lv:'Principiante',mu:'Petto e tricipiti',hl:['chest','triceps'],
+  steps:['Sdraiati a terra, ginocchia piegate, un manubrio per mano sopra il petto.','Scendi piano finché la parte alta delle braccia tocca il pavimento.','Fermati un attimo con le braccia appoggiate.','Spingi i manubri in alto fino a braccia quasi tese.'],
+  br:{in:'Mentre scendi.',out:'Mentre spingi.'},tempo:[2,2],
+  note:'Il pavimento ferma il gomito all\'altezza del busto: la spalla lavora senza andare troppo indietro.',
+  err:['Far sbattere i gomiti a terra → appoggiali piano','Gomiti troppo aperti → tienili a circa 45° dal busto'],dose:['3','8–12','90"']},
+ {id:'landmine-press',name:'Spinta con bilanciere ad angolo (landmine)',g:'spalle',e:'bilanciere',lv:'Intermedio',mu:'Spalle davanti e petto alto',hl:['delt'],
+  steps:['Una punta del bilanciere fissata a terra in un angolo o nell\'attrezzo apposito.','In piedi, prendi l\'altra punta con una mano all\'altezza della spalla.','Spingi il bilanciere in avanti e in alto, fino a braccio teso.','Torna giù piano alla spalla.'],
+  br:{in:'Mentre torni alla spalla.',out:'Mentre spingi.'},tempo:[2,2],
+  note:'Il braccio sale in diagonale e non dritto sopra la testa: di solito dà meno fastidio alla spalla.',
+  err:['Inarcare la schiena → pancia contratta','Spingere col corpo invece che col braccio'],dose:['3','10 per lato','60"']},
+ {id:'wall-sit',name:'Squat al muro',g:'gambe',e:'corpo',lv:'Principiante',t:1,mu:'Quadricipiti',hl:['thigh'],
+  steps:['Schiena appoggiata al muro, piedi un passo avanti, larghi come le spalle.','Scivola giù finché le ginocchia sono piegate quanto ti va bene, al massimo a 90°.','Ginocchia sopra le caviglie, peso sui talloni.','Resta fermo respirando, poi risali.'],
+  br:{in:'Dal naso, con calma.',out:'Dalla bocca, lenta.'},tempo:[4,4],
+  note:'Stare fermi in squat (isometria) allena le cosce con poco stress sul ginocchio. Scendi solo finché non fa male.',
+  err:['Ginocchia oltre le punte → piedi più avanti','Trattenere il fiato'],dose:['3','30–45"','60"']},
+ {id:'adduttori-pallone',name:'Stringere un pallone tra le ginocchia',g:'gambe',e:'corpo',lv:'Principiante',mu:'Adduttori (interno coscia)',hl:['thigh'],
+  steps:['Sdraiato sulla schiena, ginocchia piegate, piedi a terra.','Metti un pallone o un cuscino tra le ginocchia.','Stringi forte per 5 secondi, senza dolore.','Rilascia piano e ripeti.'],
+  br:{in:'Mentre rilasci.',out:'Mentre stringi.'},tempo:[5,3],
+  note:'È il primo esercizio per pubalgia e strappi all\'interno coscia: stringi solo quanto non fa male.',
+  err:['Trattenere il fiato → respira','Stringere fino a sentire dolore → stringi meno'],dose:['3','8 da 5"','45"']},
+ {id:'marcia-sul-posto',name:'Marcia sul posto',g:'cardio',e:'corpo',lv:'Tutti',t:1,mu:'Cuore e gambe',
+  steps:['In piedi, braccia piegate lungo i fianchi.','Alza un ginocchio poco sotto l\'altezza dell\'anca e muovi il braccio opposto.','Appoggia il piede e cambia gamba.','Continua a ritmo vivace, senza saltare.'],
+  br:{in:'Dal naso, per 2 passi.',out:'Dalla bocca, per 2 passi.'},tempo:[1,1],
+  note:'Cardio senza salti: va bene per ginocchia, caviglie e schiena.',
+  err:['Trattenere il fiato','Piegarsi in avanti → busto dritto'],dose:['1','3\'','—']}
 ];
 const PRO = {
 "chest-press":{feel:"Al centro del petto e un po' dietro le braccia (tricipiti).",
@@ -2912,7 +2945,7 @@ const ANIM = {
    A:{hip:[160,106],torso:0,hand:[180,158],foot:[168,184]}, B:{hip:[160,102],torso:0,hand:[200,8],foot:[196,182]}}
 };
 /* esercizi nuovi con la stessa posizione di uno che c'è già: usano la sua animazione finché non arriva il video */
-[['croci-cavi-alto','croci-cavi'],['front-squat','squat'],['hack-squat','squat'],['stacco-terra','stacco-rumeno'],['trazioni','trazioni-assistite'],['dip-parallele','dip-macchina'],['lento-bilanciere','lento-manubri'],['leg-raise-sbarra','sollevamento-gambe'],['panca-stretta','panca-piana'],['croci-cavi-piegato','croci-cavi'],['mezzo-squat','squat'],['lat-presa-inversa','lat-machine'],['panca-inclinata','panca-inclinata-manubri'],['french-press-manubri','french-press']].forEach(([a,b])=>{ if(!ANIM[a] && ANIM[b]) ANIM[a]=ANIM[b]; });
+[['rematore-panca-inclinata','rematore-manubrio'],['floor-press','panca-manubri'],['landmine-press','lento-manubri'],['croci-cavi-alto','croci-cavi'],['front-squat','squat'],['hack-squat','squat'],['stacco-terra','stacco-rumeno'],['trazioni','trazioni-assistite'],['dip-parallele','dip-macchina'],['lento-bilanciere','lento-manubri'],['leg-raise-sbarra','sollevamento-gambe'],['panca-stretta','panca-piana'],['croci-cavi-piegato','croci-cavi'],['mezzo-squat','squat'],['lat-presa-inversa','lat-machine'],['panca-inclinata','panca-inclinata-manubri'],['french-press-manubri','french-press']].forEach(([a,b])=>{ if(!ANIM[a] && ANIM[b]) ANIM[a]=ANIM[b]; });
 
 const L = {torso:52, ua:30, fa:28, th:40, sh:38, foot:12, head:10};
 const dirv = a => { const r=a*Math.PI/180; return [Math.sin(r), -Math.cos(r)]; };
@@ -3634,21 +3667,21 @@ function planSheet(id, mob, mine, day){
   let v=document.querySelector('.plpage');
   if(!v){ v=document.createElement('div'); v.className='plpage'; v.setAttribute('role','dialog'); document.body.appendChild(v); document.body.classList.add('rpopen');
     try{ history.pushState({plPage:1}, '', location.hash||'#sessioni'); }catch(e){} }
-  v.setAttribute('aria-label', s.name);
+  v.setAttribute('aria-label', s.name); if(!mob){ v.dataset.sid=id; v.dataset.mine=mine?1:''; } else { delete v.dataset.sid; }
   const col = mob?'#6d4bd1':s.cl?'#1f8a5b':mine?'#c9900e':'#2f6fd6', T=typeof THUMB!=='undefined'?THUMB:{};
   const nx = mob ? null : (mine ? mieNext() : (()=>{ const L=SESS.filter(q=>s.lvl?q.lvl===s.lvl:s.cl?q.cl===s.cl:false), lw=S.workouts.find(w=>L.some(q=>q.id===w.sid)); return lw?nextOf(lw.sid):(s.lvl?L[0]:null); })());
   const today = nx && nx.id===s.id;
   const sets = mob ? 0 : s.items.reduce((a,i)=>a+(+i[1]||0),0);
   const thumbs = mob ? s.items.map(([m])=>MOB[m].a&&T[MOB[m].a]).filter(Boolean) : s.items.filter(i=>EXMAP[i[0]].g!=='cardio').concat(s.items.filter(i=>EXMAP[i[0]].g==='cardio')).map(i=>T[i[0]]).filter(Boolean);
   const rows = mob ? s.items.map(([m,sec])=>`<li><span class="plth">${MOB[m].a&&T[MOB[m].a]?`<img src="${T[MOB[m].a]}" alt="">`:''}</span><span><b>${esc(MOB[m].name)}</b><small>${sec}"${MOB[m].side?' per lato':''}</small></span></li>`).join('')
-    : s.items.map(i=>`<li><span class="plth">${T[i[0]]?`<img src="${T[i[0]]}" alt="">`:''}</span><span><b>${esc(EXMAP[i[0]].name)}</b><small>${i[1]>1?i[1]+' × ':''}${esc(i[2])}</small>${i[4]?`<small class="muted">${esc(i[4])}</small>`:''}${i.pain?`<small class="painli">${esc(painLine(i))}</small>`:''}</span></li>`).join('');
+    : s.items.map(i=>`<li><span class="plth">${T[i[0]]?`<img src="${T[i[0]]}" alt="">`:''}</span><span><b>${esc(EXMAP[i[0]].name)}</b><small>${i[1]>1?i[1]+' × ':''}${esc(i[2])}</small>${i[4]?`<small class="muted">${esc(i[4])}</small>`:''}${i.pain?`<small class="painli">${esc(painLine(i))}</small>`:''}${i.pain&&i.pain.sug?painBtns(i[0], i.pain.alt):''}</span></li>`).join('');
   v.innerHTML=`<div class="rptop"><button class="rpback" type="button">← Indietro</button></div>
     <div class="plhead" style="--c:${col}">${today?'<em>▶ Oggi tocca a questa</em>':''}
       <div class="plthumbs" aria-hidden="true">${(mob&&!thumbs.length?[MOB_IMG]:thumbs.slice(0,4)).map(u=>`<img src="${u}" alt="">`).join('')}</div>
       <small>${mob?`≈ ${mobMin(s)} min · ${s.items.length} movimenti`:`≈ ${sessMin(s)} min · ${s.items.length} esercizi · ${sets} serie`}</small><b>${esc(s.name)}</b></div>
     <div class="rpsbody">
       <div class="${mob?'':'sess plgo'}" ${mob?'':`data-sid="${s.id}"`}><a class="btn big" href="#${mob?'mob-':'allena-'}${s.id}">▶ Inizia</a></div>
-      ${s.painSw&&s.painSw.length?`<a class="painex" href="#dolori">🩹 Adattata al tuo dolore: ${s.painSw.filter(w=>w.to).length?`${s.painSw.filter(w=>w.to).length} ${s.painSw.filter(w=>w.to).length===1?'esercizio cambiato':'esercizi cambiati'}`:'esercizi da fare leggeri'}. Tocca per vedere o rimettere gli originali.</a>`:''}
+      ${s.painSw&&s.painSw.length?`<div class="painex">🩹 ${s.painSw.length===1?'1 esercizio sconsigliato':s.painSw.length+' esercizi sconsigliati'} per il tuo dolore. Sotto trovi il consiglio: scegli tu se cambiarlo, toglierlo o tenerlo.<small>${PAINRESP}</small></div>`:''}
       ${s.for?`<p class="lead" style="margin:14px 0 4px">${esc(s.for)}</p>`:''}
       <p class="rpgl" style="margin-top:14px">${mob?'I movimenti':'Gli esercizi'}</p>
       <ol class="plist">${rows}</ol>
@@ -3942,7 +3975,7 @@ function drawRun(){
     : `
       ${builtinVid(x.id)?`<div class="player mini"><video class="runvid" src="${builtinVid(x.id)}" autoplay muted loop playsinline></video></div>`:ANIM[x.id]?`<div class="player mini"><canvas class="demo" id="demo2" role="img" aria-label="Animazione di ${esc(x.name)}"></canvas><div class="label"><b id="w2"></b></div></div>`:''}
       <div class="prev">Serie <b>${run.set} / ${p.sets}</b> · obiettivo <b>${esc(p.reps)}</b>${P0.pyr?` <span class="muted">(piramide ${esc(P0.pyr.join('–'))})</span>`:''}${!timeEx&&last?` · volta scorsa <b>${last.sets.map(s=>setTxt(s)).join(', ')}</b>`:''}</div>
-      ${p.pain?`<a class="painrun" href="#dolori">${esc(painLine(p))}</a>`:''}
+      ${p.pain?`<div class="painrun">${esc(painLine(p))}${p.pain.sug&&!setsOfPi(run.i).length?painBtns(p.ex, p.pain.alt):''}</div>`:''}
       ${progHTML(run.i, true)}
       ${timeEx ? '' : `<div class="logger">
         <div class="stepper"><label for="kgIn">Peso kg</label><div class="ctl"><button type="button" data-step="kg" data-d="-2.5" aria-label="Meno 2,5 kg">−</button><input id="kgIn" inputmode="decimal" value="${d.kg===''?'':kgf(+d.kg)}" placeholder="0"><button type="button" data-step="kg" data-d="2.5" aria-label="Più 2,5 kg">+</button></div></div>
@@ -4675,19 +4708,20 @@ function bindAudioCard(redraw){
    Serie degli ultimi 7 giorni per muscolo. Conteggio "frazionario" come in Pelland e coll. (Sports Med 2025):
    1 serie per i muscoli che lavorano di più, ½ per quelli che aiutano. Soglie: 4 (minimo), 10–20 (zona consigliata, ACSM 2026). */
 const MUW = {"curl-up":[["abs"],["obliq"]],"bird-dog":[["lowback","glutes"],["abs","delt_a"]],"dead-bug":[["abs"],["obliq"]],"pallof-press":[["abs","obliq"],["glutes","delt_a"]],"woodchop-cavi":[["obliq","abs"],["delt_a"]],"ruota-addominale":[["abs"],["lats","delt_a","obliq"]],"suitcase-carry":[["obliq","forearm"],["abs","traps","lowback"]],"knee-raise-sedia":[["abs"],["obliq"]],"chest-press":[["pecs"],["delt_a","triceps"]],"panca-piana":[["pecs"],["delt_a","triceps"]],"croci-cavi":[["pecs"],["delt_a"]],"piegamenti":[["pecs"],["triceps","delt_a","abs"]],"panca-manubri":[["pecs"],["delt_a","triceps"]],"panca-inclinata-manubri":[["pecs","delt_a"],["triceps"]],"pectoral-machine":[["pecs"],["delt_a"]],"lat-machine":[["lats"],["biceps","rhomb","delt_p","traps","forearm"]],"pulley":[["lats","rhomb"],["biceps","delt_p","traps"]],"rematore-manubrio":[["lats"],["rhomb","biceps","delt_p"]],"trazioni-assistite":[["lats"],["biceps","rhomb","delt_p","forearm"]],"rematore-bilanciere":[["lats","rhomb"],["biceps","delt_p","lowback","hams"]],"pullover-cavo":[["lats"],["triceps","pecs"]],"leg-press":[["quads","glutes"],["hams","adduct"]],"squat":[["quads","glutes"],["hams","lowback","adduct"]],"leg-extension":[["quads"],[]],"leg-curl":[["hams"],["calves"]],"affondi":[["quads","glutes"],["hams","adduct","calves"]],"polpacci":[["calves"],[]],"hip-thrust":[["glutes"],["hams","quads"]],"stacco-rumeno":[["hams","glutes"],["lowback","forearm"]],"goblet-squat":[["quads","glutes"],["adduct","abs"]],"abductor":[["gmed"],["glutes"]],"adductor":[["adduct"],[]],"shoulder-press":[["delt_a","delt_l"],["triceps","traps"]],"alzate-laterali":[["delt_l"],["traps","delt_a"]],"face-pull":[["delt_p","rhomb"],["traps"]],"lento-manubri":[["delt_a","delt_l"],["triceps","traps"]],"alzate-frontali":[["delt_a"],["pecs","delt_l"]],"reverse-fly":[["delt_p","rhomb"],["traps"]],"tirate-mento":[["delt_l","traps"],["biceps","delt_a"]],"curl-bilanciere":[["biceps"],["forearm","delt_a"]],"curl-manubri":[["biceps"],["forearm"]],"curl-martello":[["biceps","forearm"],[]],"curl-cavo":[["biceps"],["forearm"]],"curl-scott":[["biceps"],["forearm"]],"pushdown":[["triceps"],[]],"french-press":[["triceps"],[]],"estensioni-sopra-testa":[["triceps"],[]],"kickback":[["triceps"],["delt_p"]],"dip-macchina":[["triceps"],["pecs","delt_a"]],"plank":[["abs","obliq"],["delt_a","glutes","quads"]],"crunch":[["abs"],["obliq"]],"crunch-cavo":[["abs"],["obliq"]],"sollevamento-gambe":[["abs"],["quads","obliq"]],"crunch-macchina":[["abs"],["obliq"]],"mountain-climber":[["abs"],["delt_a","quads","obliq"]],"tapis-roulant":[["quads","calves"],["glutes","hams"]],"cyclette":[["quads"],["glutes","calves","hams"]],"ellittica":[["quads","glutes"],["hams","calves","lats","delt_a"]],"stepper":[["glutes","quads"],["calves","hams"]],"vogatore":[["lats","quads"],["hams","glutes","biceps","rhomb","lowback"]],"iperestensioni":[["lowback","glutes"],["hams"]],"squat-libero":[["quads","glutes"],["adduct","hams"]],"squat-bulgaro":[["quads","glutes"],["adduct","hams"]],"ponte-glutei":[["glutes"],["hams"]],"leg-curl-asciugamano":[["hams"],["glutes","calves"]],"nordic-curl":[["hams"],["calves","glutes"]],"polpacci-gradino":[["calves"],[]],"piegamenti-rialzati":[["pecs"],["triceps","delt_a"]],"piegamenti-stretti":[["triceps","pecs"],["delt_a","abs"]],"piegamenti-piedi-rialzati":[["pecs","delt_a"],["triceps","abs"]],"pike-push-up":[["delt_a","delt_l"],["triceps","traps"]],"dip-sedia":[["triceps"],["pecs","delt_a"]],"rematore-tavolo":[["lats","rhomb"],["biceps","delt_p","traps","forearm"]],"alzate-yt":[["delt_p","traps"],["rhomb","delt_l"]],"plank-laterale":[["obliq","abs"],["gmed","delt_l"]]};
+Object.assign(MUW,{"rematore-panca-inclinata":[["lats","rhomb"],["delt_p","biceps","traps"]],"floor-press":[["pecs","triceps"],["delt_a"]],"landmine-press":[["delt_a"],["pecs","triceps","delt_l"]],"wall-sit":[["quads"],["glutes"]],"adduttori-pallone":[["adduct"],["abs"]],"marcia-sul-posto":[["calves"],["quads"]]});
 Object.assign(MUW,{"front-squat":[["quads","glutes"],["abs","lowback","adduct"]],"hack-squat":[["quads","glutes"],["adduct","hams"]],"stacco-terra":[["glutes","hams","lowback"],["quads","traps","forearm","lats"]],"trazioni":[["lats","biceps"],["rhomb","delt_p","forearm","abs"]],"dip-parallele":[["pecs","triceps"],["delt_a"]],"lento-bilanciere":[["delt_a","delt_l"],["triceps","traps","abs"]],"leg-raise-sbarra":[["abs"],["obliq","forearm","lats"]],"panca-stretta":[["triceps","pecs"],["delt_a"]],"croci-cavi-alto":[["pecs"],["delt_a"]],"croci-cavi-piegato":[["pecs"],["delt_a"]],"mezzo-squat":[["quads","glutes"],["hams","adduct","lowback"]],"lat-presa-inversa":[["lats","biceps"],["rhomb","delt_p"]],"pullover-manubrio":[["lats","pecs"],["triceps","serr"]],"panca-inclinata":[["pecs","delt_a"],["triceps"]],"croci-manubri":[["pecs"],["delt_a"]],"croci-inclinata-manubri":[["pecs"],["delt_a"]],"french-press-manubri":[["triceps"],[]],"alzate-posteriori":[["delt_p"],["rhomb","traps"]]});
 /* varianti: esercizi che si sostituiscono a vicenda (altro attrezzo, altra presa, altro macchinario) */
 const VARG = [
  ['squat','mezzo-squat','front-squat','hack-squat','goblet-squat','leg-press','squat-libero'],
  ['lat-machine','lat-presa-inversa','trazioni-assistite','trazioni'],
- ['pulley','rematore-manubrio','rematore-bilanciere'],
+ ['pulley','rematore-manubrio','rematore-bilanciere','rematore-panca-inclinata'],
  ['pullover-cavo','pullover-manubrio'],
- ['panca-piana','panca-manubri','chest-press','piegamenti'],
+ ['panca-piana','panca-manubri','chest-press','piegamenti','floor-press'],
  ['panca-inclinata','panca-inclinata-manubri'],
  ['croci-cavi','croci-cavi-alto','croci-cavi-piegato','croci-manubri','croci-inclinata-manubri','pectoral-machine'],
  ['french-press','french-press-manubri','estensioni-sopra-testa','pushdown'],
  ['reverse-fly','alzate-posteriori','face-pull'],
- ['shoulder-press','lento-manubri','lento-bilanciere'],
+ ['shoulder-press','lento-manubri','lento-bilanciere','landmine-press'],
  ['curl-bilanciere','curl-manubri','curl-martello','curl-scott','curl-cavo'],
  ['stacco-rumeno','stacco-terra','iperestensioni'],
  ['leg-curl','leg-curl-asciugamano'],
@@ -4964,12 +4998,14 @@ const PAINPT = [['collo',572,284],['spalla',387,390],['spalla',763,390],['petto'
 const PAINMED = {petto:'Petto', pancia:'Pancia'};
 const PAINFLAG = [['num','Formicolio o parte addormentata'],['weak','Perdo forza'],['trauma','Dopo una caduta, un colpo o un incidente'],['swell','Gonfio, caldo o rosso'],['night','Febbre, o dolore forte anche di notte e a riposo']];
 const PAINLV = [[1,'Poco'],[2,'Medio'],[3,'Forte']];
-let PAIN = Object.assign({list:[], keep:[]}, store.get('pain',{}));
+let PAIN = Object.assign({list:[], dec:{}}, store.get('pain',{}));
+if(PAIN.keep){ PAIN.keep.forEach(id=>PAIN.dec[id]='keep'); delete PAIN.keep; }
+/* le scelte sono della persona: per ogni esercizio sconsigliato decide lei (swap = cambia, drop = togli, keep = lo tengo) */
 const painSave = () => store.set('pain', PAIN);
 const painOn = () => PAIN.list.length>0;
-/* rischio di un esercizio: 2 = da cambiare, 1 = leggero e con attenzione (2 se il dolore è forte o c'è un segnale d'allarme) */
-function painRisk(id){
-  if(PAIN.keep.includes(id)) return null;
+/* rischio di un esercizio: 2 = consigliato evitarlo, 1 = leggero e con attenzione (2 se il dolore è forte o c'è un segnale d'allarme) */
+function painRisk(id, all){
+  if(!all && PAIN.dec[id]==='keep') return null;
   let best=null;
   PAIN.list.forEach(p=>{ const z=PAINZ[p.z], T=z&&z.t[p.t]; if(!T) return;
     const hard = p.lv>=3 || (p.flags||[]).length;
@@ -4978,40 +5014,75 @@ function painRisk(id){
     if(r && (!best || r>best.r)) best={r, p, z:p.z}; });
   return best;
 }
-function painAlt(id, used){
+/* alternative scelte a mano per ogni zona (le prime che non sono sconsigliate vincono), poi una ricerca automatica per lo stesso muscolo */
+const PA = (ids, alt) => Object.fromEntries(ids.map(i=>[i, alt]));
+const PAINALT = {
+ lombare:Object.assign(PA(['squat','front-squat','hack-squat','mezzo-squat','goblet-squat'],['leg-press','wall-sit']), PA(['crunch','crunch-cavo','crunch-macchina'],['curl-up','dead-bug']),
+  PA(['sollevamento-gambe','leg-raise-sbarra','knee-raise-sedia'],['dead-bug','curl-up']), PA(['rematore-bilanciere','rematore-manubrio'],['rematore-panca-inclinata','pulley']), PA(['lento-bilanciere','lento-manubri'],['shoulder-press']),
+  PA(['tapis-roulant','vogatore','stepper'],['cyclette','ellittica']), {'squat-libero':['wall-sit','ponte-glutei'],'stacco-terra':['hip-thrust','ponte-glutei'],'stacco-rumeno':['leg-curl','hip-thrust'],'ruota-addominale':['plank','dead-bug'],
+  'iperestensioni':['bird-dog','ponte-glutei'],'alzate-yt':['reverse-fly','face-pull'],'jumping-jack':['marcia-sul-posto'],'pike-push-up':['piegamenti-rialzati'],'woodchop-cavi':['pallof-press']}),
+ 'schiena-alta':{'rematore-bilanciere':['rematore-panca-inclinata','pulley'],'stacco-terra':['hip-thrust','leg-press'],'pullover-manubrio':['lat-machine'],'pullover-cavo':['lat-machine']},
+ collo:Object.assign(PA(['squat','front-squat','hack-squat','mezzo-squat'],['leg-press','goblet-squat']), PA(['lento-bilanciere','lento-manubri','shoulder-press','pike-push-up'],['landmine-press','alzate-laterali']),
+  PA(['crunch','crunch-cavo'],['curl-up','dead-bug']), {'tirate-mento':['alzate-laterali','face-pull'],'stacco-terra':['hip-thrust','leg-curl'],'rematore-bilanciere':['rematore-panca-inclinata']}),
+ spalla:Object.assign(PA(['lento-bilanciere','lento-manubri','shoulder-press','pike-push-up'],['landmine-press','alzate-laterali']), PA(['dip-parallele','dip-sedia','dip-macchina','estensioni-sopra-testa','french-press-manubri'],['pushdown','kickback']),
+  PA(['panca-piana','panca-inclinata','panca-manubri','panca-inclinata-manubri'],['floor-press','chest-press']), PA(['croci-manubri','croci-inclinata-manubri'],['croci-cavi','pectoral-machine','floor-press']),
+  PA(['pullover-cavo','pullover-manubrio'],['pulley','rematore-panca-inclinata']), {'tirate-mento':['alzate-laterali','face-pull'],'piegamenti-piedi-rialzati':['piegamenti-rialzati','floor-press'],'piegamenti':['piegamenti-rialzati','floor-press']}),
+ gomito:Object.assign(PA(['french-press','french-press-manubri','estensioni-sopra-testa','dip-parallele','dip-sedia','panca-stretta'],['pushdown','kickback']), PA(['curl-bilanciere','curl-scott'],['curl-martello','curl-cavo']),
+  {'tirate-mento':['alzate-laterali'],'suitcase-carry':['plank-laterale','pallof-press'],'stacco-terra':['hip-thrust','leg-press'],'lat-presa-inversa':['lat-machine']}),
+ polso:Object.assign(PA(['piegamenti','piegamenti-rialzati','piegamenti-stretti','piegamenti-piedi-rialzati'],['chest-press','floor-press','pectoral-machine']), PA(['mountain-climber','ruota-addominale'],['dead-bug','plank']),
+  {'front-squat':['leg-press','goblet-squat'],'curl-bilanciere':['curl-cavo','curl-manubri'],'curl-martello':['curl-cavo'],'suitcase-carry':['pallof-press','plank-laterale'],'dip-sedia':['pushdown','kickback'],'pike-push-up':['shoulder-press','landmine-press'],'stacco-terra':['hip-thrust']}),
+ anca:Object.assign(PA(['squat','front-squat'],['leg-press','hip-thrust']), PA(['knee-raise-sedia','leg-raise-sbarra','sollevamento-gambe','mountain-climber'],['curl-up','plank']), {'squat-bulgaro':['leg-press','wall-sit','ponte-glutei'],'plank-laterale':['pallof-press','plank']}),
+ inguine:Object.assign(PA(['affondi','squat-bulgaro'],['leg-press','ponte-glutei']), PA(['sollevamento-gambe','leg-raise-sbarra','knee-raise-sedia','mountain-climber'],['curl-up','plank']), {'adductor':['adduttori-pallone'],'jumping-jack':['marcia-sul-posto','cyclette']}),
+ coscia:Object.assign(PA(['stacco-rumeno','stacco-terra','leg-curl','leg-curl-asciugamano','nordic-curl'],['ponte-glutei','hip-thrust']), {'tapis-roulant':['cyclette','ellittica']}),
+ ginocchio:Object.assign(PA(['squat','front-squat','hack-squat','leg-extension'],['leg-press','wall-sit']), PA(['affondi','squat-bulgaro','squat-libero','goblet-squat','mezzo-squat'],['leg-press','wall-sit','ponte-glutei']),
+  PA(['tapis-roulant','stepper'],['cyclette','ellittica']), {'jumping-jack':['marcia-sul-posto'],'mountain-climber':['plank','dead-bug']}),
+ caviglia:Object.assign(PA(['tapis-roulant','stepper'],['cyclette','vogatore']), {'jumping-jack':['marcia-sul-posto'],'squat-bulgaro':['squat-libero','wall-sit'],'affondi':['leg-press','wall-sit'],'polpacci-gradino':['polpacci']})
+};
+function painAlt(id, used, z){
   const x=EXMAP[id]; if(!x) return null;
+  const ok = y => y && y.id!==id && !used.has(y.id) && !((painRisk(y.id)||{}).r>=2) && ((x.g==='cardio')===(y.g==='cardio')) && !(x.e==='corpo' && y.e!=='corpo');
+  const pref = ((PAINALT[z]||{})[id]||[]).map(k=>EXMAP[k]).find(ok); if(pref) return pref.id;
   const m=(typeof MUW!=='undefined'&&MUW[id])||[[],[]], vars=variantsOf(id);
   let best=null, bs=-1;
-  EX.forEach(y=>{ if(y.id===id || used.has(y.id) || painRisk(y.id)) return;
-    if((x.g==='cardio')!==(y.g==='cardio')) return;
-    if(x.e==='corpo' && y.e!=='corpo') return; // senza palestra resta senza attrezzi
+  EX.forEach(y=>{ if(!ok(y)) return;
     const n=(typeof MUW!=='undefined'&&MUW[y.id])||[[],[]];
     const p1=m[0].filter(k=>n[0].includes(k)).length, p2=m[0].filter(k=>n[1].includes(k)).length;
     if(x.g!=='cardio' && !(n[0].includes(m[0][0]) || p1>=2)) return; // deve allenare lo stesso muscolo principale
-    let s = p1*3 + p2 + (vars.includes(y.id)?3:0) + (y.g===x.g?1:0) + (y.e===x.e?1:0) - (y.lv==='Avanzato'?3:0);
-    if(s>bs){ bs=s; best=y.id; } });
+    let sc = p1*3 + p2 + (vars.includes(y.id)?3:0) + (y.g===x.g?1:0) + (y.e===x.e?1:0) - (y.lv==='Avanzato'?3:0) - (painRisk(y.id)?2:0);
+    if(sc>bs){ bs=sc; best=y.id; } });
   return best;
 }
-/* scheda adattata: gli esercizi a rischio sono cambiati, quelli delicati restano con un avviso */
+/* scheda con i consigli: l'app NON cambia nulla da sola. Segna con 🩹 gli esercizi sconsigliati e propone un'alternativa;
+   cambia o toglie solo quelli che la persona ha scelto (PAIN.dec). */
 function painSess(s){
   if(!s || !painOn() || !s.items || s.items.some(i=>!EXMAP[i[0]])) return s;
-  const used=new Set(s.items.map(i=>i[0])), sw=[];
-  const items=s.items.map((i,k)=>{ const r=painRisk(i[0]); if(!r) return i;
-    const zn=PAINZ[r.z].n.toLowerCase();
-    if(r.r===2){ const a=painAlt(i[0], used);
-      if(a){ used.add(a); const ox=EXMAP[i[0]], ax=EXMAP[a], reps = isTime(ox)!==isTime(ax) ? ax.dose[1] : i[2];
-        sw.push({k, from:i[0], to:a, z:r.z}); const o=[a, i[1], reps, i[3]]; o.pain={from:i[0], z:r.z}; return o; }
-      sw.push({k, from:i[0], to:null, z:r.z}); const o=i.slice(); o.pain={care:2, z:r.z}; return o; }
-    const o=i.slice(); o.pain={care:1, z:r.z}; return o; });
+  const used=new Set(s.items.map(i=>i[0])), sw=[], items=[];
+  s.items.forEach((i,k)=>{ const r=painRisk(i[0]); if(!r) return items.push(i);
+    if(r.r===2){ const a=painAlt(i[0], used, r.z), d=PAIN.dec[i[0]];
+      sw.push({k, from:i[0], to:a, z:r.z, d});
+      if(d==='drop') return;
+      if(d==='swap' && a){ used.add(a); const ox=EXMAP[i[0]], ax=EXMAP[a], reps = isTime(ox)!==isTime(ax) ? ax.dose[1] : i[2];
+        const o=[a, i[1], reps, i[3]]; o.pain={from:i[0], z:r.z}; return items.push(o); }
+      const o=i.slice(); o.pain={sug:2, alt:a, z:r.z}; return items.push(o); }
+    const o=i.slice(); o.pain={care:1, z:r.z}; items.push(o); });
   if(!sw.length && !items.some(i=>i.pain)) return s;
   return Object.assign({}, s, {items, painSw:sw});
 }
 const painLine = (i) => { const p=i.pain; if(!p) return ''; const zn=PAINZ[p.z].n.toLowerCase();
-  return p.from ? `🩹 Al posto di ${EXMAP[p.from].name}, per ${zn}` : p.care===2 ? `🩹 Meglio saltarlo per ora, per ${zn}` : `🩹 Per ${zn}: peso leggero, movimento lento, senza dolore`; };
+  return p.from ? `🩹 Al posto di ${EXMAP[p.from].name}: l'hai scelto tu, per ${zn}` : p.sug===2 ? (p.alt ? `🩹 Sconsigliato per ${zn}. Puoi provare: ${EXMAP[p.alt].name}` : `🩹 Sconsigliato per ${zn}: puoi toglierlo`) : `🩹 Per ${zn}: peso leggero, movimento lento, senza dolore`; };
+/* tasti per scegliere: cambia / togli / lo tengo */
+const painBtns = (id, alt) => `<span class="painbtns">${alt?`<button class="btn small" type="button" data-pdec="swap" data-pid="${id}">Cambia con ${esc(EXMAP[alt].name)}</button>`:''}<button class="btn ghost small" type="button" data-pdec="drop" data-pid="${id}">Toglilo</button><button class="btn ghost small" type="button" data-pdec="keep" data-pid="${id}">Lo tengo</button></span>`;
+const PAINRESP = 'L\'app dà solo consigli generali. La scelta di fare, cambiare o togliere un esercizio è sempre tua, e anche la responsabilità.';
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-pdec]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const id=b.dataset.pid, d=b.dataset.pdec; if(d==='undo') delete PAIN.dec[id]; else PAIN.dec[id]=d; painSave();
+  const pl=document.querySelector('.plpage');
+  if(pl && pl.dataset.sid){ const y=pl.scrollTop; planSheet(pl.dataset.sid, false, !!pl.dataset.mine); const n=document.querySelector('.plpage'); if(n) n.scrollTop=y; return; }
+  if(view==='run' && run){ painRunApply(); keepScroll(drawRun); return; }
+  if(view==='pain') keepScroll(viewPain); else if(view==='exercise') keepScroll(()=>viewExercise(id)); }, true);
 function painSummary(p){ const z=PAINZ[p.z], T=z.t[p.t]; return (p.dx||T.l); }
 function painHTML(){
   const n=PAIN.list.length;
-  return `<a class="card ccard wc paincta" href="#dolori" style="border-left-color:#d4493a"><div><b>🩹 Dolori e infortuni</b><span>${n?PAIN.list.map(p=>PAINZ[p.z].n).join(', ')+': schede adattate':'Tocca dove ti fa male: l\'app ti dice cosa evitare e adatta le schede'}</span><i class="cgo" style="color:#d4493a">Apri →</i></div></a>`;
+  return `<a class="card ccard wc paincta" href="#dolori" style="border-left-color:#d4493a"><div><b>🩹 Dolori e infortuni</b><span>${n?PAIN.list.map(p=>PAINZ[p.z].n).join(', ')+': consigli per le schede':'Tocca dove ti fa male: l\'app ti dice cosa evitare e ti dà consigli per le schede'}</span><i class="cgo" style="color:#d4493a">Apri →</i></div></a>`;
 }
 let painNew = null; // dolore che stai aggiungendo: {z, t, lv, flags, dx, txt, pt}
 function painFig(sel){
@@ -5038,6 +5109,7 @@ function painCard(p, i){
 function painSwapList(){
   const all = SESS.concat(S.routines), seen = new Map();
   all.forEach(s=>{ const a=painSess(s); (a.painSw||[]).forEach(w=>{ if(!seen.has(w.from)) seen.set(w.from, w); }); });
+  Object.keys(PAIN.dec).forEach(id=>{ if(PAIN.dec[id]==='keep' && !seen.has(id) && EXMAP[id]){ const r=painRisk(id,true); if(r && r.r===2) seen.set(id,{from:id, to:painAlt(id,new Set(),r.z), z:r.z, d:'keep'}); } });
   return [...seen.values()];
 }
 function viewPain(){
@@ -5048,14 +5120,14 @@ function viewPain(){
   const sw = f ? [] : painSwapList();
   $app.innerHTML = `<section class="view">
     <div><div class="eyebrow">Il tuo corpo</div><h1 style="font-size:40px;text-transform:uppercase">Dolori e infortuni</h1></div>
-    ${run&&f?'<p class="painred">Se hai sentito una fitta forte o uno strappo, per oggi non allenare quella zona. Tocca dove ti sei fatto male: cambio gli esercizi che restano.</p>':''}
+    ${run&&f?'<p class="painred">Se hai sentito una fitta forte o uno strappo, per oggi è meglio non allenare quella zona. Tocca dove ti sei fatto male: ti segnalo con 🩹 gli esercizi sconsigliati che restano.</p>':''}
     <p class="paindis">⚕️ Questi consigli non sostituiscono il medico o il fisioterapista. Se il dolore è forte, è nuovo o peggiora, fatti vedere.</p>
+    <p class="paindis">${PAINRESP}</p>
     ${!f ? `
       ${PAIN.list.map(painCard).join('')}
       ${PAIN.list.length?`<section class="card"><h2>Le tue schede</h2>
-        ${sw.length?`<p class="note">In tutte le schede ${sw.length===1?'1 esercizio viene cambiato da solo':sw.length+' esercizi vengono cambiati da soli'} con uno più sicuro. Li riconosci dal segno 🩹.</p><details class="more"><summary>Vedi quali e rimetti quelli che per te vanno bene</summary><ul class="painsw">${sw.map(w=>`<li><span>${esc(EXMAP[w.from].name)}</span><b>→</b><span>${w.to?esc(EXMAP[w.to].name):'meglio saltarlo per ora'}</span><button class="btn ghost small" type="button" data-pkeep="${w.from}">Per me va bene</button></li>`).join('')}</ul></details>`:'<p class="note">Nessun esercizio delle schede è da cambiare.</p>'}
-        <p class="note">Gli esercizi delicati restano, con l'avviso 🩹: peso leggero e lento. Il dolore durante l'esercizio non deve superare 3 su 10 e deve passare entro il giorno dopo.</p>
-        ${PAIN.keep.length?`<p class="note">Rimessi da te: ${PAIN.keep.map(id=>`<button class="chip" type="button" data-punkeep="${id}">${esc(EXMAP[id]?EXMAP[id].name:id)} ✕</button>`).join(' ')}</p>`:''}
+        ${sw.length?`<p class="note">Nelle schede ${sw.length===1?'1 esercizio è sconsigliato':sw.length+' esercizi sono sconsigliati'} per il tuo dolore: li vedi con 🩹. Per ognuno scegli tu: cambiarlo, toglierlo o tenerlo.</p><details class="more"${sw.some(w=>!w.d)?' open':''}><summary>Scegli esercizio per esercizio</summary><ul class="painsw">${sw.map(w=>`<li><b class="pswn">${esc(EXMAP[w.from].name)}</b>${w.d?`<span class="pswd">${w.d==='swap'&&w.to?'✓ Cambiato con '+esc(EXMAP[w.to].name):w.d==='drop'?'✓ Tolto':'✓ Lo tieni'}</span><button class="btn ghost small" type="button" data-pdec="undo" data-pid="${w.from}">Cambia scelta</button>`:`<span class="pswd">${w.to?'Consiglio: '+esc(EXMAP[w.to].name):'Consiglio: toglierlo per ora'}</span>${painBtns(w.from, w.to)}`}</li>`).join('')}</ul></details>`:'<p class="note">Nessun esercizio delle schede è sconsigliato.</p>'}
+        <p class="note">Gli esercizi delicati hanno l'avviso 🩹: peso leggero e lento. Il dolore durante l'esercizio non deve superare 3 su 10 e deve passare entro il giorno dopo.</p>
       </section>`:''}
       <section class="card"><h2>${PAIN.list.length?'Hai un altro dolore?':'Dove ti fa male?'}</h2>
         <div class="painways"><button class="btn" type="button" id="pGoFig">👆 Tocca l'omino</button><button class="btn ghost" type="button" id="pGoDx">📋 Ho già una diagnosi</button></div>
@@ -5091,7 +5163,7 @@ function viewPain(){
         <p class="rpgl">Hai anche uno di questi? (se no, lascia vuoto)</p>
         <div class="painopts">${PAINFLAG.map(([k,l])=>`<button class="chip" type="button" data-pfl="${k}" aria-pressed="${(f.flags||[]).includes(k)}">${l}</button>`).join('')}</div>
         <p class="err" id="pErr" hidden></p>
-        <div class="links"><button class="btn" type="button" id="pSave">Salva e adatta le schede</button><button class="btn ghost small" type="button" id="pBack">← Indietro</button></div>
+        <div class="links"><button class="btn" type="button" id="pSave">Salva e vedi i consigli</button><button class="btn ghost small" type="button" id="pBack">← Indietro</button></div>
       </section>`}
     <details class="more"><summary>Da dove vengono questi consigli</summary><div class="sci">
       <p>${pill('s')}<b>Muoversi aiuta.</b> Per il mal di schiena, la sciatica e l'artrosi le linee guida consigliano esercizio e movimento, non il riposo a letto.<cite>NICE NG59 (2016, aggiornata 2020) · NICE NG226 artrosi (2022)</cite></p>
@@ -5107,8 +5179,6 @@ function viewPain(){
     $('pGoDx').onclick=()=>{ painNew={mode:'dx'}; rd(); };
     $app.querySelectorAll('[data-pheal]').forEach(b=>b.onclick=()=>{ PAIN.list.splice(+b.dataset.pheal,1); painSave(); rd(); });
     $app.querySelectorAll('[data-pedit]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.pedit; painNew=Object.assign({edit:i}, clone(PAIN.list[i])); rd(); });
-    $app.querySelectorAll('[data-pkeep]').forEach(b=>b.onclick=()=>{ PAIN.keep.push(b.dataset.pkeep); painSave(); rd(); });
-    $app.querySelectorAll('[data-punkeep]').forEach(b=>b.onclick=()=>{ PAIN.keep=PAIN.keep.filter(x=>x!==b.dataset.punkeep); painSave(); rd(); });
     return;
   }
   const back=$('pBack'); if(back) back.onclick=()=>{ if(step==='med') f.med=null; else if(step==='quanto' && !f.dx) { f.t=null; } else if(step==='quanto' || step==='tipo') { f.z=null; f.t=null; f.pt=null; f.dx=null; } else painNew=null; rd(); };
@@ -5128,23 +5198,27 @@ function viewPain(){
   const sv=$('pSave'); if(sv) sv.onclick=()=>{ const o={z:f.z, t:f.t, lv:f.lv||2, flags:f.flags||[], at:Date.now()}; if(f.dx) o.dx=f.dx; if(f.txt) o.txt=f.txt;
     if(f.edit!=null && PAIN.list[f.edit]) PAIN.list[f.edit]=o; else PAIN.list.push(o);
     painSave(); painNew=null;
-    if(run){ const n=painRunAdapt(); try{ appToast(n?(n===1?'Ho adattato 1 esercizio che resta 🩹':'Ho adattato '+n+' esercizi che restano 🩹'):'Gli esercizi che restano vanno bene 🩹'); }catch(e){} location.hash='allena-'+run.id; return; }
+    if(run){ const n=painRunApply(); try{ appToast(n?(n===1?'1 esercizio che resta è sconsigliato: lo vedi con 🩹':n+' esercizi che restano sono sconsigliati: li vedi con 🩹'):'Gli esercizi che restano vanno bene 🩹'); }catch(e){} location.hash='allena-'+run.id; return; }
     rd(); window.scrollTo(0,0); };
 }
 /* pagina esercizio: avviso se l'esercizio carica la zona che fa male */
 function painExHTML(id){ const r=painRisk(id); if(!r) return '';
-  const zn=PAINZ[r.z].n.toLowerCase(), a = r.r===2 ? painAlt(id, new Set()) : null;
-  return `<a class="painex" href="#dolori">🩹 ${r.r===2?`Con il tuo dolore (${esc(zn)}) questo esercizio è da evitare per ora.${a?` Al suo posto: <b>${esc(EXMAP[a].name)}</b>.`:''}`:`Attenzione per ${esc(zn)}: peso leggero, movimento lento, senza dolore.`}</a>`; }
-/* allenamento in corso: dopo "Mi sono fatto male" cambia gli esercizi che restano */
-function painRunAdapt(){
-  if(!run) return 0; const used=new Set(run.plan.map(q=>q.ex)); let n=0;
-  run.plan.forEach((q,k)=>{ if(k<run.i || (k===run.i && run.set>1)) return; const orig=q.pain&&q.pain.from||q.ex;
-    if(PAIN.keep.includes(orig)) return; const r=painRisk(orig); if(!r){ return; }
-    if(r.r===2){ const a=painAlt(orig, used); if(a){ if(q.ex!==a){ used.add(a); q.ex=a; n++; } q.pain={from:orig, z:r.z}; if(isTime(EXMAP[orig])!==isTime(EXMAP[a])) q.reps=EXMAP[a].dose[1]; delete q.pyr; } else { q.pain={care:2, z:r.z}; n++; } }
-    else if(!q.pain) q.pain={care:1, z:r.z}; });
+  const zn=PAINZ[r.z].n.toLowerCase(), a = r.r===2 ? painAlt(id, new Set(), r.z) : null;
+  return `<a class="painex" href="#dolori">🩹 ${r.r===2?`Con il tuo dolore (${esc(zn)}) questo esercizio è sconsigliato.${a?` Puoi provare: <b>${esc(EXMAP[a].name)}</b>.`:''} La scelta è tua.`:`Attenzione per ${esc(zn)}: peso leggero, movimento lento, senza dolore.`}</a>`; }
+/* allenamento in corso: segna gli esercizi che restano e applica solo le scelte della persona */
+function painRunApply(){
+  if(!run) return 0; let n=0; const used=new Set(run.plan.map(q=>q.ex));
+  for(let k=run.plan.length-1;k>=0;k--){ const q=run.plan[k]; if(k<run.i || (k===run.i && run.set>1)) continue;
+    const orig=q.pain&&q.pain.from||q.ex, r=painRisk(orig), d=PAIN.dec[orig];
+    if(!r){ if(q.pain && !q.pain.from) delete q.pain; continue; }
+    if(r.r===2){
+      if(d==='drop' && run.plan.length>1){ run.plan.splice(k,1); if(k===run.i){ run.set=1; if(run.i>=run.plan.length) run.i=run.plan.length-1; } continue; }
+      const a = q.pain&&q.pain.from ? q.ex : painAlt(orig, used, r.z);
+      if(d==='swap' && a){ if(q.ex!==a){ used.add(a); q.ex=a; if(isTime(EXMAP[orig])!==isTime(EXMAP[a])) q.reps=EXMAP[a].dose[1]; delete q.pyr; } q.pain={from:orig, z:r.z}; continue; }
+      q.pain={sug:2, alt:a, z:r.z}; n++; }
+    else q.pain={care:1, z:r.z}; }
   saveRun(); return n;
 }
-
 const SCI_MAP = `<div class="sci">
   <p>${pill('s')}<b>Più serie, più muscolo, fino a un certo punto.</b> Ogni serie in più a settimana per muscolo aggiunge crescita, ma oltre le 20 il guadagno in più è piccolo. Le linee guida dell'American College of Sports Medicine consigliano almeno 10 serie a settimana per muscolo.<cite>Pelland e coll., Sports Medicine 2025 (67 studi, 2.058 persone) · Schoenfeld e coll., J Sports Sci 2017 · ACSM 2026</cite></p>
   <p>${pill('s')}<b>Contare 1 e ½.</b> Negli studi, contare 1 serie per il muscolo principale e mezza per quelli che aiutano prevede la crescita meglio degli altri modi di contare.<cite>Pelland e coll., Sports Medicine 2025</cite></p>
@@ -8548,7 +8622,7 @@ function introPaint(){
   const P=[
     `<img class="ilogo" src="icon-512-v3.png" alt=""><h1>Benvenuto in Fortivo Run</h1><p>Palestra, casa e corsa in una sola app. È gratis e funziona anche senza internet.</p>`,
     `<h1>Come si usa</h1>${st('🏋️','Allenati','Scegli palestra, casa, corsa o stretching.')}${st('🎧','Segui video e voce','Ti dice cosa fare, quante ripetizioni e quando riposare.')}${st('📈','Progressi','Vedi pesi, corse e quali muscoli hai allenato.')}`,
-    `<h1>Hai dolori o infortuni?</h1><p>Per esempio mal di schiena, sciatica, ginocchio, spalla, o una diagnosi del medico. L'app ti dice cosa evitare e adatta le schede.</p><p>Puoi aggiungerli o toglierli quando vuoi, anche durante un allenamento.</p>`,
+    `<h1>Hai dolori o infortuni?</h1><p>Per esempio mal di schiena, sciatica, ginocchio, spalla, o una diagnosi del medico. L'app ti dice cosa evitare e ti consiglia come cambiare le schede: decidi sempre tu.</p><p>Puoi aggiungerli o toglierli quando vuoi, anche durante un allenamento.</p>`,
     `<h1>Da dove vuoi iniziare?</h1><p>Puoi cambiare quando vuoi.</p>`];
   const last=introI===P.length-1;
   o.innerHTML=`${last?'':'<button class="iskip" type="button" id="introSkip">Salta</button>'}<div class="ibody">${P[introI]}</div>
