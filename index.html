@@ -5066,6 +5066,7 @@ function painSess(s){
       const o=i.slice(); o.pain={sug:2, alt:a, z:r.z}; return items.push(o); }
     const o=i.slice(); o.pain={care:1, z:r.z}; items.push(o); });
   if(!sw.length && !items.some(i=>i.pain)) return s;
+  if(!items.length) return s; // tutto tolto: resta la scheda com'è
   return Object.assign({}, s, {items, painSw:sw});
 }
 const painLine = (i) => { const p=i.pain; if(!p) return ''; const zn=PAINZ[p.z].n.toLowerCase();
