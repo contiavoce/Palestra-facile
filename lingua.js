@@ -255,7 +255,7 @@
         u.text = en.replace(/(\d),(\d)/g, '$1.$2');
         u.lang = enVoice ? enVoice.lang : 'en-GB';
         u.voice = enVoice || null;
-        try { if (typeof mic !== 'undefined' && mic) { mic.said = (Date.now() - (mic.saidAt || 0) < 3000 ? (mic.said || '') + ' ' : '') + u.text; } } catch (e) {}
+        try { if (typeof mic !== 'undefined' && mic) { mic.said = (mic.said && mic.said !== mic.saidRaw && Date.now() - (mic.saidAt || 0) < 3000 ? mic.said + ' ' : '') + u.text; } } catch (e) {}
       } catch (e) {}
       return speak(u);
     };
