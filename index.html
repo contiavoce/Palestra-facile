@@ -273,6 +273,17 @@ a.card.comruncard{display:flex;align-items:center;gap:12px;padding:12px 14px}a.c
 .intro .istep b{display:block;font-size:17px}.intro .istep div span{color:var(--muted);font-size:15px}
 .intro .idots{display:flex;gap:8px;justify-content:center;margin:18px 0 14px}.intro .idots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.intro .idots i.on{background:var(--fg)}
 .intro .ibtns{display:grid;gap:10px;max-width:460px;width:100%;margin:0 auto}
+.intro .ilab{font-weight:700;font-size:15px;color:var(--fg);margin:4px 0 -4px}
+.intro .isex{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.intro .ingoal{display:grid;gap:10px}
+.intro .isex button,.intro .ingoal button{font:inherit;font-size:18px;font-weight:700;text-align:left;padding:14px 16px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.intro .isex button{text-align:center}
+.intro .isex button[aria-pressed="true"],.intro .ingoal button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.intro .ingoal small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.intro .irec{display:block;font-size:13px;font-weight:700;margin-bottom:2px;opacity:.9}
+.insthelp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.4;text-align:left}
+.insthelp b{display:block;font-size:17px;margin-bottom:4px}
+.insthelp ol{margin:6px 0 0;padding-left:22px}.insthelp li{margin:4px 0}
 .apptoast{position:fixed;left:16px;right:16px;bottom:90px;z-index:70;background:#17191C;color:#fff;padding:12px 16px;border-radius:12px;text-align:center;font-weight:600}
 .altro{display:contents}.altro summary{list-style:none;cursor:pointer}.altro summary::-webkit-details-marker{display:none}
 .altro[open]>div{flex-basis:100%;margin-top:2px}
@@ -8335,7 +8346,7 @@ function integGoalHTML(kind){
   if(has('bcaa') && kind==='train') rows.push(['🔗','Aminoacidi ramificati', '5-10 g', 'Non servono se arrivi alle proteine del giorno.']);
   if(has('beta')) rows.push(['✨','Beta-alanina', '3,2-6,4 g al giorno', 'Divisa ai pasti.']);
   if((has('caffeina')||has('pre')||has('brucia')) && kind==='train') rows.push(['☕','Caffeina', 'massimo 400 mg al giorno', 'Caffè compresi.']);
-  return `<div class="igoal"><div class="eyebrow">Da raggiungere ${kind==='train'?'oggi':'nei giorni di riposo'}</div>${rows.map(r=>`<p><b>${r[0]} ${r[1]}: ${esc(r[2])}</b><small>${esc(r[3])}</small></p>`).join('')}</div>`;
+  return `<div class="ingoal"><div class="eyebrow">Da raggiungere ${kind==='train'?'oggi':'nei giorni di riposo'}</div>${rows.map(r=>`<p><b>${r[0]} ${r[1]}: ${esc(r[2])}</b><small>${esc(r[3])}</small></p>`).join('')}</div>`;
 }
 function integDayHTML(kind){
   const T = tMin(), rows = [];
@@ -8654,6 +8665,7 @@ function viewSettings(){
   $app.innerHTML = `<section class="view">
     <div><h1 style="font-size:40px;text-transform:uppercase">Impostazioni</h1></div>
     <div id="langSlot"></div>
+    ${installHelpHTML()}
     ${audioCardHTML()}
     ${backupHTML()}
     <div class="links"><button class="btn ghost small" type="button" onclick="introShow()">Rivedi l'introduzione</button></div>
@@ -8721,6 +8733,22 @@ function shareApp(){
   if(navigator.share) navigator.share({title:'Fortivo Run', text, url:APP_URL}).catch(e=>{ if(e&&e.name!=='AbortError') copy(); });
   else copy();
 }
+/* ---------------- COME INSTALLARE L'APP (iPhone: Safari → Condividi → Aggiungi alla schermata Home) ---------------- */
+const IS_STANDALONE = () => { try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone===true; }catch(e){ return false; } };
+function installHelpHTML(){
+  if(IS_STANDALONE()) return '';
+  if(IOS) return `<div class="insthelp"><b>📲 Mettila sulla schermata Home dell'iPhone</b>Così si apre come un'app e funziona anche senza internet.
+    <ol><li>Apri questa pagina con <b style="display:inline">Safari</b></li><li>Tocca il tasto Condividi <span aria-hidden="true">⬆️</span> (il quadrato con la freccia in su)</li><li>Scorri e tocca <b style="display:inline">«Aggiungi alla schermata Home»</b>, poi <b style="display:inline">Aggiungi</b></li></ol></div>`;
+  if(/Android/.test(navigator.userAgent)) return `<div class="insthelp"><b>📲 Mettila sulla schermata Home</b>Così si apre come un'app e funziona anche senza internet.
+    <ol><li>In Chrome tocca i tre puntini <b style="display:inline">⋮</b> in alto a destra</li><li>Tocca <b style="display:inline">«Installa app»</b> (o «Aggiungi a schermata Home»)</li></ol></div>`;
+  return '';
+}
+/* obiettivo scelto all'inizio → scheda consigliata */
+const IGOALS = [['dim','⚖️ Dimagrire','Bruciare grassi e tonificare'],['mus','💪 Più muscoli','Rassodare e far crescere i muscoli'],['for','🏋️ Più forza','Sollevare pesi più alti'],['run','🏃 Correre meglio','Fiato e resistenza']];
+const IREC = {dim:'corsa', mus:'sessioni-palestra', for:'sessioni-palestra', run:'corsa'};
+function introGoalSet(g){ store.set('igoal', g);
+  if(g!=='run') store.set('tgoal', g);
+  if(g==='dim' && RUNPLANS.dim){ rplan.lv='dim'; rpSave(); } }
 /* ---------------- INTRODUZIONE (prima apertura, si può saltare) ---------------- */
 let introI=0;
 function introShow(){ introI=0; introPaint(); }
@@ -8730,19 +8758,25 @@ function introPaint(){
   let o=document.getElementById('intro'); if(!o){ o=document.createElement('div'); o.id='intro'; o.className='intro'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); document.body.appendChild(o); document.body.style.overflow='hidden'; }
   const st=(ic,t,d)=>`<div class="istep"><span class="mico" aria-hidden="true">${ic}</span><div><b>${t}</b><span>${d}</span></div></div>`;
   const P=[
-    `<img class="ilogo" src="icon-512-v3.png" alt=""><h1>Benvenuto in Fortivo Run</h1><p>Palestra, casa e corsa in una sola app. È gratis e funziona anche senza internet.</p>`,
+    `<img class="ilogo" src="icon-512-v3.png" alt=""><h1>Benvenuto in Fortivo Run</h1><p>Palestra, casa e corsa in una sola app. È gratis e funziona anche senza internet.</p>${installHelpHTML()}`,
     `<h1>Come si usa</h1>${st('🏋️','Allenati','Scegli palestra, casa, corsa o stretching.')}${st('🎧','Segui video e voce','Ti dice cosa fare, quante ripetizioni e quando riposare.')}${st('📈','Progressi','Vedi pesi, corse e quali muscoli hai allenato.')}`,
+    `<h1>Cosa vuoi ottenere?</h1><p>Così ti consiglio da dove partire. Puoi cambiare quando vuoi.</p>
+      <div class="ilab">Sono</div><div class="isex">${[['f','👩 Donna'],['m','👨 Uomo']].map(([k,l])=>`<button type="button" data-isex="${k}" aria-pressed="${S.body.sex===k}">${l}</button>`).join('')}</div>
+      <div class="ilab">Il mio obiettivo</div><div class="ingoal">${IGOALS.map(([k,l,d])=>`<button type="button" data-igoal="${k}" aria-pressed="${store.get('igoal','')===k}">${l}<small>${d}</small></button>`).join('')}</div>`,
     `<h1>Hai dolori o infortuni?</h1><p>Per esempio mal di schiena, sciatica, ginocchio, spalla, o una diagnosi del medico. L'app ti dice cosa evitare e ti consiglia come cambiare le schede: decidi sempre tu.</p><p>Puoi aggiungerli o toglierli quando vuoi, anche durante un allenamento.</p>`,
-    `<h1>Da dove vuoi iniziare?</h1><p>Puoi cambiare quando vuoi.</p>`];
+    `<h1>Da dove vuoi iniziare?</h1><p>${({dim:'Per dimagrire ti consiglio il programma di corsa «Dimagrire» (si parte camminando). Vanno bene anche palestra e casa.', mus:'Per i muscoli ti consiglio le schede in palestra. Se non hai la palestra, va bene anche a casa.', for:'Per la forza ti consiglio le schede in palestra.', run:'Per correre meglio ti consiglio i programmi di corsa.'})[store.get('igoal','')]||'Puoi cambiare quando vuoi.'}</p>`];
   const last=introI===P.length-1;
   o.innerHTML=`${last?'':'<button class="iskip" type="button" id="introSkip">Salta</button>'}<div class="ibody">${P[introI]}</div>
     <div class="idots" aria-hidden="true">${P.map((_,i)=>`<i class="${i===introI?'on':''}"></i>`).join('')}</div>
-    <div class="ibtns">${last?`<button class="btn big" type="button" data-igo="sessioni-palestra">🏋️ In palestra</button><button class="btn big" type="button" data-igo="sessioni-casa">🏠 A casa</button><button class="btn big" type="button" data-igo="corsa">🏃 Di corsa</button><button class="btn ghost" type="button" data-igo="home">Guardo prima in giro</button>`
+    <div class="ibtns">${last?(()=>{ const rec=IREC[store.get('igoal','')]; const L=[['sessioni-palestra','🏋️ In palestra'],['sessioni-casa','🏠 A casa'],['corsa','🏃 Di corsa']]; if(rec) L.sort((a,b)=>(b[0]===rec)-(a[0]===rec));
+      return L.map(([h,l])=>`<button class="btn big${rec&&h!==rec?' ghost':''}" type="button" data-igo="${h}">${h===rec?'<span class="irec">⭐ Consigliato per te</span>':''}${l}</button>`).join('')+`<button class="btn ghost" type="button" data-igo="home">Guardo prima in giro</button>`; })()
       :introI===P.length-2?`<button class="btn big" type="button" data-igo="dolori" data-ipain="1">🩹 Sì, ho un dolore</button><button class="btn big ghost" type="button" id="introNext">No, sto bene</button>`
       :`<button class="btn big" type="button" id="introNext">Avanti</button>`}</div>`;
   const sk=document.getElementById('introSkip'); if(sk) sk.onclick=()=>introClose();
   const nx=document.getElementById('introNext'); if(nx) nx.onclick=()=>{ introI++; introPaint(); };
   o.querySelectorAll('[data-igo]').forEach(b=>b.onclick=()=>{ if(b.dataset.ipain) painNew={}; introClose(b.dataset.igo); });
+  o.querySelectorAll('[data-isex]').forEach(b=>b.onclick=()=>{ S.body.sex=b.dataset.isex; saveBody(); o.querySelectorAll('[data-isex]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); });
+  o.querySelectorAll('[data-igoal]').forEach(b=>b.onclick=()=>{ introGoalSet(b.dataset.igoal); o.querySelectorAll('[data-igoal]').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); setTimeout(()=>{ introI++; introPaint(); },250); });
 }
 /* testo condiviso da un'altra app (Google Lens → Condividi → Fortivo Run) */
 try{ const q=new URLSearchParams(location.search), st=[q.get('title'),q.get('text')].filter(Boolean).join('\n');
