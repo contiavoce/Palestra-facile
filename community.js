@@ -467,6 +467,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 /* riquadro nella pagina Corsa: chi ti vede mentre corri (si sceglie ogni volta, di base "Solo io") */
 function comRunCard(){
   if(COM_CFG===null && !COM_EMU) return '';
+  if(!C.me && typeof corsa!=='undefined' && corsa) return ''; // durante la corsa niente collegamento: si resta sulla corsa
   if(!C.me) return `<a class="card comruncard" href="#community"><span>👥</span><span><b>Community</b><small>Chat, gruppi di corsa e chi corre vicino a te</small></span>${chev}</a>`;
   const s=C.share, G=Object.values(C.chats).filter(c=>c.type==='group');
   if(typeof corsa!=='undefined' && corsa){ const lbl = s.mode==='tutti' ? '🌍 Tutti vedono la tua zona' : s.mode==='gruppo' && C.chats[s.gid] ? '👥 Il gruppo "'+esc(C.chats[s.gid].name)+'" ti vede' : '';
@@ -486,7 +487,10 @@ function comRunBind(){
 }
 function comInjectRun(){
   if(view!=='corsa') return; const old=document.getElementById('comRun'); const h=comRunCard();
-  if(old){ old.innerHTML=h; } else { if(!h) return; const at=document.querySelector('.view .seg') || document.querySelector('.view .cdbox') || document.querySelector('.view .chead');
+  if(old){ old.innerHTML=h; } else { if(!h) return;
+    // non iscritto e prima di correre: la Community è un collegamento piccolo in fondo alla pagina
+    if(!C.me && !(typeof corsa!=='undefined' && corsa)){ const v=document.querySelector('.view.cpre'); if(v){ v.insertAdjacentHTML('beforeend', `<div id="comRun">${h}</div>`); comRunBind(); return; } }
+    const at=document.querySelector('.view .seg') || document.querySelector('.view .cdbox') || document.querySelector('.view .chead');
     if(!at) return; at.insertAdjacentHTML('afterend', `<div id="comRun">${h}</div>`); }
   comRunBind(); }
 
